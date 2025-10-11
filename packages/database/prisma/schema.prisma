@@ -1,0 +1,1481 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Authentication and User Management
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  username      String?   @unique
+  password      String
+  firstName     String
+  lastName      String
+  phone         String?
+  avatar        String?
+  role          UserRole
+  isActive      Boolean   @default(true)
+  lastLogin     DateTime?
+  biometricHash String?   @unique
+  biometricEnabled Boolean @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  student       Student?
+  faculty       Faculty?
+  staff         Staff?
+  parent        Parent?
+  employee      Employee?
+  sessions      Session[]
+  permissions   UserPermission[]
+  notifications Notification[]
+  paymentTransactions PaymentTransaction[]
+  uploadedDocuments Document[]
+  initiatedWorkflows Workflow[] @relation("WorkflowInitiator")
+  assignedWorkflows Workflow[] @relation("WorkflowAssignee")
+  workflowApprovals WorkflowApproval[]
+  sentSMS SMSRecord[] @relation("SMSSender")
+  receivedSMS SMSRecord[] @relation("SMSRecipient")
+  sentEmails EmailRecord[] @relation("EmailSender")
+  receivedEmails EmailRecord[] @relation("EmailRecipient")
+  sentPushNotifications PushNotification[] @relation("PushSender")
+  receivedPushNotifications PushNotification[] @relation("PushRecipient")
+  generatedReports ReportRecord[] @relation("ReportGenerator")
+
+  @@map("users")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model UserPermission {
+  id         String     @id @default(cuid())
+  userId     String
+  module     ModuleType
+  permission Permission
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, module, permission])
+  @@map("user_permissions")
+}
+
+// Student Management
+model Student {
+  id                String    @id @default(cuid())
+  userId            String    @unique
+  studentId         String    @unique
+  admissionNumber   String    @unique
+  admissionDate     DateTime
+  course            String
+  semester          Int
+  section           String?
+  batch             String
+  category          Category
+  bloodGroup        String?
+  dateOfBirth       DateTime
+  gender            Gender
+  nationality       String    @default("Indian")
+  religion          String?
+  caste             String?
+  address           Json
+  emergencyContact  Json
+  parentId          String?
+  isActive          Boolean   @default(true)
+  graduationDate    DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  // Relations
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent            Parent?             @relation(fields: [parentId], references: [id])
+  admissionForm     AdmissionForm?
+  attendanceRecords AttendanceRecord[]
+  examResults       ExamResult[]
+  feeRecords        FeeRecord[]
+  libraryRecords    LibraryRecord[]
+  hostelAllocation  HostelAllocation?
+  transportBooking  TransportBooking?
+  disciplinaryRecords DisciplinaryRecord[]
+  healthRecords     HealthRecord[]
+  documents         Document[]
+
+  @@map("students")
+}
+
+model Parent {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  fatherName String
+  motherName String
+  occupation String?
+  income     Decimal?
+  address    Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  students Student[]
+
+  @@map("parents")
+}
+
+// Faculty and Staff Management
+model Faculty {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  employeeId   String   @unique
+  department   String
+  designation  String
+  qualification String
+  experience   Int
+  dateOfJoining DateTime
+  salary       Decimal
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjects          Subject[]
+  attendanceRecords AttendanceRecord[]
+  timetableSlots    TimetableSlot[]
+  examinations      Examination[]
+
+  @@map("faculty")
+}
+
+model Staff {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  employeeId   String   @unique
+  department   String
+  designation  String
+  dateOfJoining DateTime
+  salary       Decimal
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("staff")
+}
+
+// Admission Management
+model AdmissionForm {
+  id                String            @id @default(cuid())
+  studentId         String            @unique
+  applicationNumber String            @unique
+  course            String
+  category          Category
+  marks             Json
+  documents         Json
+  status            AdmissionStatus   @default(PENDING)
+  paymentStatus     PaymentStatus     @default(PENDING)
+  paymentId         String?
+  submittedAt       DateTime          @default(now())
+  reviewedAt        DateTime?
+  reviewedBy        String?
+  remarks           String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  // Relations
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@map("admission_forms")
+}
+
+// Academic Management
+model Course {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String
+  description String?
+  duration    Int
+  totalSeats  Int
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  subjects Subject[]
+
+  @@map("courses")
+}
+
+model Subject {
+  id         String   @id @default(cuid())
+  code       String   @unique
+  name       String
+  credits    Int
+  courseId   String
+  semester   Int
+  facultyId  String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relations
+  course          Course            @relation(fields: [courseId], references: [id])
+  faculty         Faculty?          @relation(fields: [facultyId], references: [id])
+  timetableSlots  TimetableSlot[]
+  examinations    Examination[]
+  attendanceRecords AttendanceRecord[]
+
+  @@map("subjects")
+}
+
+// Attendance Management
+model AttendanceRecord {
+  id        String          @id @default(cuid())
+  studentId String
+  subjectId String
+  facultyId String
+  date      DateTime
+  status    AttendanceStatus
+  remarks   String?
+  markedBy  String?         // MANUAL, BIOMETRIC, QR_CODE, etc.
+  deviceId  String?         // Biometric device ID
+  location  String?         // GPS coordinates or room location
+  biometricVerified Boolean @default(false)
+  metadata  Json?           // Additional data like device info, etc.
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  // Relations
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id])
+  faculty Faculty @relation(fields: [facultyId], references: [id])
+
+  @@unique([studentId, subjectId, date])
+  @@map("attendance_records")
+}
+
+// Timetable Management
+model TimetableSlot {
+  id        String    @id @default(cuid())
+  subjectId String
+  facultyId String
+  dayOfWeek Int       // 0 = Sunday, 1 = Monday, etc.
+  startTime String    // HH:MM format
+  endTime   String    // HH:MM format
+  room      String
+  semester  Int
+  section   String?
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  // Relations
+  subject Subject @relation(fields: [subjectId], references: [id])
+  faculty Faculty @relation(fields: [facultyId], references: [id])
+
+  @@map("timetable_slots")
+}
+
+// Examination Management
+model Examination {
+  id          String   @id @default(cuid())
+  name        String
+  subjectId   String
+  facultyId   String
+  examType    ExamType
+  date        DateTime
+  startTime   String
+  endTime     String
+  room        String
+  maxMarks    Int
+  passingMarks Int
+  semester    Int
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  subject     Subject      @relation(fields: [subjectId], references: [id])
+  faculty     Faculty      @relation(fields: [facultyId], references: [id])
+  examResults ExamResult[]
+
+  @@map("examinations")
+}
+
+model ExamResult {
+  id           String   @id @default(cuid())
+  studentId    String
+  examinationId String
+  marksObtained Int
+  grade        String?
+  remarks      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  student     Student     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  examination Examination @relation(fields: [examinationId], references: [id])
+
+  @@unique([studentId, examinationId])
+  @@map("exam_results")
+}
+
+// Fee Management
+model FeeStructure {
+  id          String   @id @default(cuid())
+  course      String
+  semester    Int
+  category    Category
+  tuitionFee  Decimal
+  examFee     Decimal
+  libraryFee  Decimal
+  sportsFee   Decimal
+  otherFees   Json?
+  totalFee    Decimal
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([course, semester, category])
+  @@map("fee_structures")
+}
+
+model FeeRecord {
+  id            String        @id @default(cuid())
+  studentId     String
+  semester      Int
+  academicYear  String
+  totalAmount   Decimal
+  paidAmount    Decimal       @default(0)
+  dueAmount     Decimal
+  dueDate       DateTime
+  status        PaymentStatus @default(PENDING)
+  paymentMethod String?
+  transactionId String?
+  paidAt        DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  // Relations
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  paymentTransactions PaymentTransaction[]
+
+  @@map("fee_records")
+}
+
+// Library Management
+model Book {
+  id            String   @id @default(cuid())
+  isbn          String   @unique
+  title         String
+  author        String
+  publisher     String
+  category      String
+  totalCopies   Int
+  availableCopies Int
+  price         Decimal
+  location      String
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  libraryRecords LibraryRecord[]
+
+  @@map("books")
+}
+
+model LibraryRecord {
+  id         String            @id @default(cuid())
+  studentId  String
+  bookId     String
+  issuedAt   DateTime          @default(now())
+  dueDate    DateTime
+  returnedAt DateTime?
+  fine       Decimal           @default(0)
+  status     LibraryRecordStatus @default(ISSUED)
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  // Relations
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  book    Book    @relation(fields: [bookId], references: [id])
+
+  @@map("library_records")
+}
+
+// Hostel Management
+model Hostel {
+  id        String   @id @default(cuid())
+  name      String
+  type      HostelType
+  totalRooms Int
+  warden    String
+  address   Json
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  rooms Room[]
+
+  @@map("hostels")
+}
+
+model Room {
+  id        String   @id @default(cuid())
+  hostelId  String
+  roomNumber String
+  capacity  Int
+  occupied  Int      @default(0)
+  rent      Decimal
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  hostel      Hostel             @relation(fields: [hostelId], references: [id])
+  allocations HostelAllocation[]
+
+  @@unique([hostelId, roomNumber])
+  @@map("rooms")
+}
+
+model HostelAllocation {
+  id         String   @id @default(cuid())
+  studentId  String   @unique
+  roomId     String
+  allocatedAt DateTime @default(now())
+  vacatedAt  DateTime?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relations
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  room    Room    @relation(fields: [roomId], references: [id])
+
+  @@map("hostel_allocations")
+}
+
+// Transport Management
+model Vehicle {
+  id           String   @id @default(cuid())
+  vehicleNumber String  @unique
+  type         VehicleType
+  capacity     Int
+  driver       String
+  route        String
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  bookings TransportBooking[]
+
+  @@map("vehicles")
+}
+
+model TransportBooking {
+  id        String   @id @default(cuid())
+  studentId String   @unique
+  vehicleId String
+  pickup    String
+  drop      String
+  fee       Decimal
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id])
+
+  @@map("transport_bookings")
+}
+
+// Health and Disciplinary Records
+model HealthRecord {
+  id          String   @id @default(cuid())
+  studentId   String
+  recordType  String
+  description String
+  date        DateTime
+  doctor      String?
+  medication  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@map("health_records")
+}
+
+model DisciplinaryRecord {
+  id          String   @id @default(cuid())
+  studentId   String
+  incident    String
+  action      String
+  date        DateTime
+  reportedBy  String
+  status      String   @default("OPEN")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@map("disciplinary_records")
+}
+
+// Communication and Notifications
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      NotificationType
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  targetRole UserRole?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("announcements")
+}
+
+// Alumni Management
+model Alumni {
+  id           String   @id @default(cuid())
+  studentId    String   @unique
+  graduationYear Int
+  currentJob   String?
+  company      String?
+  contactInfo  Json
+  achievements String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  events       AlumniEvent[]
+  donations    Donation[]
+
+  @@map("alumni")
+}
+
+model AlumniEvent {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  eventDate   DateTime
+  venue       String
+  capacity    Int?
+  registeredCount Int @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  attendees   Alumni[]
+  registrations EventRegistration[]
+
+  @@map("alumni_events")
+}
+
+model EventRegistration {
+  id        String   @id @default(cuid())
+  alumniId  String
+  eventId   String
+  status    RegistrationStatus @default(REGISTERED)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  event     AlumniEvent @relation(fields: [eventId], references: [id])
+
+  @@unique([alumniId, eventId])
+  @@map("event_registrations")
+}
+
+model Donation {
+  id        String   @id @default(cuid())
+  alumniId  String
+  amount    Decimal
+  purpose   String
+  method    PaymentMethod
+  status    PaymentStatus @default(PENDING)
+  donatedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  alumni    Alumni @relation(fields: [alumniId], references: [id])
+
+  @@map("donations")
+}
+
+// Enums
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  PRINCIPAL
+  HOD
+  FACULTY
+  STAFF
+  STUDENT
+  PARENT
+  ALUMNI
+}
+
+enum Permission {
+  READ
+  WRITE
+  UPDATE
+  DELETE
+  ADMIN
+}
+
+enum ModuleType {
+  ADMISSION
+  STUDENT
+  ATTENDANCE
+  TIMETABLE
+  ACADEMIC
+  EXAMINATION
+  FEE
+  LIBRARY
+  HOSTEL
+  TRANSPORT
+  HR
+  FINANCE
+  ALUMNI
+  COMMUNICATION
+  REPORTING
+  COMPLIANCE
+  MOBILE
+  AI_DASHBOARD
+  SECURITY
+  CUSTOM_BUILDER
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum Category {
+  GENERAL
+  OBC
+  SC
+  ST
+  EWS
+}
+
+enum AdmissionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  WAITLISTED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+enum ExamType {
+  INTERNAL
+  SEMESTER
+  ANNUAL
+  SUPPLEMENTARY
+}
+
+enum LibraryRecordStatus {
+  ISSUED
+  RETURNED
+  OVERDUE
+  LOST
+}
+
+enum HostelType {
+  BOYS
+  GIRLS
+  MIXED
+}
+
+enum VehicleType {
+  BUS
+  VAN
+  CAR
+}
+
+enum NotificationType {
+  INFO
+  WARNING
+  SUCCESS
+  ERROR
+  REMINDER
+}
+
+enum RegistrationStatus {
+  REGISTERED
+  ATTENDED
+  CANCELLED
+  NO_SHOW
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  UPI
+  NET_BANKING
+  CHEQUE
+  DEMAND_DRAFT
+}
+
+// HR and Payroll Management (Enhanced)
+model Employee {
+  id            String   @id @default(cuid())
+  employeeId    String   @unique
+  userId        String   @unique
+  department    String
+  designation   String
+  dateOfJoining DateTime
+  salary        Decimal
+  bankDetails   Json?
+  pfNumber      String?
+  esiNumber     String?
+  panNumber     String?
+  aadharNumber  String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payrollRecords PayrollRecord[]
+  leaveRecords  LeaveRecord[]
+  performanceReviews PerformanceReview[]
+
+  @@map("employees")
+}
+
+model PayrollRecord {
+  id           String   @id @default(cuid())
+  employeeId   String
+  month        Int
+  year         Int
+  basicSalary  Decimal
+  allowances   Json
+  deductions   Json
+  grossSalary  Decimal
+  netSalary    Decimal
+  pfContribution Decimal?
+  esiContribution Decimal?
+  tax          Decimal?
+  status       PayrollStatus @default(PENDING)
+  processedAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  employee     Employee @relation(fields: [employeeId], references: [id])
+
+  @@unique([employeeId, month, year])
+  @@map("payroll_records")
+}
+
+model LeaveRecord {
+  id          String      @id @default(cuid())
+  employeeId  String
+  leaveType   LeaveType
+  startDate   DateTime
+  endDate     DateTime
+  days        Int
+  reason      String
+  status      LeaveStatus @default(PENDING)
+  appliedAt   DateTime    @default(now())
+  approvedBy  String?
+  approvedAt  DateTime?
+  remarks     String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  // Relations
+  employee    Employee @relation(fields: [employeeId], references: [id])
+
+  @@map("leave_records")
+}
+
+model PerformanceReview {
+  id          String   @id @default(cuid())
+  employeeId  String
+  reviewPeriod String
+  goals       Json
+  achievements Json
+  rating      Decimal
+  feedback    String?
+  reviewedBy  String
+  reviewDate  DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  employee    Employee @relation(fields: [employeeId], references: [id])
+
+  @@map("performance_reviews")
+}
+
+// Finance and Inventory Management (Enhanced)
+model FinanceAccount {
+  id          String   @id @default(cuid())
+  accountCode String   @unique
+  accountName String
+  accountType AccountType
+  parentId    String?
+  balance     Decimal  @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  parent      FinanceAccount? @relation("AccountHierarchy", fields: [parentId], references: [id])
+  children    FinanceAccount[] @relation("AccountHierarchy")
+  transactions FinanceTransaction[]
+
+  @@map("finance_accounts")
+}
+
+model FinanceTransaction {
+  id          String   @id @default(cuid())
+  accountId   String
+  type        TransactionType
+  amount      Decimal
+  description String
+  reference   String?
+  date        DateTime
+  createdBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  account     FinanceAccount @relation(fields: [accountId], references: [id])
+
+  @@map("finance_transactions")
+}
+
+model InventoryItem {
+  id          String   @id @default(cuid())
+  itemCode    String   @unique
+  name        String
+  description String?
+  category    String
+  unit        String
+  quantity    Int      @default(0)
+  minStock    Int      @default(0)
+  maxStock    Int?
+  unitPrice   Decimal
+  supplier    String?
+  location    String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  movements   InventoryMovement[]
+
+  @@map("inventory_items")
+}
+
+model InventoryMovement {
+  id          String        @id @default(cuid())
+  itemId      String
+  type        MovementType
+  quantity    Int
+  reference   String?
+  notes       String?
+  createdBy   String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  // Relations
+  item        InventoryItem @relation(fields: [itemId], references: [id])
+
+  @@map("inventory_movements")
+}
+
+// Compliance and Accreditation
+model ComplianceReport {
+  id          String   @id @default(cuid())
+  title       String
+  type        ComplianceType
+  period      String
+  data        Json
+  status      ReportStatus @default(DRAFT)
+  submittedAt DateTime?
+  submittedBy String?
+  approvedAt  DateTime?
+  approvedBy  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("compliance_reports")
+}
+
+model AccreditationMetric {
+  id          String   @id @default(cuid())
+  name        String
+  category    String
+  value       Decimal
+  target      Decimal?
+  unit        String?
+  period      String
+  lastUpdated DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("accreditation_metrics")
+}
+
+// AI Dashboard and Analytics
+model AIModel {
+  id          String   @id @default(cuid())
+  name        String
+  type        AIModelType
+  description String?
+  config      Json
+  isActive    Boolean  @default(true)
+  accuracy    Decimal?
+  lastTrained DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  predictions AIPrediction[]
+
+  @@map("ai_models")
+}
+
+model AIPrediction {
+  id          String   @id @default(cuid())
+  modelId     String
+  inputData   Json
+  prediction  Json
+  confidence  Decimal?
+  actualResult Json?
+  feedback    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  model       AIModel @relation(fields: [modelId], references: [id])
+
+  @@map("ai_predictions")
+}
+
+model Analytics {
+  id          String   @id @default(cuid())
+  metric      String
+  value       Decimal
+  dimensions  Json?
+  period      String
+  date        DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([metric, period, date])
+  @@map("analytics")
+}
+
+// Security and Audit
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  action      String
+  resource    String
+  resourceId  String?
+  oldValues   Json?
+  newValues   Json?
+  ipAddress   String?
+  userAgent   String?
+  timestamp   DateTime @default(now())
+
+  @@map("audit_logs")
+}
+
+model SecurityIncident {
+  id          String   @id @default(cuid())
+  type        IncidentType
+  severity    IncidentSeverity
+  description String
+  affectedSystems Json?
+  reportedBy  String
+  assignedTo  String?
+  status      IncidentStatus @default(OPEN)
+  resolvedAt  DateTime?
+  resolution  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("security_incidents")
+}
+
+// Custom Module Builder
+model CustomModule {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  schema      Json
+  config      Json
+  isActive    Boolean  @default(true)
+  version     String   @default("1.0.0")
+  createdBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  records     CustomRecord[]
+
+  @@map("custom_modules")
+}
+
+model CustomRecord {
+  id          String   @id @default(cuid())
+  moduleId    String
+  data        Json
+  createdBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  module      CustomModule @relation(fields: [moduleId], references: [id])
+
+  @@map("custom_records")
+}
+
+// Communication Enhancement
+model Message {
+  id          String      @id @default(cuid())
+  senderId    String
+  recipientId String?
+  subject     String?
+  content     String
+  type        MessageType @default(DIRECT)
+  priority    MessagePriority @default(NORMAL)
+  isRead      Boolean     @default(false)
+  readAt      DateTime?
+  attachments Json?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@map("messages")
+}
+
+model Forum {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  category    String
+  isActive    Boolean  @default(true)
+  createdBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  posts       ForumPost[]
+
+  @@map("forums")
+}
+
+model ForumPost {
+  id          String   @id @default(cuid())
+  forumId     String
+  title       String
+  content     String
+  authorId    String
+  parentId    String?
+  isSticky    Boolean  @default(false)
+  isLocked    Boolean  @default(false)
+  views       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  forum       Forum @relation(fields: [forumId], references: [id])
+  parent      ForumPost? @relation("PostReplies", fields: [parentId], references: [id])
+  replies     ForumPost[] @relation("PostReplies")
+
+  @@map("forum_posts")
+}
+
+// Additional Enums
+enum PayrollStatus {
+  PENDING
+  PROCESSED
+  PAID
+  CANCELLED
+}
+
+enum LeaveType {
+  CASUAL
+  SICK
+  EARNED
+  MATERNITY
+  PATERNITY
+  COMPENSATORY
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum AccountType {
+  ASSET
+  LIABILITY
+  EQUITY
+  REVENUE
+  EXPENSE
+}
+
+enum TransactionType {
+  DEBIT
+  CREDIT
+}
+
+enum MovementType {
+  IN
+  OUT
+  TRANSFER
+  ADJUSTMENT
+}
+
+enum ComplianceType {
+  UGC
+  AICTE
+  NAAC
+  NBA
+  INTERNAL
+}
+
+enum ReportStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+}
+
+enum AIModelType {
+  CLASSIFICATION
+  REGRESSION
+  CLUSTERING
+  NLP
+  COMPUTER_VISION
+}
+
+enum IncidentType {
+  SECURITY_BREACH
+  DATA_LEAK
+  UNAUTHORIZED_ACCESS
+  MALWARE
+  PHISHING
+  OTHER
+}
+
+enum IncidentSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum IncidentStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum MessageType {
+  DIRECT
+  BROADCAST
+  ANNOUNCEMENT
+  ALERT
+}
+
+enum MessagePriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+// Payment Transaction Model
+model PaymentTransaction {
+  id            String   @id @default(cuid())
+  orderId       String   @unique
+  paymentId     String?
+  amount        Float
+  currency      String   @default("INR")
+  status        PaymentStatus
+  paymentMethod String
+  userId        String
+  feeRecordId   String?
+  metadata      Json?
+  createdAt     DateTime @default(now())
+  completedAt   DateTime?
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  user          User     @relation(fields: [userId], references: [id])
+  feeRecord     FeeRecord? @relation(fields: [feeRecordId], references: [id])
+
+  @@map("payment_transactions")
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+// Document Management Model
+model Document {
+  id            String   @id @default(cuid())
+  fileName      String
+  filePath      String
+  fileSize      Int
+  fileType      String
+  fileHash      String   @unique
+  documentType  String   // ADMISSION_FORM, TRANSCRIPT, ID_PROOF, etc.
+  category      String   // ACADEMIC, PERSONAL, FINANCIAL, etc.
+  description   String?
+  extractedText String?  // OCR extracted text
+  status        DocumentStatus @default(PENDING_VERIFICATION)
+  uploadedBy    String
+  studentId     String?
+  verifiedAt    DateTime?
+  verifiedBy    String?
+  metadata      Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  uploadedByUser User     @relation(fields: [uploadedBy], references: [id])
+  student        Student? @relation(fields: [studentId], references: [id])
+
+  @@map("documents")
+}
+
+enum DocumentStatus {
+  PENDING_VERIFICATION
+  VERIFIED
+  REJECTED
+  EXPIRED
+  ARCHIVED
+}
+
+// Workflow Management Models
+model Workflow {
+  id            String   @id @default(cuid())
+  workflowType  String   // ADMISSION_APPROVAL, FEE_WAIVER_REQUEST, etc.
+  entityId      String   // ID of the entity being processed
+  entityType    String   // STUDENT, EMPLOYEE, etc.
+  status        WorkflowStatus @default(PENDING)
+  currentStep   Int      @default(1)
+  totalSteps    Int
+  data          Json?    // Workflow-specific data
+  triggerEvent  String?  // What triggered this workflow
+  initiatedBy   String
+  assignedTo    String?
+  completedAt   DateTime?
+  metadata      Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  initiatedByUser User              @relation("WorkflowInitiator", fields: [initiatedBy], references: [id])
+  assignedToUser  User?             @relation("WorkflowAssignee", fields: [assignedTo], references: [id])
+  approvals       WorkflowApproval[]
+
+  @@map("workflows")
+}
+
+model WorkflowApproval {
+  id          String   @id @default(cuid())
+  workflowId  String
+  approverId  String
+  decision    ApprovalDecision
+  comments    String?
+  approvedAt  DateTime @default(now())
+  metadata    Json?
+
+  // Relations
+  workflow    Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  approver    User     @relation(fields: [approverId], references: [id])
+
+  @@map("workflow_approvals")
+}
+
+enum WorkflowStatus {
+  PENDING
+  IN_PROGRESS
+  PENDING_APPROVAL
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum ApprovalDecision {
+  APPROVE
+  REJECT
+  REQUEST_CHANGES
+}
+
+// SMS Management Model
+model SMSRecord {
+  id            String   @id @default(cuid())
+  recipientId   String
+  phoneNumber   String
+  message       String
+  messageType   String   @default("GENERAL") // GENERAL, EMERGENCY, ACADEMIC, FEE_REMINDER, etc.
+  priority      String   @default("NORMAL")  // LOW, NORMAL, HIGH, URGENT
+  status        String   @default("PENDING") // PENDING, SENT, DELIVERED, FAILED
+  sentBy        String
+  twilioSid     String?  // Twilio message SID
+  sentAt        DateTime?
+  deliveredAt   DateTime?
+  error         String?
+  metadata      Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  recipient     User     @relation("SMSRecipient", fields: [recipientId], references: [id])
+  sender        User     @relation("SMSSender", fields: [sentBy], references: [id])
+
+  @@map("sms_records")
+}
+
+// Email Management Model
+model EmailRecord {
+  id            String   @id @default(cuid())
+  recipientId   String
+  recipientEmail String
+  subject       String
+  message       String
+  messageType   String   @default("GENERAL")
+  priority      String   @default("NORMAL")
+  status        String   @default("PENDING")
+  sentBy        String
+  emailProvider String?  // SMTP, SENDGRID, etc.
+  providerId    String?  // Provider-specific message ID
+  sentAt        DateTime?
+  openedAt      DateTime?
+  clickedAt     DateTime?
+  error         String?
+  attachments   Json?    // Array of attachment file paths
+  metadata      Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  recipient     User     @relation("EmailRecipient", fields: [recipientId], references: [id])
+  sender        User     @relation("EmailSender", fields: [sentBy], references: [id])
+
+  @@map("email_records")
+}
+
+// Push Notification Model
+model PushNotification {
+  id            String   @id @default(cuid())
+  recipientId   String
+  title         String
+  message       String
+  notificationType String @default("GENERAL")
+  priority      String   @default("NORMAL")
+  status        String   @default("PENDING")
+  sentBy        String
+  deviceTokens  Json?    // Array of device tokens
+  sentAt        DateTime?
+  deliveredAt   DateTime?
+  clickedAt     DateTime?
+  error         String?
+  metadata      Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  recipient     User     @relation("PushRecipient", fields: [recipientId], references: [id])
+  sender        User     @relation("PushSender", fields: [sentBy], references: [id])
+
+  @@map("push_notifications")
+}
+
+// Report Management Model
+model ReportRecord {
+  id            String   @id @default(cuid())
+  reportType    String   // STUDENT_PERFORMANCE, ATTENDANCE_SUMMARY, etc.
+  format        String   // excel, pdf, csv
+  fileName      String
+  filePath      String
+  generatedBy   String
+  filters       Json?    // Report filters applied
+  dateRange     Json?    // Date range for the report
+  status        String   @default("PENDING") // PENDING, COMPLETED, FAILED
+  fileSize      Int?     // File size in bytes
+  downloadCount Int      @default(0)
+  expiresAt     DateTime?
+  metadata      Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  generator     User     @relation("ReportGenerator", fields: [generatedBy], references: [id])
+
+  @@map("report_records")
+}

@@ -1,0 +1,20 @@
+{
+  "extends": "@college-erp/typescript-config/nextjs.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@college-erp/ui": ["../../packages/ui/src"],
+      "@college-erp/database": ["../../packages/database/src"],
+      "@college-erp/auth": ["../../packages/auth/src"],
+      "@college-erp/utils": ["../../packages/utils/src"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

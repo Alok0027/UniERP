@@ -1,0 +1,38 @@
+{
+  "name": "college-erp-system",
+  "version": "1.0.0",
+  "description": "Comprehensive College ERP System with 20 modules",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "dev:all": "concurrently \"pnpm dev:admin\" \"pnpm dev:student\" \"pnpm dev:faculty\" \"pnpm dev:parent\" \"pnpm dev:main\"",
+    "dev:main": "cd apps/web && pnpm dev",
+    "dev:admin": "cd apps/admin-portal && pnpm dev",
+    "dev:student": "cd apps/student-portal && pnpm dev",
+    "dev:faculty": "cd apps/faculty-portal && pnpm dev",
+    "dev:parent": "cd apps/parent-portal && pnpm dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "clean": "turbo run clean",
+    "type-check": "turbo run type-check",
+    "db:generate": "turbo run db:generate",
+    "db:push": "turbo run db:push",
+    "db:studio": "turbo run db:studio"
+  },
+  "devDependencies": {
+    "@turbo/gen": "^1.10.12",
+    "turbo": "^1.10.12",
+    "typescript": "^5.2.2",
+    "concurrently": "^8.2.2"
+  },
+  "packageManager": "pnpm@8.15.6",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
