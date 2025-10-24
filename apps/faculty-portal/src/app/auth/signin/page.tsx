@@ -13,21 +13,15 @@ import { Label } from '@college-erp/ui'
 import { Users, Eye, EyeOff, Mail, User, BookOpen } from 'lucide-react'
 import toast from 'react-hot-toast'
 
-const signInSchema = z.object({
-  identifier: z.string().min(1, 'Faculty ID or Email is required'),
-  password: z.string().min(1, 'Password is required'),
-})
-
-type SignInFormData = z.infer<typeof signInSchema>
-
 export default function FacultySignInPage() {
-  const [isLoading, setIsLoading] = useState(false)
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [loginType, setLoginType] = useState<'facultyId' | 'email'>('facultyId')
-  const router = useRouter()
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState('')
 
-  const {
-    register,
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
     handleSubmit,
     formState: { errors },
   } = useForm<SignInFormData>({
@@ -67,112 +61,6 @@ export default function FacultySignInPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
       <Card className="w-full max-w-md">
-        <CardHeader className="space-y-1 text-center">
-          <div className="flex justify-center mb-4">
-            <div className="flex items-center justify-center w-12 h-12 bg-blue-600 rounded-lg">
-              <Users className="w-6 h-6 text-white" />
-            </div>
-          </div>
-          <CardTitle className="text-2xl font-bold text-blue-800">Faculty Portal</CardTitle>
-          <CardDescription>
-            Sign in with your Faculty ID or Email
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex mb-4 bg-gray-100 rounded-lg p-1">
-            <button
-              type="button"
-              onClick={() => setLoginType('facultyId')}
-              className={`flex-1 flex items-center justify-center py-2 px-3 rounded-md text-sm font-medium transition-colors ${
-                loginType === 'facultyId'
-                  ? 'bg-white text-blue-700 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              <User className="w-4 h-4 mr-2" />
-              Faculty ID
-            </button>
-            <button
-              type="button"
-              onClick={() => setLoginType('email')}
-              className={`flex-1 flex items-center justify-center py-2 px-3 rounded-md text-sm font-medium transition-colors ${
-                loginType === 'email'
-                  ? 'bg-white text-blue-700 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              <Mail className="w-4 h-4 mr-2" />
-              Email
-            </button>
-          </div>
-
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="identifier">
-                {loginType === 'facultyId' ? 'Faculty ID' : 'Email Address'}
-              </Label>
-              <Input
-                id="identifier"
-                type={loginType === 'email' ? 'email' : 'text'}
-                placeholder={
-                  loginType === 'facultyId' 
-                    ? 'Enter your Faculty ID (e.g., CSE001)' 
-                    : 'Enter your college email'
-                }
-                {...register('identifier')}
-                className={errors.identifier ? 'border-red-500' : ''}
-              />
-              {errors.identifier && (
-                <p className="text-sm text-red-500">{errors.identifier.message}</p>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="Enter your password"
-                  {...register('password')}
-                  className={errors.password ? 'border-red-500' : ''}
-                />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
-                </Button>
-              </div>
-              {errors.password && (
-                <p className="text-sm text-red-500">{errors.password.message}</p>
-              )}
-            </div>
-
-            <Button
-              type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700"
-              disabled={isLoading}
-            >
-              {isLoading ? 'Signing in...' : 'Sign In'}
-            </Button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-sm text-muted-foreground mb-2">
-              First time login? Use your Faculty ID and temporary password
-            </p>
-            <div className="text-xs text-blue-600">
-              <p><strong>Sample:</strong> CSE001 / temp123</p>
-            </div>
-          </div>
 
           <div className="mt-4 text-center">
             <button className="text-sm text-blue-600 hover:text-blue-800 underline">

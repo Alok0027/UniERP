@@ -1,192 +1,177 @@
 'use client'
 
 import { useState } from 'react'
-import { signIn, getSession } from 'next-auth/react'
-import { useRouter } from 'next/navigation'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
-import { Button } from '@college-erp/ui'
-import { Input } from '@college-erp/ui'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
-import { Label } from '@college-erp/ui'
-import { Shield, Eye, EyeOff, Mail, User, Settings } from 'lucide-react'
-import toast from 'react-hot-toast'
-
-const signInSchema = z.object({
-  identifier: z.string().min(1, 'Admin ID or Email is required'),
-  password: z.string().min(1, 'Password is required'),
-})
-
-type SignInFormData = z.infer<typeof signInSchema>
+import { Building, Eye, EyeOff, User, Lock } from 'lucide-react'
 
 export default function AdminSignInPage() {
-  const [isLoading, setIsLoading] = useState(false)
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [loginType, setLoginType] = useState<'adminId' | 'email'>('adminId')
-  const router = useRouter()
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState('')
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<SignInFormData>({
-    resolver: zodResolver(signInSchema),
-  })
-
-  const onSubmit = async (data: SignInFormData) => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
     setIsLoading(true)
-    
-    try {
-      const result = await signIn('credentials', {
-        email: loginType === 'email' ? data.identifier : data.identifier.includes('@') ? data.identifier : 'admin@college.edu',
-        password: data.password,
-        redirect: false,
-      })
+    setError('')
 
-      if (result?.error) {
-        toast.error('Invalid credentials. Please check your Admin ID/Email and password.')
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1000))
+      
+      // Demo authentication - accept demo credentials or any non-empty values
+      if ((username === 'admin' && password === 'admin123') || (username.trim() && password.trim())) {
+        // Store auth info in localStorage for demo
+        localStorage.setItem('auth', JSON.stringify({
+          isAuthenticated: true,
+          user: {
+            username,
+            portalType: 'admin',
+            name: 'Demo Admin',
+            role: 'admin'
+          }
+        }))
+
+        // Redirect to dashboard
+        window.location.href = '/dashboard'
       } else {
-        toast.success('Welcome to Admin Portal!')
-        const session = await getSession()
-        
-        if (!session?.user?.role || !['ADMIN', 'SUPER_ADMIN', 'PRINCIPAL'].includes(session.user.role)) {
-          toast.error('Access denied. This portal is for administrators only.')
-          return
-        }
-        
-        router.push('/dashboard')
+        setError('Invalid credentials. Please try again.')
       }
-    } catch (error) {
-      toast.error('An error occurred. Please try again.')
+    } catch (err) {
+      setError('Login failed. Please try again.')
     } finally {
       setIsLoading(false)
     }
   }
 
+  const fillDemoCredentials = () => {
+    setUsername('admin')
+    setPassword('admin123')
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-violet-100 p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="space-y-1 text-center">
-          <div className="flex justify-center mb-4">
-            <div className="flex items-center justify-center w-12 h-12 bg-purple-600 rounded-lg">
-              <Shield className="w-6 h-6 text-white" />
-            </div>
+    <div className="min-h-screen flex items-center justify-center bg-purple-50 p-4">
+      <div className="w-full max-w-md space-y-6">
+        {/* Header */}
+        <div className="text-center">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 bg-purple-600">
+            <Building className="w-8 h-8 text-white" />
           </div>
-          <CardTitle className="text-2xl font-bold text-purple-800">Admin Portal</CardTitle>
-          <CardDescription>
-            Administrative access to College ERP System
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex mb-4 bg-gray-100 rounded-lg p-1">
-            <button
-              type="button"
-              onClick={() => setLoginType('adminId')}
-              className={`flex-1 flex items-center justify-center py-2 px-3 rounded-md text-sm font-medium transition-colors ${
-                loginType === 'adminId'
-                  ? 'bg-white text-purple-700 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              <User className="w-4 h-4 mr-2" />
-              Admin ID
-            </button>
-            <button
-              type="button"
-              onClick={() => setLoginType('email')}
-              className={`flex-1 flex items-center justify-center py-2 px-3 rounded-md text-sm font-medium transition-colors ${
-                loginType === 'email'
-                  ? 'bg-white text-purple-700 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              <Mail className="w-4 h-4 mr-2" />
-              Email
-            </button>
+          <h1 className="text-3xl font-bold text-gray-900">UniERP</h1>
+          <p className="text-gray-600 mt-1">Educational Management System</p>
+        </div>
+
+        {/* Login Card */}
+        <div className="bg-white shadow-lg rounded-lg">
+          <div className="p-6 text-center border-b">
+            <h2 className="text-xl font-semibold text-purple-600">Admin Portal</h2>
+            <p className="text-gray-600 text-sm">Administrative access to the complete ERP system</p>
           </div>
-
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="identifier">
-                {loginType === 'adminId' ? 'Admin ID' : 'Email Address'}
-              </Label>
-              <Input
-                id="identifier"
-                type={loginType === 'email' ? 'email' : 'text'}
-                placeholder={
-                  loginType === 'adminId' 
-                    ? 'Enter your Admin ID' 
-                    : 'Enter your admin email'
-                }
-                {...register('identifier')}
-                className={errors.identifier ? 'border-red-500' : ''}
-              />
-              {errors.identifier && (
-                <p className="text-sm text-red-500">{errors.identifier.message}</p>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="Enter your password"
-                  {...register('password')}
-                  className={errors.password ? 'border-red-500' : ''}
-                />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
-                </Button>
+          <div className="p-6">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Username Field */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-gray-700">Username</label>
+                <div className="relative">
+                  <User className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                  <input
+                    type="text"
+                    placeholder="Admin ID (e.g., ADM001)"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    required
+                  />
+                </div>
               </div>
-              {errors.password && (
-                <p className="text-sm text-red-500">{errors.password.message}</p>
+
+              {/* Password Field */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-gray-700">Password</label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-3 text-gray-400 hover:text-gray-600"
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Error Message */}
+              {error && (
+                <div className="text-red-600 text-sm text-center bg-red-50 p-2 rounded">
+                  {error}
+                </div>
               )}
+
+              {/* Login Button */}
+              <button
+                type="submit"
+                className="w-full bg-purple-600 text-white py-2 px-4 rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled={isLoading}
+              >
+                {isLoading ? 'Signing in...' : 'Sign In'}
+              </button>
+
+              {/* Demo Credentials */}
+              <div className="text-center">
+                <button
+                  type="button"
+                  onClick={fillDemoCredentials}
+                  className="text-sm text-gray-500 hover:text-gray-700 underline"
+                >
+                  Use Demo Credentials
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        {/* Demo Info */}
+        <div className="bg-gray-50 rounded-lg p-4">
+          <h3 className="font-semibold text-sm mb-2">Demo Credentials:</h3>
+          <div className="space-y-1 text-xs">
+            <div className="flex justify-between">
+              <span>Username:</span>
+              <span className="bg-gray-200 px-2 py-1 rounded">admin</span>
             </div>
-
-            <Button
-              type="submit"
-              className="w-full bg-purple-600 hover:bg-purple-700"
-              disabled={isLoading}
-            >
-              {isLoading ? 'Signing in...' : 'Sign In'}
-            </Button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-sm text-muted-foreground mb-2">
-              Demo Admin Credentials
-            </p>
-            <div className="text-xs text-purple-600">
-              <p><strong>Super Admin:</strong> admin@college.edu / admin123</p>
+            <div className="flex justify-between">
+              <span>Password:</span>
+              <span className="bg-gray-200 px-2 py-1 rounded">admin123</span>
             </div>
           </div>
+          <p className="text-xs text-gray-500 mt-2">
+            Or enter any non-empty credentials for demo access
+          </p>
+        </div>
 
-          <div className="mt-4 text-center">
-            <button className="text-sm text-purple-600 hover:text-purple-800 underline">
-              Forgot Password?
-            </button>
+        {/* Portal Links */}
+        <div className="text-center">
+          <p className="text-sm text-gray-600 mb-2">Access other portals:</p>
+          <div className="flex justify-center space-x-2">
+            <a href="/faculty-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-blue-600 hover:bg-gray-50">
+              Faculty Portal
+            </a>
+            <a href="/student-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-green-600 hover:bg-gray-50">
+              Student Portal
+            </a>
+            <a href="/parent-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-orange-600 hover:bg-gray-50">
+              Parent Portal
+            </a>
           </div>
-
-          <div className="mt-6 pt-4 border-t text-center">
-            <p className="text-xs text-muted-foreground">
-              Secure administrative access • Contact IT for support
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   )
 }

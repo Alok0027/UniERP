@@ -60,5 +60,11 @@ export * from './components/erp/user-menu'
 export * from './components/erp/breadcrumb'
 export * from './components/erp/page-header'
 
+// Module-specific components
+export * from './components/modules'
+
+// Authentication components
+export * from './components/auth/login-form'
+
 // Utility exports
 export * from './lib/utils'

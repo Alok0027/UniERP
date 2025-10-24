@@ -8,36 +8,36 @@ export default function Home() {
       title: 'Admin Portal',
       description: 'Complete administrative control and management',
       icon: Shield,
-      href: 'http://localhost:3003',
-      color: 'text-red-600',
-      bgColor: 'bg-red-50',
+      href: '/admin-portal/auth/signin',
+      color: 'text-purple-600',
+      bgColor: 'bg-purple-50',
       features: ['Student Management', 'Faculty Management', 'Academic Planning', 'Financial Oversight']
-    },
-    {
-      title: 'Student Portal',
-      description: 'Student services and academic resources',
-      icon: GraduationCap,
-      href: 'http://localhost:3001',
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-50',
-      features: ['Attendance Tracking', 'Fee Payment', 'Results & Grades', 'Library Services']
     },
     {
       title: 'Faculty Portal',
       description: 'Teaching tools and academic management',
       icon: UserCheck,
-      href: 'http://localhost:3002',
+      href: '/faculty-portal/auth/signin',
+      color: 'text-blue-600',
+      bgColor: 'bg-blue-50',
+      features: ['Timetable Management', 'Attendance Marking', 'Grade Entry', 'Student Analytics']
+    },
+    {
+      title: 'Student Portal',
+      description: 'Student services and academic resources',
+      icon: GraduationCap,
+      href: '/student-portal/auth/signin',
       color: 'text-green-600',
       bgColor: 'bg-green-50',
-      features: ['Timetable Management', 'Attendance Marking', 'Grade Entry', 'Student Analytics']
+      features: ['Attendance Tracking', 'Fee Payment', 'Results & Grades', 'Library Services']
     },
     {
       title: 'Parent Portal',
       description: 'Monitor your child\'s academic progress',
       icon: Heart,
-      href: 'http://localhost:3004',
-      color: 'text-purple-600',
-      bgColor: 'bg-purple-50',
+      href: '/parent-portal/auth/signin',
+      color: 'text-orange-600',
+      bgColor: 'bg-orange-50',
       features: ['Academic Progress', 'Attendance Reports', 'Fee Status', 'Communication']
     }
   ]
@@ -77,8 +77,10 @@ export default function Home() {
         <nav className="flex space-x-4">
           <Link href="#features" className="text-gray-600 hover:text-blue-600 transition-colors">Features</Link>
           <Link href="#portals" className="text-gray-600 hover:text-blue-600 transition-colors">Portals</Link>
-          <Link href="#about" className="text-gray-600 hover:text-blue-600 transition-colors">About</Link>
-          <Button variant="outline" className="ml-2">Login</Button>
+          <Link href="/about" className="text-gray-600 hover:text-blue-600 transition-colors">About</Link>
+          <Link href="/login">
+            <Button variant="outline" className="ml-2">Login</Button>
+          </Link>
         </nav>
       </Header>
 
@@ -207,10 +209,10 @@ export default function Home() {
             <div>
               <h3 className="font-semibold mb-4">Portals</h3>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li><Link href="http://localhost:3003" className="hover:text-white">Admin Portal</Link></li>
-                <li><Link href="http://localhost:3001" className="hover:text-white">Student Portal</Link></li>
-                <li><Link href="http://localhost:3002" className="hover:text-white">Faculty Portal</Link></li>
-                <li><Link href="http://localhost:3004" className="hover:text-white">Parent Portal</Link></li>
+                <li><Link href="/admin-portal/auth/signin" className="hover:text-white">Admin Portal</Link></li>
+                <li><Link href="/student-portal/auth/signin" className="hover:text-white">Student Portal</Link></li>
+                <li><Link href="/faculty-portal/auth/signin" className="hover:text-white">Faculty Portal</Link></li>
+                <li><Link href="/parent-portal/auth/signin" className="hover:text-white">Parent Portal</Link></li>
               </ul>
             </div>
             <div>
