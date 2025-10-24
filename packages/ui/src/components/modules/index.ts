@@ -34,5 +34,11 @@ export * from './alumni/event-management'
 export * from './alumni/networking-platform'
 export * from './alumni/donation-tracking'
 
+// Compliance and Reporting Components
+export * from './compliance/naac-ugc-reports'
+export * from './compliance/audit-trail-system'
+export * from './compliance/data-privacy-controls'
+export * from './compliance/accreditation-tracking'
+
 // Authentication Components
 export * from '../auth/login-form'

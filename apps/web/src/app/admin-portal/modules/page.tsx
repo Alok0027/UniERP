@@ -1,11 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowLeft, Eye, Brain, BarChart3, FileText, Calculator, Users, DollarSign, TrendingUp, Award } from 'lucide-react'
+import { ArrowLeft, Eye, Brain, BarChart3, FileText, Calculator, Users, DollarSign, TrendingUp, Award, Shield, Database } from 'lucide-react'
 
 // Import the actual ERP modules
 import { OnlineProctoring, QuestionBank, AutoGrading, ResultProcessing } from '@college-erp/ui'
 import { PayrollCalculation, PerformanceAppraisal, LeaveManagement, BiometricIntegration } from '@college-erp/ui'
+import { NAACUGCReports, AuditTrailSystem, DataPrivacyControls, AccreditationTracking } from '@college-erp/ui'
 
 export default function ModulesPage() {
   const [activeModule, setActiveModule] = useState<string | null>(null)
@@ -33,6 +34,18 @@ export default function ModulesPage() {
         { id: 'performance', name: 'Performance Appraisal', icon: Award, component: PerformanceAppraisal },
         { id: 'leave', name: 'Leave Management', icon: Users, component: LeaveManagement },
         { id: 'biometric', name: 'Biometric Integration', icon: TrendingUp, component: BiometricIntegration }
+      ]
+    },
+    {
+      id: 'compliance',
+      name: 'Compliance & Reporting',
+      description: 'Regulatory compliance with automated reporting and audit trails',
+      color: 'bg-purple-600',
+      components: [
+        { id: 'naac-ugc', name: 'NAAC/UGC Reports', icon: FileText, component: NAACUGCReports },
+        { id: 'audit-trail', name: 'Audit Trail System', icon: Eye, component: AuditTrailSystem },
+        { id: 'data-privacy', name: 'Data Privacy Controls', icon: Shield, component: DataPrivacyControls },
+        { id: 'accreditation', name: 'Accreditation Tracking', icon: Award, component: AccreditationTracking }
       ]
     }
   ]
@@ -66,6 +79,14 @@ export default function ModulesPage() {
         case 'leave':
           return {}
         case 'biometric':
+          return {}
+        case 'naac-ugc':
+          return {}
+        case 'audit-trail':
+          return {}
+        case 'data-privacy':
+          return {}
+        case 'accreditation':
           return {}
         default:
           return {}
@@ -190,15 +211,15 @@ export default function ModulesPage() {
           <h3 className="text-lg font-semibold text-gray-900 mb-4">System Overview</h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600">6</div>
+              <div className="text-3xl font-bold text-blue-600">7</div>
               <div className="text-sm text-gray-600">Major Modules</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-green-600">24</div>
+              <div className="text-3xl font-bold text-green-600">28</div>
               <div className="text-sm text-gray-600">Components</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600">8</div>
+              <div className="text-3xl font-bold text-purple-600">12</div>
               <div className="text-sm text-gray-600">Active Components</div>
             </div>
             <div className="text-center">

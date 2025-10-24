@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Header } from '@college-erp/ui'
-import { Users, GraduationCap, UserCheck, Heart, BookOpen, Shield, Brain, BarChart3 } from 'lucide-react'
+import { Users, GraduationCap, UserCheck, Heart, BookOpen, Shield, Brain, BarChart3, FileText, Eye, Award } from 'lucide-react'
 
 export default function Home() {
   const portals = [
@@ -78,6 +78,7 @@ export default function Home() {
           <Link href="#features" className="text-gray-600 hover:text-blue-600 transition-colors">Features</Link>
           <Link href="#portals" className="text-gray-600 hover:text-blue-600 transition-colors">Portals</Link>
           <Link href="/about" className="text-gray-600 hover:text-blue-600 transition-colors">About</Link>
+          <Link href="/pwa-demo" className="text-gray-600 hover:text-blue-600 transition-colors">PWA Demo</Link>
           <Link href="/login">
             <Button variant="outline" className="ml-2">Login</Button>
           </Link>
@@ -165,6 +166,173 @@ export default function Home() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Compliance & Regulatory Section */}
+      <section className="py-20 bg-gradient-to-br from-purple-50 to-indigo-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Compliance & Regulatory Excellence
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Comprehensive regulatory compliance management with automated reporting, 
+              audit trails, data privacy controls, and accreditation tracking for Indian educational institutions.
+            </p>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 mb-12">
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                <FileText className="h-6 w-6 text-purple-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">NAAC/UGC Reports</h3>
+              <p className="text-gray-600 text-sm mb-4">
+                Automated compliance reporting with progress tracking and regulatory submissions
+              </p>
+              <div className="flex items-center text-green-600 text-sm font-medium">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                Production Ready
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                <Eye className="h-6 w-6 text-blue-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Audit Trail System</h3>
+              <p className="text-gray-600 text-sm mb-4">
+                Comprehensive logging and security monitoring with real-time alerts
+              </p>
+              <div className="flex items-center text-green-600 text-sm font-medium">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                Production Ready
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                <Shield className="h-6 w-6 text-green-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Data Privacy Controls</h3>
+              <p className="text-gray-600 text-sm mb-4">
+                GDPR-compliant data protection with consent management and privacy requests
+              </p>
+              <div className="flex items-center text-green-600 text-sm font-medium">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                Production Ready
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                <Award className="h-6 w-6 text-orange-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Accreditation Tracking</h3>
+              <p className="text-gray-600 text-sm mb-4">
+                Monitor accreditation status with metrics, benchmarking, and timeline management
+              </p>
+              <div className="flex items-center text-green-600 text-sm font-medium">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                Production Ready
+              </div>
+            </div>
+          </div>
+
+          {/* Compliance Features Grid */}
+          <div className="grid gap-8 md:grid-cols-2 mb-12">
+            <div className="bg-white rounded-xl shadow-lg p-8">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">Regulatory Compliance</h3>
+              <div className="space-y-4">
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">NAAC Grade A++ Ready</h4>
+                    <p className="text-gray-600 text-sm">Complete Self Study Report automation with 7 criteria tracking</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">UGC Compliance</h4>
+                    <p className="text-gray-600 text-sm">Annual reporting and mandatory disclosure automation</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">AICTE & NBA</h4>
+                    <p className="text-gray-600 text-sm">Technical education accreditation and outcome-based education</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-8">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">Security & Privacy</h3>
+              <div className="space-y-4">
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-red-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Complete Audit Trail</h4>
+                    <p className="text-gray-600 text-sm">Every action logged with user, timestamp, and IP tracking</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-yellow-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-yellow-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">GDPR Compliance</h4>
+                    <p className="text-gray-600 text-sm">Data subject rights, consent management, and privacy controls</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-indigo-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Security Monitoring</h4>
+                    <p className="text-gray-600 text-sm">Real-time alerts, threat detection, and incident response</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA Section */}
+          <div className="text-center bg-white rounded-2xl shadow-xl p-12">
+            <h3 className="text-3xl font-bold text-gray-900 mb-4">
+              Experience Complete Compliance Management
+            </h3>
+            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+              Explore our comprehensive compliance and regulatory management system 
+              with real-time dashboards, automated reporting, and industry benchmarking.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/admin-portal/compliance">
+                <Button size="lg" className="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3">
+                  <Shield className="mr-2 h-5 w-5" />
+                  Explore Compliance Suite
+                </Button>
+              </Link>
+              <Link href="/admin-portal/modules">
+                <Button size="lg" variant="outline" className="px-8 py-3">
+                  <Eye className="mr-2 h-5 w-5" />
+                  View All Modules
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
