@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Header } from '@college-erp/ui'
 import { Users, GraduationCap, UserCheck, Heart, BookOpen, Shield, Brain, BarChart3 } from 'lucide-react'
 
 export default function Home() {
@@ -67,23 +67,20 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="flex items-center">
-              <GraduationCap className="h-8 w-8 text-blue-600 mr-3" />
-              <h1 className="text-2xl font-bold text-gray-900">UniERP</h1>
-            </div>
-            <nav className="flex space-x-6">
-              <Link href="#features" className="text-gray-600 hover:text-gray-900">Features</Link>
-              <Link href="#portals" className="text-gray-600 hover:text-gray-900">Portals</Link>
-              <Link href="#about" className="text-gray-600 hover:text-gray-900">About</Link>
-              <Button variant="outline">Login</Button>
-            </nav>
-          </div>
-        </div>
-      </header>
+      {/* Beautiful Header */}
+      <Header 
+        title="UniERP"
+        showSearch={true}
+        notificationCount={3}
+        userName="Guest User"
+      >
+        <nav className="flex space-x-4">
+          <Link href="#features" className="text-gray-600 hover:text-blue-600 transition-colors">Features</Link>
+          <Link href="#portals" className="text-gray-600 hover:text-blue-600 transition-colors">Portals</Link>
+          <Link href="#about" className="text-gray-600 hover:text-blue-600 transition-colors">About</Link>
+          <Button variant="outline" className="ml-2">Login</Button>
+        </nav>
+      </Header>
 
       {/* Hero Section */}
       <section className="py-20">

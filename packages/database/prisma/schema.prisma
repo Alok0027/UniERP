@@ -711,8 +711,10 @@ enum AdmissionStatus {
 
 enum PaymentStatus {
   PENDING
+  COMPLETED
   PAID
   FAILED
+  CANCELLED
   REFUNDED
 }
 
@@ -1275,13 +1277,6 @@ model PaymentTransaction {
   @@map("payment_transactions")
 }
 
-enum PaymentStatus {
-  PENDING
-  COMPLETED
-  FAILED
-  CANCELLED
-  REFUNDED
-}
 
 // Document Management Model
 model Document {

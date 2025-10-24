@@ -2,6 +2,7 @@ import { NextAuthOptions } from 'next-auth'
 import { PrismaAdapter } from '@next-auth/prisma-adapter'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import { db, verifyPassword } from '@college-erp/database'
+import './types'
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(db),
@@ -78,7 +79,7 @@ export const authOptions: NextAuthOptions = {
       return token
     },
     async session({ session, token }) {
-      if (token) {
+      if (token && session.user) {
         session.user.id = token.sub!
         session.user.role = token.role as string
         session.user.student = token.student as any

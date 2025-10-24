@@ -1,4 +1,5 @@
 import Pusher from 'pusher'
+import PusherClient from 'pusher-js'
 
 export const pusher = new Pusher({
   appId: process.env.PUSHER_APP_ID!,
@@ -9,6 +10,6 @@ export const pusher = new Pusher({
 })
 
 // Client-side Pusher for frontend
-export const pusherClient = new Pusher(process.env.NEXT_PUBLIC_PUSHER_KEY!, {
+export const pusherClient = new PusherClient(process.env.NEXT_PUBLIC_PUSHER_KEY!, {
   cluster: process.env.NEXT_PUBLIC_PUSHER_CLUSTER!,
 })
