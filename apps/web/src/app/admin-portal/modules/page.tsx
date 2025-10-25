@@ -1,12 +1,14 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowLeft, Eye, Brain, BarChart3, FileText, Calculator, Users, DollarSign, TrendingUp, Award, Shield, Database } from 'lucide-react'
+import { ArrowLeft, Eye, Brain, BarChart3, FileText, Calculator, Users, DollarSign, TrendingUp, Award, Shield, Database, CreditCard, MessageSquare, Fingerprint, FolderOpen, Zap } from 'lucide-react'
 
 // Import the actual ERP modules
 import { OnlineProctoring, QuestionBank, AutoGrading, ResultProcessing } from '@college-erp/ui'
 import { PayrollCalculation, PerformanceAppraisal, LeaveManagement, BiometricIntegration } from '@college-erp/ui'
 import { NAACUGCReports, AuditTrailSystem, DataPrivacyControls, AccreditationTracking } from '@college-erp/ui'
+import { PaymentGatewayIntegration, SMSEmailService, DocumentManagement, ReportGeneration } from '@college-erp/ui'
+import { BiometricIntegration as IntegrationBiometric } from '@college-erp/ui'
 
 export default function ModulesPage() {
   const [activeModule, setActiveModule] = useState<string | null>(null)
@@ -46,6 +48,19 @@ export default function ModulesPage() {
         { id: 'audit-trail', name: 'Audit Trail System', icon: Eye, component: AuditTrailSystem },
         { id: 'data-privacy', name: 'Data Privacy Controls', icon: Shield, component: DataPrivacyControls },
         { id: 'accreditation', name: 'Accreditation Tracking', icon: Award, component: AccreditationTracking }
+      ]
+    },
+    {
+      id: 'integration',
+      name: 'Integration Components',
+      description: 'Technical integrations for payments, messaging, biometrics, and reporting',
+      color: 'bg-green-600',
+      components: [
+        { id: 'payment-gateway', name: 'Payment Gateway', icon: CreditCard, component: PaymentGatewayIntegration },
+        { id: 'sms-email', name: 'SMS/Email Service', icon: MessageSquare, component: SMSEmailService },
+        { id: 'biometric', name: 'Biometric Integration', icon: Fingerprint, component: IntegrationBiometric },
+        { id: 'document-mgmt', name: 'Document Management', icon: FolderOpen, component: DocumentManagement },
+        { id: 'report-gen', name: 'Report Generation', icon: BarChart3, component: ReportGeneration }
       ]
     }
   ]
@@ -87,6 +102,16 @@ export default function ModulesPage() {
         case 'data-privacy':
           return {}
         case 'accreditation':
+          return {}
+        case 'payment-gateway':
+          return {}
+        case 'sms-email':
+          return {}
+        case 'biometric':
+          return {}
+        case 'document-mgmt':
+          return {}
+        case 'report-gen':
           return {}
         default:
           return {}
@@ -211,15 +236,15 @@ export default function ModulesPage() {
           <h3 className="text-lg font-semibold text-gray-900 mb-4">System Overview</h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600">7</div>
+              <div className="text-3xl font-bold text-blue-600">8</div>
               <div className="text-sm text-gray-600">Major Modules</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-green-600">28</div>
+              <div className="text-3xl font-bold text-green-600">33</div>
               <div className="text-sm text-gray-600">Components</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600">12</div>
+              <div className="text-3xl font-bold text-purple-600">17</div>
               <div className="text-sm text-gray-600">Active Components</div>
             </div>
             <div className="text-center">

@@ -26,7 +26,7 @@ export * from './transport/parent-tracking'
 export * from './hr/payroll-calculation'
 export * from './hr/performance-appraisal'
 export * from './hr/leave-management'
-export * from './hr/biometric-integration'
+export { BiometricIntegration as HRBiometricIntegration } from './hr/biometric-integration'
 
 // Alumni Management Components
 export * from './alumni/alumni-database'
@@ -39,6 +39,13 @@ export * from './compliance/naac-ugc-reports'
 export * from './compliance/audit-trail-system'
 export * from './compliance/data-privacy-controls'
 export * from './compliance/accreditation-tracking'
+
+// Integration Components
+export * from './integration/payment-gateway'
+export * from './integration/sms-email-service'
+export * from './integration/biometric-integration'
+export * from './integration/document-management'
+export * from './integration/report-generation'
 
 // Authentication Components
 export * from '../auth/login-form'

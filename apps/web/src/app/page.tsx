@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Header } from '@college-erp/ui'
-import { Users, GraduationCap, UserCheck, Heart, BookOpen, Shield, Brain, BarChart3, FileText, Eye, Award } from 'lucide-react'
+import { Users, GraduationCap, UserCheck, Heart, BookOpen, Shield, Brain, BarChart3, FileText, Eye, Award, CreditCard, MessageSquare, Fingerprint, FolderOpen, Zap } from 'lucide-react'
 
 export default function Home() {
   const portals = [
@@ -337,21 +337,216 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Integration Components Section */}
+      <section className="py-20 bg-gradient-to-br from-green-50 to-blue-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Integration Components
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Advanced technical integrations for payment processing, messaging, biometric authentication, 
+              document management, and automated report generation.
+            </p>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mb-12">
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                <CreditCard className="h-6 w-6 text-green-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Payment Gateway</h3>
+              <p className="text-gray-600 text-sm mb-4">
+                Multi-provider payment integration with Razorpay, PayU, PhonePe support and transaction management
+              </p>
+              <div className="flex items-center text-green-600 text-sm font-medium">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                Production Ready
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                <MessageSquare className="h-6 w-6 text-blue-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">SMS/Email Service</h3>
+              <p className="text-gray-600 text-sm mb-4">
+                Bulk messaging system with templates, campaigns, and multi-provider support
+              </p>
+              <div className="flex items-center text-green-600 text-sm font-medium">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                Production Ready
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                <Fingerprint className="h-6 w-6 text-purple-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Biometric Integration</h3>
+              <p className="text-gray-600 text-sm mb-4">
+                Hardware interface for fingerprint, face, iris scanners with attendance tracking
+              </p>
+              <div className="flex items-center text-green-600 text-sm font-medium">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                Production Ready
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                <FolderOpen className="h-6 w-6 text-orange-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Document Management</h3>
+              <p className="text-gray-600 text-sm mb-4">
+                File upload, processing system with version control and permission management
+              </p>
+              <div className="flex items-center text-green-600 text-sm font-medium">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                Production Ready
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+              <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                <BarChart3 className="h-6 w-6 text-red-600" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Report Generation</h3>
+              <p className="text-gray-600 text-sm mb-4">
+                PDF/Excel export functionality with templates and automated scheduling
+              </p>
+              <div className="flex items-center text-green-600 text-sm font-medium">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                Production Ready
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow border-2 border-dashed border-gray-200">
+              <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-4">
+                <Zap className="h-6 w-6 text-gray-400" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">More Integrations</h3>
+              <p className="text-gray-600 text-sm mb-4">
+                Additional integrations available in the full system
+              </p>
+              <div className="flex items-center text-gray-500 text-sm font-medium">
+                <div className="w-2 h-2 bg-gray-400 rounded-full mr-2"></div>
+                Coming Soon
+              </div>
+            </div>
+          </div>
+
+          {/* Integration Features Grid */}
+          <div className="grid gap-8 md:grid-cols-2 mb-12">
+            <div className="bg-white rounded-xl shadow-lg p-8">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">Payment & Financial</h3>
+              <div className="space-y-4">
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Multi-Gateway Support</h4>
+                    <p className="text-gray-600 text-sm">Razorpay, PayU, PhonePe with automatic failover</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Real-time Tracking</h4>
+                    <p className="text-gray-600 text-sm">Transaction monitoring with instant notifications</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Analytics Dashboard</h4>
+                    <p className="text-gray-600 text-sm">Success rates, volume tracking, settlement monitoring</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-8">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">Communication & Security</h3>
+              <div className="space-y-4">
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-orange-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Bulk Messaging</h4>
+                    <p className="text-gray-600 text-sm">SMS/Email campaigns with template management</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-red-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Biometric Security</h4>
+                    <p className="text-gray-600 text-sm">Multi-modal authentication with device management</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <div className="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                    <div className="w-2 h-2 bg-indigo-600 rounded-full"></div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Document Security</h4>
+                    <p className="text-gray-600 text-sm">Version control, permissions, and audit trails</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA Section */}
+          <div className="text-center bg-white rounded-2xl shadow-xl p-12">
+            <h3 className="text-3xl font-bold text-gray-900 mb-4">
+              Explore Integration Components
+            </h3>
+            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+              Experience our comprehensive integration suite with payment processing, 
+              messaging services, biometric authentication, and automated reporting.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/admin-portal/modules">
+                <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white px-8 py-3">
+                  <Zap className="mr-2 h-5 w-5" />
+                  View Integration Suite
+                </Button>
+              </Link>
+              <Link href="/admin-portal/compliance">
+                <Button size="lg" variant="outline" className="px-8 py-3">
+                  <Shield className="mr-2 h-5 w-5" />
+                  Compliance Dashboard
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Stats Section */}
       <section className="py-16 bg-blue-600 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-4 text-center">
             <div>
-              <div className="text-4xl font-bold mb-2">20+</div>
-              <div className="text-blue-100">Comprehensive Modules</div>
+              <div className="text-4xl font-bold mb-2">33+</div>
+              <div className="text-blue-100">Production Components</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">5</div>
-              <div className="text-blue-100">Dedicated Portals</div>
+              <div className="text-4xl font-bold mb-2">8</div>
+              <div className="text-blue-100">Major Modules</div>
             </div>
             <div>
               <div className="text-4xl font-bold mb-2">100%</div>
-              <div className="text-blue-100">Compliance Ready</div>
+              <div className="text-blue-100">Integration Ready</div>
             </div>
             <div>
               <div className="text-4xl font-bold mb-2">24/7</div>

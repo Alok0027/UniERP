@@ -1,0 +1,5 @@
+export { PaymentGatewayIntegration } from './payment-gateway'
+export { SMSEmailService } from './sms-email-service'
+export { BiometricIntegration } from './biometric-integration'
+export { DocumentManagement } from './document-management'
+export { ReportGeneration } from './report-generation'
