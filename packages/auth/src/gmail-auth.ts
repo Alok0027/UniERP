@@ -129,7 +129,7 @@ export class CollegeAuthService {
   }
 
   // Create student profile
-  static async createStudentProfile(userId: string, studentId: string, userData: any) {
+  static async createStudentProfile(userId: string, studentId: string, userData: any): Promise<any> {
     const admissionNumber = `ADM${new Date().getFullYear()}${(await db.student.count() + 1).toString().padStart(6, '0')}`
     
     return db.student.create({
@@ -162,7 +162,7 @@ export class CollegeAuthService {
   }
 
   // Create faculty profile
-  static async createFacultyProfile(userId: string, employeeId: string, userData: any) {
+  static async createFacultyProfile(userId: string, employeeId: string, userData: any): Promise<any> {
     return db.faculty.create({
       data: {
         userId,
@@ -178,7 +178,7 @@ export class CollegeAuthService {
   }
 
   // Create staff profile
-  static async createStaffProfile(userId: string, employeeId: string, userData: any) {
+  static async createStaffProfile(userId: string, employeeId: string, userData: any): Promise<any> {
     return db.staff.create({
       data: {
         userId,
@@ -192,7 +192,7 @@ export class CollegeAuthService {
   }
 
   // Authenticate with college ID
-  static async authenticateWithCollegeId(collegeId: string, password: string) {
+  static async authenticateWithCollegeId(collegeId: string, password: string): Promise<any> {
     const user = await db.user.findFirst({
       where: {
         OR: [

@@ -83,12 +83,12 @@ export async function POST(request: NextRequest) {
         uploadedBy: session.user.id,
         studentId: studentId || null,
         status: 'PENDING_VERIFICATION',
-        metadata: {
+        metadata: JSON.stringify({
           originalName: file.name,
           uploadTimestamp: new Date().toISOString(),
           userAgent: request.headers.get('user-agent'),
           ipAddress: request.headers.get('x-forwarded-for') || 'unknown'
-        }
+        })
       }
     })
 
@@ -112,13 +112,7 @@ export async function POST(request: NextRequest) {
         resource: 'DOCUMENT',
         resourceId: document.id,
         ipAddress: request.headers.get('x-forwarded-for') || 'unknown',
-        userAgent: request.headers.get('user-agent') || 'unknown',
-        metadata: {
-          fileName: file.name,
-          fileSize: file.size,
-          documentType,
-          category
-        }
+        userAgent: request.headers.get('user-agent') || 'unknown'
       }
     })
 
@@ -164,7 +158,7 @@ export async function GET(request: NextRequest) {
       const parentStudents = await db.student.findMany({
         where: { parentId: session.user.parent?.id }
       })
-      whereClause.studentId = { in: parentStudents.map(s => s.id) }
+      whereClause.studentId = { in: parentStudents.map((s: any) => s.id) }
     } else if (studentId && ['ADMIN', 'FACULTY'].includes(session.user.role)) {
       whereClause.studentId = studentId
     }
@@ -188,7 +182,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      documents: documents.map(doc => ({
+      documents: documents.map((doc: any) => ({
         id: doc.id,
         fileName: doc.fileName,
         fileSize: doc.fileSize,

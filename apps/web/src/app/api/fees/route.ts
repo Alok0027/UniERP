@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
     const where = {
       AND: [
         { academicYear },
-        status ? { status } : {},
+        status ? { status: status as any } : {},
         course ? { student: { course: { contains: course, mode: 'insensitive' as const } } } : {},
         studentId ? { studentId } : {},
         // If user is a student, only show their own records
@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
         // If user is a parent, only show their children's records
         session.user.role === 'PARENT' ? { student: { parentId: session.user.parent?.id } } : {},
       ]
-    }
+    } as any
 
     const [feeRecords, total] = await Promise.all([
       db.feeRecord.findMany({

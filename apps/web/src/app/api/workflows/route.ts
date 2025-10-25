@@ -100,7 +100,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      workflows: workflows.map(workflow => ({
+      workflows: workflows.map((workflow: any) => ({
         id: workflow.id,
         workflowType: workflow.workflowType,
         entityType: workflow.entityType,
@@ -308,7 +308,7 @@ function getWorkflowSteps(workflowType: string) {
     ]
   }
 
-  return workflows[workflowType] || []
+  return (workflows as Record<string, any[]>)[workflowType] || []
 }
 
 async function executeAutomatedAction(workflow: any, step: any) {

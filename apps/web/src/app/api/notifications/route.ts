@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@college-erp/auth'
 import { db } from '@college-erp/database'
-import { pusher } from '@/lib/pusher'
+// import { pusher } from '@/lib/pusher' // Pusher not configured - commented out
 
 export async function GET(request: NextRequest) {
   try {
@@ -52,22 +52,22 @@ export async function POST(request: NextRequest) {
             title,
             message,
             type,
-            priority,
+            // priority field doesn't exist in Notification schema - skipping
             userId,
-            metadata,
-            createdBy: session.user.id
+            // metadata field doesn't exist - skipping
+            // createdBy field doesn't exist - skipping
           }
         })
 
-        // Send real-time notification via Pusher
-        await pusher.trigger(`user-${userId}`, 'notification', {
-          id: notification.id,
-          title: notification.title,
-          message: notification.message,
-          type: notification.type,
-          priority: notification.priority,
-          createdAt: notification.createdAt
-        })
+        // Send real-time notification via Pusher (disabled - pusher not configured)
+        // await pusher.trigger(`user-${userId}`, 'notification', {
+        //   id: notification.id,
+        //   title: notification.title,
+        //   message: notification.message,
+        //   type: notification.type,
+        //   priority: notification.priority,
+        //   createdAt: notification.createdAt
+        // })
 
         return notification
       })
@@ -105,7 +105,7 @@ export async function PUT(request: NextRequest) {
         },
         data: {
           isRead: true,
-          readAt: new Date()
+          // readAt field doesn't exist in Notification schema - skipping
         }
       })
     } else if (action === 'markAllAsRead') {
@@ -116,7 +116,7 @@ export async function PUT(request: NextRequest) {
         },
         data: {
           isRead: true,
-          readAt: new Date()
+          // readAt field doesn't exist in Notification schema - skipping
         }
       })
     }

@@ -43,6 +43,9 @@ async function main() {
           }
         }
       },
+      include: {
+        faculty: true
+      }
     }),
     prisma.user.create({
       data: {
@@ -65,6 +68,9 @@ async function main() {
           }
         }
       },
+      include: {
+        faculty: true
+      }
     }),
   ])
   console.log('✅ Created faculty users')
@@ -95,6 +101,9 @@ async function main() {
         }
       }
     },
+    include: {
+      parent: true
+    }
   })
   console.log('✅ Created parent user')
 
@@ -141,6 +150,9 @@ async function main() {
           }
         }
       },
+      include: {
+        student: true
+      }
     }),
     prisma.user.create({
       data: {
@@ -182,6 +194,9 @@ async function main() {
           }
         }
       },
+      include: {
+        student: true
+      }
     }),
   ])
   console.log('✅ Created student users')

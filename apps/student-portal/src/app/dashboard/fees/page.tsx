@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
-import { DollarSign, AlertCircle, CheckCircle, Calendar, Download, CreditCard, Smartphone } from 'lucide-react'
+import { DollarSign, AlertCircle, CheckCircle, Calendar, Download, CreditCard, Smartphone, Clock, Receipt } from 'lucide-react'
 import Script from 'next/script'
 
 interface FeeRecord {

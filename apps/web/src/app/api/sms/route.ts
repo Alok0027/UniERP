@@ -54,12 +54,12 @@ export async function POST(request: NextRequest) {
             sentBy: session.user.id,
             twilioSid: smsResult.sid,
             sentAt: new Date(),
-            metadata: {
+            metadata: JSON.stringify({
               messageType,
               priority,
               twilioStatus: smsResult.status,
               scheduledAt: scheduleAt
-            }
+            })
           }
         })
 
@@ -73,12 +73,7 @@ export async function POST(request: NextRequest) {
             resource: 'SMS',
             resourceId: smsRecord.id,
             ipAddress: request.headers.get('x-forwarded-for') || 'unknown',
-            userAgent: request.headers.get('user-agent') || 'unknown',
-            metadata: {
-              recipientPhone: phoneNumber,
-              messageType,
-              twilioSid: smsResult.sid
-            }
+            userAgent: request.headers.get('user-agent') || 'unknown'
           }
         })
 
@@ -95,12 +90,12 @@ export async function POST(request: NextRequest) {
             priority: priority || 'NORMAL',
             status: 'FAILED',
             sentBy: session.user.id,
-            error: error.message,
-            metadata: {
+            error: (error as Error).message,
+            metadata: JSON.stringify({
               messageType,
               priority,
-              error: error.message
-            }
+              error: (error as Error).message
+            })
           }
         })
       }
@@ -146,7 +141,7 @@ export async function GET(request: NextRequest) {
       const parentStudents = await db.student.findMany({
         where: { parentId: session.user.parent?.id }
       })
-      whereClause.recipientId = { in: parentStudents.map(s => s.userId) }
+      whereClause.recipientId = { in: parentStudents.map((s: any) => s.userId) }
     }
 
     const smsRecords = await db.sMSRecord.findMany({
@@ -165,7 +160,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      smsRecords: smsRecords.map(record => ({
+      smsRecords: smsRecords.map((record: any) => ({
         id: record.id,
         phoneNumber: record.phoneNumber,
         message: record.message,
@@ -205,12 +200,12 @@ export async function PUT(request: NextRequest) {
       data: {
         status: MessageStatus.toUpperCase(),
         error: ErrorMessage || null,
-        metadata: {
+        metadata: JSON.stringify({
           twilioStatus: MessageStatus,
           errorCode: ErrorCode,
           errorMessage: ErrorMessage,
           updatedAt: new Date().toISOString()
-        }
+        })
       }
     })
 

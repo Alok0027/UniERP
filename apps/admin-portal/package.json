@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "build": "next build",
-    "dev": "next dev --port 3003",
+    "dev": "next dev --port 3005",
     "lint": "next lint",
-    "start": "next start --port 3003",
+    "start": "next start --port 3005",
     "type-check": "tsc --noEmit",
     "clean": "rm -rf .next"
   },

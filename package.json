@@ -18,17 +18,21 @@
     "dev:parent": "cd apps/parent-portal && pnpm dev",
     "lint": "turbo run lint",
     "test": "turbo run test",
-    "clean": "turbo run clean",
+    "clean": "turbo run clean && rm -rf apps/*/.next packages/*/dist",
+    "clean:cache": "rm -rf apps/*/.next apps/*/node_modules/.cache node_modules/.cache",
+    "tsc": "turbo run type-check",
     "type-check": "turbo run type-check",
+    "type-check:all": "pnpm -r --parallel type-check",
     "db:generate": "turbo run db:generate",
     "db:push": "turbo run db:push",
     "db:studio": "turbo run db:studio"
   },
   "devDependencies": {
     "@turbo/gen": "^1.10.12",
+    "@types/node": "^20.19.21",
+    "concurrently": "^8.2.2",
     "turbo": "^1.10.12",
-    "typescript": "^5.2.2",
-    "concurrently": "^8.2.2"
+    "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@8.15.6",
   "engines": {

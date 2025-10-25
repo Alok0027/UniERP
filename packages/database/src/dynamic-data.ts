@@ -90,10 +90,10 @@ export class DynamicDataService {
       }
     })
 
-    return students.map(student => {
+    return students.map((student: any) => {
       const totalClasses = student.attendanceRecords.length
       const presentClasses = student.attendanceRecords.filter(
-        record => record.status === 'PRESENT'
+        (record: any) => record.status === 'PRESENT'
       ).length
       
       const attendancePercentage = totalClasses > 0 ? (presentClasses / totalClasses) * 100 : 0
@@ -107,7 +107,7 @@ export class DynamicDataService {
         totalClasses,
         presentClasses
       }
-    }).filter(student => student.attendancePercentage < threshold)
+    }).filter((student: any) => student.attendancePercentage < threshold)
   }
 
   // Get department-wise attendance
@@ -118,19 +118,19 @@ export class DynamicDataService {
     })
 
     const attendanceByDept = await Promise.all(
-      departments.map(async (dept) => {
+      departments.map(async (dept: any) => {
         const facultyInDept = await db.faculty.findMany({
           where: { department: dept.department },
           include: { attendanceRecords: true }
         })
 
         const totalRecords = facultyInDept.reduce(
-          (sum, faculty) => sum + faculty.attendanceRecords.length, 0
+          (sum: number, faculty: any) => sum + faculty.attendanceRecords.length, 0
         )
         
         const presentRecords = facultyInDept.reduce(
-          (sum, faculty) => sum + faculty.attendanceRecords.filter(
-            record => record.status === 'PRESENT'
+          (sum: number, faculty: any) => sum + faculty.attendanceRecords.filter(
+            (record: any) => record.status === 'PRESENT'
           ).length, 0
         )
 
@@ -154,7 +154,7 @@ export class DynamicDataService {
       }
     })
     
-    return result._sum.paidAmount || 0
+    return Number(result._sum.paidAmount || 0)
   }
 
   // Get pending fee amount
@@ -179,13 +179,14 @@ export class DynamicDataService {
     
     const paidAmount = await this.getTotalFeeCollection()
     
-    return totalAmount._sum.totalAmount > 0 
-      ? (paidAmount / totalAmount._sum.totalAmount) * 100 
+    const total = totalAmount._sum.totalAmount ? Number(totalAmount._sum.totalAmount) : 0
+    return total > 0 
+      ? (paidAmount / total) * 100 
       : 0
   }
 
   // Get fee defaulters
-  static async getFeeDefaulters() {
+  static async getFeeDefaulters(): Promise<any[]> {
     return db.feeRecord.findMany({
       where: {
         academicYear: this.getCurrentAcademicYear(),
@@ -223,7 +224,7 @@ export class DynamicDataService {
     })
 
     return Promise.all(
-      popularBooks.map(async (record) => {
+      popularBooks.map(async (record: any) => {
         const book = await db.book.findUnique({
           where: { id: record.bookId }
         })
@@ -260,7 +261,7 @@ export class DynamicDataService {
     return db.examResult.groupBy({
       by: ['examinationId'],
       _count: { id: true }
-    }).then(results => results.length)
+    }).then((results: any) => results.length)
   }
 
   // Get current academic year
@@ -331,7 +332,7 @@ export class DynamicDataService {
     if (!parent) return {}
 
     return {
-      children: parent.students.map(student => ({
+      children: parent.students.map((student: any) => ({
         name: `${student.user.firstName} ${student.user.lastName}`,
         course: student.course,
         semester: student.semester,
@@ -409,7 +410,7 @@ export class DynamicDataService {
   }
 
   // Department-specific data methods
-  static async getStudentDataByDepartment(department: string) {
+  static async getStudentDataByDepartment(department: string): Promise<any[]> {
     return db.student.findMany({
       where: {
         course: { contains: department, mode: 'insensitive' }
@@ -420,7 +421,7 @@ export class DynamicDataService {
     })
   }
 
-  static async getAttendanceDataByDepartment(department: string) {
+  static async getAttendanceDataByDepartment(department: string): Promise<any[]> {
     const subjects = await db.subject.findMany({
       where: {
         course: {
@@ -429,7 +430,7 @@ export class DynamicDataService {
       }
     })
 
-    const subjectIds = subjects.map(s => s.id)
+    const subjectIds = subjects.map((s: any) => s.id)
     
     return db.attendanceRecord.findMany({
       where: {
@@ -442,6 +443,87 @@ export class DynamicDataService {
           }
         },
         subject: true
+      }
+    })
+  }
+
+  static async getAdmissionDataByDepartment(department: string): Promise<any[]> {
+    return db.admissionForm.findMany({
+      where: {
+        course: { contains: department, mode: 'insensitive' }
+      },
+      include: {
+        student: {
+          include: {
+            user: { select: { firstName: true, lastName: true, email: true } }
+          }
+        }
+      }
+    })
+  }
+
+  static async getAcademicDataByDepartment(department: string) {
+    return db.subject.findMany({
+      where: {
+        course: {
+          name: { contains: department, mode: 'insensitive' }
+        }
+      },
+      include: {
+        course: true
+      }
+    })
+  }
+
+  static async getExaminationDataByDepartment(department: string): Promise<any[]> {
+    return db.examResult.findMany({
+      where: {
+        student: {
+          course: { contains: department, mode: 'insensitive' }
+        }
+      },
+      include: {
+        student: {
+          include: {
+            user: { select: { firstName: true, lastName: true } }
+          }
+        },
+        examination: true
+      }
+    })
+  }
+
+  static async getFeeDataByDepartment(department: string): Promise<any[]> {
+    return db.feeRecord.findMany({
+      where: {
+        student: {
+          course: { contains: department, mode: 'insensitive' }
+        }
+      },
+      include: {
+        student: {
+          include: {
+            user: { select: { firstName: true, lastName: true } }
+          }
+        }
+      }
+    })
+  }
+
+  static async getLibraryDataByDepartment(department: string): Promise<any[]> {
+    return db.libraryRecord.findMany({
+      where: {
+        student: {
+          course: { contains: department, mode: 'insensitive' }
+        }
+      },
+      include: {
+        student: {
+          include: {
+            user: { select: { firstName: true, lastName: true } }
+          }
+        },
+        book: true
       }
     })
   }

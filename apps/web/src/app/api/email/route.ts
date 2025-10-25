@@ -7,7 +7,7 @@ import { writeFile } from 'fs/promises'
 import { join } from 'path'
 
 // Create transporter for SMTP
-const transporter = nodemailer.createTransporter({
+const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: parseInt(process.env.SMTP_PORT || '587'),
   secure: false,
@@ -94,13 +94,13 @@ export async function POST(request: NextRequest) {
               path: att.path,
               contentType: att.contentType
             })),
-            metadata: {
+            metadata: JSON.stringify({
               messageType,
               priority,
               scheduledAt: scheduleAt,
               smtpResponse: emailResult.response,
               attachmentCount: attachments.length
-            }
+            })
           }
         })
 
@@ -114,13 +114,7 @@ export async function POST(request: NextRequest) {
             resource: 'EMAIL',
             resourceId: emailRecord.id,
             ipAddress: request.headers.get('x-forwarded-for') || 'unknown',
-            userAgent: request.headers.get('user-agent') || 'unknown',
-            metadata: {
-              recipientEmail: recipient.email,
-              subject,
-              messageType,
-              attachmentCount: attachments.length
-            }
+            userAgent: request.headers.get('user-agent') || 'unknown'
           }
         })
 
@@ -139,13 +133,13 @@ export async function POST(request: NextRequest) {
             status: 'FAILED',
             sentBy: session.user.id,
             emailProvider: 'SMTP',
-            error: error.message,
-            metadata: {
+            error: (error as Error).message,
+            metadata: JSON.stringify({
               messageType,
               priority,
-              error: error.message,
+              error: (error as Error).message,
               attachmentCount: attachments.length
-            }
+            })
           }
         })
       }
@@ -190,7 +184,7 @@ export async function GET(request: NextRequest) {
       const parentStudents = await db.student.findMany({
         where: { parentId: session.user.parent?.id }
       })
-      whereClause.recipientId = { in: parentStudents.map(s => s.userId) }
+      whereClause.recipientId = { in: parentStudents.map((s: any) => s.userId) }
     }
 
     const emailRecords = await db.emailRecord.findMany({
@@ -209,7 +203,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      emailRecords: emailRecords.map(record => ({
+      emailRecords: emailRecords.map((record: any) => ({
         id: record.id,
         recipientEmail: record.recipientEmail,
         subject: record.subject,

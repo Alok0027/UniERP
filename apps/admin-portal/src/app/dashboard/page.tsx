@@ -129,7 +129,7 @@ export default function AdminDashboardPage() {
         />
         <StatsCard
           title="Monthly Revenue"
-          value={`₹${(overview?.totalRevenue / 100000)?.toFixed(1)}L` || '₹0'}
+          value={`₹${((overview?.totalRevenue || 0) / 100000)?.toFixed(1)}L`}
           icon={DollarSign}
           color="yellow"
         />

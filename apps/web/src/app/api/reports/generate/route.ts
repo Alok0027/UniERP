@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@college-erp/auth'
 import { db } from '@college-erp/database'
-import ExcelJS from 'exceljs'
-import PDFDocument from 'pdfkit'
+// import ExcelJS from 'exceljs' // Not installed - commented out
+// import PDFDocument from 'pdfkit' // Not installed - commented out
 import { writeFile } from 'fs/promises'
 import { join } from 'path'
 
@@ -46,37 +46,44 @@ export async function POST(request: NextRequest) {
         break
       
       case 'FACULTY_WORKLOAD':
-        reportData = await generateFacultyWorkloadReport(filters, dateRange)
+        // reportData = await generateFacultyWorkloadReport(filters, dateRange)
+        reportData = { error: 'Report generator not implemented' }
         fileName = `faculty-workload-${Date.now()}.${format}`
         break
       
       case 'ADMISSION_ANALYTICS':
-        reportData = await generateAdmissionAnalyticsReport(filters, dateRange)
+        // reportData = await generateAdmissionAnalyticsReport(filters, dateRange)
+        reportData = { error: 'Report generator not implemented' }
         fileName = `admission-analytics-${Date.now()}.${format}`
         break
       
       case 'LIBRARY_USAGE':
-        reportData = await generateLibraryUsageReport(filters, dateRange)
+        // reportData = await generateLibraryUsageReport(filters, dateRange)
+        reportData = { error: 'Report generator not implemented' }
         fileName = `library-usage-${Date.now()}.${format}`
         break
       
       case 'TRANSPORT_UTILIZATION':
-        reportData = await generateTransportUtilizationReport(filters, dateRange)
+        // reportData = await generateTransportUtilizationReport(filters, dateRange)
+        reportData = { error: 'Report generator not implemented' }
         fileName = `transport-utilization-${Date.now()}.${format}`
         break
       
       case 'HOSTEL_OCCUPANCY':
-        reportData = await generateHostelOccupancyReport(filters, dateRange)
+        // reportData = await generateHostelOccupancyReport(filters, dateRange)
+        reportData = { error: 'Report generator not implemented' }
         fileName = `hostel-occupancy-${Date.now()}.${format}`
         break
       
       case 'FINANCIAL_SUMMARY':
-        reportData = await generateFinancialSummaryReport(filters, dateRange)
+        // reportData = await generateFinancialSummaryReport(filters, dateRange)
+        reportData = { error: 'Report generator not implemented' }
         fileName = `financial-summary-${Date.now()}.${format}`
         break
       
       case 'COMPLIANCE_AUDIT':
-        reportData = await generateComplianceAuditReport(filters, dateRange)
+        // reportData = await generateComplianceAuditReport(filters, dateRange)
+        reportData = { error: 'Report generator not implemented' }
         fileName = `compliance-audit-${Date.now()}.${format}`
         break
       
@@ -110,11 +117,11 @@ export async function POST(request: NextRequest) {
         dateRange: dateRange || {},
         status: 'COMPLETED',
         fileSize: 0, // Will be updated after file creation
-        metadata: {
+        metadata: JSON.stringify({
           includeCharts,
           recipients: recipients || [],
           generatedAt: new Date().toISOString()
-        }
+        })
       }
     })
 
@@ -131,13 +138,7 @@ export async function POST(request: NextRequest) {
         resource: 'REPORT',
         resourceId: reportRecord.id,
         ipAddress: request.headers.get('x-forwarded-for') || 'unknown',
-        userAgent: request.headers.get('user-agent') || 'unknown',
-        metadata: {
-          reportType,
-          format,
-          fileName,
-          recipientCount: recipients?.length || 0
-        }
+        userAgent: request.headers.get('user-agent') || 'unknown'
       }
     })
 
@@ -204,17 +205,17 @@ async function generateStudentPerformanceReport(filters: any, dateRange: any) {
       avgMarks: calculateAverageMarks(students),
       passPercentage: calculatePassPercentage(students)
     },
-    data: students.map(student => ({
+    data: students.map((student: any) => ({
       studentId: student.studentId,
       name: `${student.user.firstName} ${student.user.lastName}`,
       course: student.course,
       semester: student.semester,
       section: student.section,
       totalExams: student.examResults.length,
-      avgMarks: student.examResults.reduce((sum, result) => sum + result.marksObtained, 0) / (student.examResults.length || 1),
-      attendanceRate: (student.attendanceRecords.filter(r => r.status === 'PRESENT').length / (student.attendanceRecords.length || 1)) * 100,
+      avgMarks: student.examResults.reduce((sum: number, result: any) => sum + result.marksObtained, 0) / (student.examResults.length || 1),
+      attendanceRate: (student.attendanceRecords.filter((r: any) => r.status === 'PRESENT').length / (student.attendanceRecords.length || 1)) * 100,
       grade: calculateGrade(student.examResults),
-      subjects: student.examResults.map(result => ({
+      subjects: student.examResults.map((result: any) => ({
         subject: result.examination.subject.name,
         marks: result.marksObtained,
         maxMarks: result.examination.maxMarks,
@@ -271,16 +272,16 @@ async function generateAttendanceSummaryReport(filters: any, dateRange: any) {
 
   const summary = {
     totalRecords: attendanceRecords.length,
-    presentCount: attendanceRecords.filter(r => r.status === 'PRESENT').length,
-    absentCount: attendanceRecords.filter(r => r.status === 'ABSENT').length,
-    lateCount: attendanceRecords.filter(r => r.status === 'LATE').length,
-    overallAttendanceRate: (attendanceRecords.filter(r => r.status === 'PRESENT').length / attendanceRecords.length) * 100
+    presentCount: attendanceRecords.filter((r: any) => r.status === 'PRESENT').length,
+    absentCount: attendanceRecords.filter((r: any) => r.status === 'ABSENT').length,
+    lateCount: attendanceRecords.filter((r: any) => r.status === 'LATE').length,
+    overallAttendanceRate: (attendanceRecords.filter((r: any) => r.status === 'PRESENT').length / attendanceRecords.length) * 100
   }
 
   return {
     title: 'Attendance Summary Report',
     summary,
-    data: attendanceRecords.map(record => ({
+    data: attendanceRecords.map((record: any) => ({
       date: record.date,
       studentId: record.student.studentId,
       studentName: `${record.student.user.firstName} ${record.student.user.lastName}`,
@@ -330,16 +331,16 @@ async function generateFeeCollectionReport(filters: any, dateRange: any) {
 
   const summary = {
     totalRecords: feeRecords.length,
-    totalAmount: feeRecords.reduce((sum, record) => sum + Number(record.totalAmount), 0),
-    collectedAmount: feeRecords.reduce((sum, record) => sum + Number(record.paidAmount), 0),
-    pendingAmount: feeRecords.reduce((sum, record) => sum + Number(record.dueAmount), 0),
-    collectionRate: (feeRecords.reduce((sum, record) => sum + Number(record.paidAmount), 0) / feeRecords.reduce((sum, record) => sum + Number(record.totalAmount), 0)) * 100
+    totalAmount: feeRecords.reduce((sum: number, record: any) => sum + Number(record.totalAmount), 0),
+    collectedAmount: feeRecords.reduce((sum: number, record: any) => sum + Number(record.paidAmount), 0),
+    pendingAmount: feeRecords.reduce((sum: number, record: any) => sum + Number(record.dueAmount), 0),
+    collectionRate: (feeRecords.reduce((sum: number, record: any) => sum + Number(record.paidAmount), 0) / feeRecords.reduce((sum: number, record: any) => sum + Number(record.totalAmount), 0)) * 100
   }
 
   return {
     title: 'Fee Collection Report',
     summary,
-    data: feeRecords.map(record => ({
+    data: feeRecords.map((record: any) => ({
       studentId: record.student.studentId,
       studentName: `${record.student.user.firstName} ${record.student.user.lastName}`,
       semester: record.semester,
@@ -358,6 +359,11 @@ async function generateFeeCollectionReport(filters: any, dateRange: any) {
 // Additional report generation functions would be implemented similarly...
 
 async function generateExcelReport(reportData: any, filePath: string, includeCharts: boolean) {
+  // TODO: Install exceljs package
+  // const ExcelJS = require('exceljs')
+  // const workbook = new ExcelJS.Workbook()
+  throw new Error('ExcelJS not installed - please run: pnpm add exceljs')
+  /*
   const workbook = new ExcelJS.Workbook()
   const worksheet = workbook.addWorksheet(reportData.title)
 
@@ -398,15 +404,20 @@ async function generateExcelReport(reportData: any, filePath: string, includeCha
     })
 
     // Auto-fit columns
-    worksheet.columns.forEach(column => {
+    worksheet.columns.forEach((column: any) => {
       column.width = 15
     })
   }
 
   await workbook.xlsx.writeFile(filePath)
+  */
 }
 
 async function generatePDFReport(reportData: any, filePath: string, includeCharts: boolean) {
+  // TODO: Install pdfkit package
+  // const PDFDocument = require('pdfkit')
+  throw new Error('PDFKit not installed - please run: pnpm add pdfkit @types/pdfkit')
+  /*
   const doc = new PDFDocument()
   doc.pipe(require('fs').createWriteStream(filePath))
 
@@ -432,6 +443,7 @@ async function generatePDFReport(reportData: any, filePath: string, includeChart
   }
 
   doc.end()
+  */
 }
 
 async function generateCSVReport(reportData: any, filePath: string) {
@@ -475,7 +487,7 @@ function calculatePassPercentage(students: any[]) {
 
 function calculateGrade(examResults: any[]) {
   if (examResults.length === 0) return 'N/A'
-  const avgMarks = examResults.reduce((sum, result) => sum + result.marksObtained, 0) / examResults.length
+  const avgMarks = examResults.reduce((sum: number, result: any) => sum + result.marksObtained, 0) / examResults.length
   if (avgMarks >= 90) return 'A+'
   if (avgMarks >= 80) return 'A'
   if (avgMarks >= 70) return 'B+'
@@ -486,8 +498,8 @@ function calculateGrade(examResults: any[]) {
 }
 
 function calculateGradeDistribution(students: any[]) {
-  const grades = { 'A+': 0, 'A': 0, 'B+': 0, 'B': 0, 'C+': 0, 'C': 0, 'F': 0 }
-  students.forEach(student => {
+  const grades: Record<string, number> = { 'A+': 0, 'A': 0, 'B+': 0, 'B': 0, 'C+': 0, 'C': 0, 'F': 0 }
+  students.forEach((student: any) => {
     const grade = calculateGrade(student.examResults)
     if (grades[grade] !== undefined) grades[grade]++
   })

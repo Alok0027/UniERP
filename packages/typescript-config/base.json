@@ -15,7 +15,10 @@
     "preserveWatchOutput": true,
     "skipLibCheck": true,
     "strict": true,
-    "strictNullChecks": true
+    "strictNullChecks": true,
+    "target": "ES2017",
+    "lib": ["ES2017"],
+    "downlevelIteration": true
   },
   "exclude": [
     "node_modules"

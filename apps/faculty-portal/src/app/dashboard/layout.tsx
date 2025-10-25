@@ -24,7 +24,8 @@ import {
   Library,
   Video,
   Upload,
-  Download
+  Download,
+  TrendingUp
 } from 'lucide-react'
 
 const facultySidebarItems = [

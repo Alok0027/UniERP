@@ -40,9 +40,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(createErrorResponse('Insufficient permissions'), { status: 403 })
     }
 
-    // Calculate new amounts
-    const newPaidAmount = feeRecord.paidAmount + amount
-    const newDueAmount = feeRecord.totalAmount - newPaidAmount
+    // Calculate new amounts (convert Decimal to number for arithmetic)
+    const newPaidAmount = Number(feeRecord.paidAmount) + amount
+    const newDueAmount = Number(feeRecord.totalAmount) - newPaidAmount
 
     if (newPaidAmount > feeRecord.totalAmount) {
       return NextResponse.json(createErrorResponse('Payment amount exceeds due amount'), { status: 400 })

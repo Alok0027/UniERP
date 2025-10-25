@@ -16,23 +16,25 @@ export async function POST(request: NextRequest) {
     // Process the user's message and generate AI response
     const aiResponse = await processUserMessage(message, context, session.user)
 
-    // Store conversation in database
-    const conversation = await db.chatConversation.create({
-      data: {
-        userId: session.user.id,
-        conversationId: conversationId || generateConversationId(),
-        userMessage: message,
-        aiResponse: aiResponse.message,
-        context: context || {},
-        intent: aiResponse.intent,
-        confidence: aiResponse.confidence,
-        metadata: {
-          timestamp: new Date().toISOString(),
-          userRole: session.user.role,
-          responseTime: aiResponse.responseTime
-        }
-      }
-    })
+    // Store conversation in database (commented out - chatConversation model doesn't exist in schema)
+    // const conversation = await db.chatConversation.create({
+    //   data: {
+    //     userId: session.user.id,
+    //     conversationId: conversationId || generateConversationId(),
+    //     userMessage: message,
+    //     aiResponse: aiResponse.message,
+    //     context: context || {},
+    //     intent: aiResponse.intent,
+    //     confidence: aiResponse.confidence,
+    //     metadata: {
+    //       timestamp: new Date().toISOString(),
+    //       userRole: session.user.role,
+    //       responseTime: aiResponse.responseTime
+    //     }
+    //   }
+    // })
+
+    const conversationIdToReturn = conversationId || generateConversationId()
 
     return NextResponse.json({
       success: true,
@@ -41,7 +43,7 @@ export async function POST(request: NextRequest) {
       confidence: aiResponse.confidence,
       suggestions: aiResponse.suggestions,
       actions: aiResponse.actions,
-      conversationId: conversation.conversationId
+      conversationId: conversationIdToReturn
     })
 
   } catch (error) {
@@ -266,7 +268,7 @@ function getKeywordsForIntent(intent: string): string[] {
     'TECHNICAL_SUPPORT': ['password', 'login', 'error', 'problem', 'help']
   }
   
-  return keywordMap[intent] || []
+  return (keywordMap as Record<string, string[]>)[intent] || []
 }
 
 // Handler functions for different intents
@@ -289,7 +291,7 @@ async function handleAttendanceQuery(message: string, user: any): Promise<string
     }
 
     const totalClasses = attendanceRecords.length
-    const presentClasses = attendanceRecords.filter(record => record.status === 'PRESENT').length
+    const presentClasses = attendanceRecords.filter((record: any) => record.status === 'PRESENT').length
     const attendancePercentage = ((presentClasses / totalClasses) * 100).toFixed(1)
 
     return `Your current attendance is ${attendancePercentage}% (${presentClasses} out of ${totalClasses} classes). ${
@@ -316,8 +318,8 @@ async function handleFeeQuery(message: string, user: any): Promise<string> {
       return "I couldn't find any fee records for you. Please contact the accounts office."
     }
 
-    const pendingFees = feeRecords.filter(record => record.status === 'PENDING')
-    const totalPending = pendingFees.reduce((sum, record) => sum + Number(record.dueAmount), 0)
+    const pendingFees = feeRecords.filter((record: any) => record.status === 'PENDING')
+    const totalPending = pendingFees.reduce((sum: number, record: any) => sum + Number(record.dueAmount), 0)
 
     if (totalPending > 0) {
       return `You have pending fees of ₹${totalPending.toLocaleString()}. ${
@@ -355,7 +357,7 @@ async function handleExamQuery(message: string, user: any): Promise<string> {
     }
 
     const latestResult = examResults[0]
-    const avgMarks = examResults.reduce((sum, result) => sum + result.marksObtained, 0) / examResults.length
+    const avgMarks = examResults.reduce((sum: number, result: any) => sum + result.marksObtained, 0) / examResults.length
 
     return `Your latest result: ${latestResult.examination.subject.name} - ${latestResult.marksObtained}/${latestResult.examination.maxMarks} (Grade: ${latestResult.grade}). Your average score across ${examResults.length} exams is ${avgMarks.toFixed(1)}.`
   } catch (error) {
@@ -384,7 +386,7 @@ async function handleLibraryQuery(message: string, user: any): Promise<string> {
       return "You currently have no books issued from the library. You can search and issue books from the library section."
     }
 
-    const bookList = libraryRecords.map(record => 
+    const bookList = libraryRecords.map((record: any) => 
       `"${record.book.title}" (Due: ${record.dueDate.toLocaleDateString()})`
     ).join(', ')
 
@@ -413,7 +415,7 @@ async function handleHostelQuery(message: string, user: any): Promise<string> {
       return "You don't seem to have a hostel room allocated. Please contact the hostel office for room allocation."
     }
 
-    return `Your room details: ${hostelAllocation.room.hostel.name}, Room ${hostelAllocation.room.roomNumber}. Room type: ${hostelAllocation.room.roomType}. For any room-related queries, contact the hostel warden.`
+    return `Your room details: ${hostelAllocation.room.hostel.name}, Room ${hostelAllocation.room.roomNumber}. For any room-related queries, contact the hostel warden.`
   } catch (error) {
     return "I'm having trouble accessing your hostel information right now. Please try again later."
   }

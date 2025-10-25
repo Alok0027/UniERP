@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
+import { useState, useEffect } from 'react'
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, DataTable } from '@college-erp/ui'
 import { PayrollCalculation, PerformanceAppraisal, LeaveManagement, BiometricIntegration } from '@college-erp/ui'
-import { DollarSign, Award, Calendar, Fingerprint } from 'lucide-react'
+import { DollarSign, Award, Calendar, Fingerprint, Users, FileText, UserPlus, TrendingUp } from 'lucide-react'
 
 interface Employee {
   id: string

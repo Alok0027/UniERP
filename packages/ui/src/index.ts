@@ -25,9 +25,15 @@ export * from './components/ui/tooltip'
 
 // Layout components (only existing ones)
 export * from './components/layout/header'
+export * from './components/layout/sidebar'
 
 // ERP components (only existing ones)
 export * from './components/erp/breadcrumb'
+export * from './components/erp/dashboard-card'
+export * from './components/erp/stats-card'
+
+// Data components
+export * from './components/data/data-table'
 
 // Module components
 export * from './components/modules'

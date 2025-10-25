@@ -46,9 +46,9 @@ export default function ExaminationsPage() {
       case 'questions':
         return <QuestionBank />
       case 'grading':
-        return <AutoGrading />
+        return <AutoGrading examId="EXAM001" />
       case 'results':
-        return <ResultProcessing />
+        return <ResultProcessing examType="semester" academicYear="2023-2024" />
       default:
         return null
     }

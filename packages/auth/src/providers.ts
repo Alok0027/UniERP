@@ -33,7 +33,7 @@ export const createUser = async (userData: CreateUserData) => {
   return userWithoutPassword
 }
 
-export const getUserById = async (id: string) => {
+export const getUserById = async (id: string): Promise<any> => {
   const user = await db.user.findUnique({
     where: { id },
     include: {
@@ -53,7 +53,7 @@ export const getUserById = async (id: string) => {
   return userWithoutPassword
 }
 
-export const getUserByEmail = async (email: string) => {
+export const getUserByEmail = async (email: string): Promise<any> => {
   const user = await db.user.findUnique({
     where: { email },
     include: {
