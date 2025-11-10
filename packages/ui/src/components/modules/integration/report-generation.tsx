@@ -279,7 +279,7 @@ export function ReportGeneration() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Report Generation</h2>
+          <h2 className="text-3xl font-medium tracking-tight">Report Generation</h2>
           <p className="text-muted-foreground">
             PDF/Excel export functionality with automated report generation
           </p>
@@ -300,11 +300,11 @@ export function ReportGeneration() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Templates</CardTitle>
+            <CardTitle className="text-sm font-normal">Active Templates</CardTitle>
             <FileText className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{activeTemplates}</div>
+            <div className="text-2xl font-medium">{activeTemplates}</div>
             <p className="text-xs text-muted-foreground">
               Out of {reportTemplates.length} total
             </p>
@@ -313,11 +313,11 @@ export function ReportGeneration() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Scheduled Reports</CardTitle>
+            <CardTitle className="text-sm font-normal">Scheduled Reports</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{scheduledReports}</div>
+            <div className="text-2xl font-medium">{scheduledReports}</div>
             <p className="text-xs text-muted-foreground">
               Automated generation
             </p>
@@ -326,11 +326,11 @@ export function ReportGeneration() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Generated Today</CardTitle>
+            <CardTitle className="text-sm font-normal">Generated Today</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{todayReports}</div>
+            <div className="text-2xl font-medium">{todayReports}</div>
             <p className="text-xs text-muted-foreground">
               Reports created today
             </p>
@@ -339,11 +339,11 @@ export function ReportGeneration() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Success Rate</CardTitle>
+            <CardTitle className="text-sm font-normal">Success Rate</CardTitle>
             <CheckCircle className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">94.2%</div>
+            <div className="text-2xl font-medium">94.2%</div>
             <p className="text-xs text-muted-foreground">
               Generation success rate
             </p>
@@ -421,15 +421,15 @@ export function ReportGeneration() {
                   <CardContent>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                       <div>
-                        <span className="text-sm font-medium">Parameters:</span>
+                        <span className="text-sm font-normal">Parameters:</span>
                         <p className="text-sm">{template.parameters.length} required</p>
                       </div>
                       <div>
-                        <span className="text-sm font-medium">Generated:</span>
+                        <span className="text-sm font-normal">Generated:</span>
                         <p className="text-sm">{template.generationCount} times</p>
                       </div>
                       <div>
-                        <span className="text-sm font-medium">Last Run:</span>
+                        <span className="text-sm font-normal">Last Run:</span>
                         <p className="text-sm">
                           {template.lastGenerated 
                             ? new Date(template.lastGenerated).toLocaleDateString()
@@ -438,7 +438,7 @@ export function ReportGeneration() {
                         </p>
                       </div>
                       <div>
-                        <span className="text-sm font-medium">Schedule:</span>
+                        <span className="text-sm font-normal">Schedule:</span>
                         <p className="text-sm">
                           {template.schedule?.isActive 
                             ? `${template.schedule.frequency} at ${template.schedule.time}`
@@ -503,7 +503,7 @@ export function ReportGeneration() {
                         <TableRow key={report.id}>
                           <TableCell>
                             <div>
-                              <div className="font-medium">{report.templateName}</div>
+                              <div className="font-normal">{report.templateName}</div>
                               <div className="text-sm text-muted-foreground">
                                 {new Date(report.generatedAt).toLocaleString()}
                               </div>
@@ -596,7 +596,7 @@ export function ReportGeneration() {
                         <div className="flex items-center space-x-3">
                           <CategoryIcon className="h-5 w-5 text-blue-600" />
                           <div>
-                            <div className="font-medium">{template.name}</div>
+                            <div className="font-normal">{template.name}</div>
                             <div className="text-sm text-muted-foreground">
                               {template.schedule?.frequency} at {template.schedule?.time}
                             </div>
@@ -611,13 +611,13 @@ export function ReportGeneration() {
                       </div>
                       <div className="grid grid-cols-2 gap-4 text-sm">
                         <div>
-                          <span className="font-medium">Recipients:</span>
+                          <span className="font-normal">Recipients:</span>
                           <p className="text-muted-foreground">
                             {template.schedule?.recipients.length} email(s)
                           </p>
                         </div>
                         <div>
-                          <span className="font-medium">Last Generated:</span>
+                          <span className="font-normal">Last Generated:</span>
                           <p className="text-muted-foreground">
                             {template.lastGenerated 
                               ? new Date(template.lastGenerated).toLocaleDateString()
@@ -645,19 +645,19 @@ export function ReportGeneration() {
                 <div className="space-y-4">
                   <div className="flex justify-between">
                     <span className="text-sm">Academic Reports</span>
-                    <span className="font-medium">45%</span>
+                    <span className="font-normal">45%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">Financial Reports</span>
-                    <span className="font-medium">30%</span>
+                    <span className="font-normal">30%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">HR Reports</span>
-                    <span className="font-medium">15%</span>
+                    <span className="font-normal">15%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">Administrative</span>
-                    <span className="font-medium">10%</span>
+                    <span className="font-normal">10%</span>
                   </div>
                 </div>
               </CardContent>
@@ -671,19 +671,19 @@ export function ReportGeneration() {
                 <div className="space-y-4">
                   <div className="flex justify-between">
                     <span className="text-sm">PDF Documents</span>
-                    <span className="font-medium">60%</span>
+                    <span className="font-normal">60%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">Excel Spreadsheets</span>
-                    <span className="font-medium">25%</span>
+                    <span className="font-normal">25%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">CSV Files</span>
-                    <span className="font-medium">10%</span>
+                    <span className="font-normal">10%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">Word Documents</span>
-                    <span className="font-medium">5%</span>
+                    <span className="font-normal">5%</span>
                   </div>
                 </div>
               </CardContent>

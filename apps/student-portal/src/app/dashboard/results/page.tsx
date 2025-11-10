@@ -191,7 +191,7 @@ export default function StudentResultsPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Examination Results</h1>
+          <h1 className="text-3xl font-medium">Examination Results</h1>
           <p className="text-muted-foreground">
             View your academic performance and examination results
           </p>
@@ -218,10 +218,10 @@ export default function StudentResultsPage() {
                   <stat.icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-500">
+                  <p className="text-sm font-normal text-gray-500">
                     {stat.title}
                   </p>
-                  <p className="text-2xl font-bold">{stat.value}</p>
+                  <p className="text-2xl font-medium">{stat.value}</p>
                 </div>
               </div>
             </CardContent>
@@ -253,7 +253,7 @@ export default function StudentResultsPage() {
                 }`}>
                   <CardContent className="p-4">
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-medium">Semester {semester.semester}</h3>
+                      <h3 className="font-normal">Semester {semester.semester}</h3>
                       <span className={`text-xs px-2 py-1 rounded-full ${performance.bgColor} ${performance.color}`}>
                         {performance.level}
                       </span>
@@ -261,11 +261,11 @@ export default function StudentResultsPage() {
                     <div className="space-y-2">
                       <div className="flex justify-between">
                         <span className="text-sm text-gray-600">SGPA:</span>
-                        <span className="font-bold text-lg">{semester.sgpa}</span>
+                        <span className="font-medium text-lg">{semester.sgpa}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-sm text-gray-600">Credits:</span>
-                        <span className="font-medium">{semester.totalCredits}</span>
+                        <span className="font-normal">{semester.totalCredits}</span>
                       </div>
                       <div className="w-full bg-gray-200 rounded-full h-2">
                         <div 
@@ -305,7 +305,7 @@ export default function StudentResultsPage() {
                       <FileText className="w-6 h-6 text-blue-600" />
                     </div>
                     <div>
-                      <h4 className="font-medium">{result.examination.subject.name}</h4>
+                      <h4 className="font-normal">{result.examination.subject.name}</h4>
                       <p className="text-sm text-gray-500">
                         {result.examination.subject.code} • {result.examination.examType}
                       </p>
@@ -316,10 +316,10 @@ export default function StudentResultsPage() {
                   </div>
                   <div className="text-right">
                     <div className="flex items-center space-x-2">
-                      <span className="text-lg font-bold">
+                      <span className="text-lg font-medium">
                         {result.marksObtained}/{result.examination.maxMarks}
                       </span>
-                      <span className={`text-lg font-bold ${getGradeColor(result.grade)}`}>
+                      <span className={`text-lg font-medium ${getGradeColor(result.grade)}`}>
                         {result.grade}
                       </span>
                     </div>
@@ -350,7 +350,7 @@ export default function StudentResultsPage() {
                 return (
                   <div key={index} className="space-y-2">
                     <div className="flex justify-between text-sm">
-                      <span className={`font-medium ${getGradeColor(grade)}`}>Grade {grade}</span>
+                      <span className={`font-normal ${getGradeColor(grade)}`}>Grade {grade}</span>
                       <span>{count} subjects ({percentage.toFixed(0)}%)</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
@@ -400,13 +400,13 @@ export default function StudentResultsPage() {
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-b">
-                  <th className="text-left p-3 font-medium">Subject</th>
-                  <th className="text-left p-3 font-medium">Code</th>
-                  <th className="text-left p-3 font-medium">Credits</th>
-                  <th className="text-left p-3 font-medium">Exam Type</th>
-                  <th className="text-left p-3 font-medium">Marks</th>
-                  <th className="text-left p-3 font-medium">Grade</th>
-                  <th className="text-left p-3 font-medium">Percentage</th>
+                  <th className="text-left p-3 font-normal">Subject</th>
+                  <th className="text-left p-3 font-normal">Code</th>
+                  <th className="text-left p-3 font-normal">Credits</th>
+                  <th className="text-left p-3 font-normal">Exam Type</th>
+                  <th className="text-left p-3 font-normal">Marks</th>
+                  <th className="text-left p-3 font-normal">Grade</th>
+                  <th className="text-left p-3 font-normal">Percentage</th>
                 </tr>
               </thead>
               <tbody>
@@ -424,11 +424,11 @@ export default function StudentResultsPage() {
                         {result.examination.examType}
                       </span>
                     </td>
-                    <td className="p-3 font-medium">
+                    <td className="p-3 font-normal">
                       {result.marksObtained}/{result.examination.maxMarks}
                     </td>
                     <td className="p-3">
-                      <span className={`font-bold ${getGradeColor(result.grade)}`}>
+                      <span className={`font-medium ${getGradeColor(result.grade)}`}>
                         {result.grade}
                       </span>
                     </td>
@@ -448,7 +448,7 @@ export default function StudentResultsPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <Download className="w-8 h-8 mx-auto mb-2 text-blue-600" />
-            <h3 className="font-medium">Download Transcript</h3>
+            <h3 className="font-normal">Download Transcript</h3>
             <p className="text-sm text-gray-500 mt-1">Get official academic transcript</p>
             <Button className="mt-3" size="sm">Download</Button>
           </CardContent>
@@ -457,7 +457,7 @@ export default function StudentResultsPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <BarChart3 className="w-8 h-8 mx-auto mb-2 text-green-600" />
-            <h3 className="font-medium">Performance Analytics</h3>
+            <h3 className="font-normal">Performance Analytics</h3>
             <p className="text-sm text-gray-500 mt-1">Detailed performance analysis</p>
             <Button className="mt-3" size="sm" variant="outline">View Analytics</Button>
           </CardContent>
@@ -466,7 +466,7 @@ export default function StudentResultsPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <Trophy className="w-8 h-8 mx-auto mb-2 text-purple-600" />
-            <h3 className="font-medium">Achievements</h3>
+            <h3 className="font-normal">Achievements</h3>
             <p className="text-sm text-gray-500 mt-1">View academic achievements</p>
             <Button className="mt-3" size="sm" variant="outline">View All</Button>
           </CardContent>

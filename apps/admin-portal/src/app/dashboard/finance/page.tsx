@@ -191,7 +191,7 @@ export default function FinanceManagementPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Finance & Inventory Management</h1>
+          <h1 className="text-3xl font-medium">Finance & Inventory Management</h1>
           <p className="text-muted-foreground">
             Manage accounts, transactions, budgets, and inventory
           </p>
@@ -217,17 +217,17 @@ export default function FinanceManagementPage() {
                 <div className={`p-2 rounded-lg ${stat.bgColor}`}>
                   <stat.icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
-                <span className={`text-sm font-medium ${
+                <span className={`text-sm font-normal ${
                   stat.change.startsWith('+') ? 'text-green-600' : 'text-red-600'
                 }`}>
                   {stat.change}
                 </span>
               </div>
               <div className="mt-4">
-                <p className="text-sm font-medium text-gray-500">
+                <p className="text-sm font-normal text-gray-500">
                   {stat.title}
                 </p>
-                <p className="text-2xl font-bold">{stat.value}</p>
+                <p className="text-2xl font-medium">{stat.value}</p>
               </div>
             </CardContent>
           </Card>
@@ -263,10 +263,10 @@ export default function FinanceManagementPage() {
                         type === 'REVENUE' ? 'bg-blue-500' :
                         'bg-orange-500'
                       }`}></div>
-                      <span className="text-sm font-medium">{type}</span>
+                      <span className="text-sm font-normal">{type}</span>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-bold">₹{(typeBalance / 100000).toFixed(1)}L</p>
+                      <p className="text-sm font-medium">₹{(typeBalance / 100000).toFixed(1)}L</p>
                       <p className="text-xs text-gray-500">{percentage.toFixed(1)}%</p>
                     </div>
                   </div>
@@ -294,13 +294,13 @@ export default function FinanceManagementPage() {
                 recentTransactions.map((transaction, index) => (
                   <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
                     <div>
-                      <h4 className="font-medium text-sm">{transaction.description}</h4>
+                      <h4 className="font-normal text-sm">{transaction.description}</h4>
                       <p className="text-xs text-gray-500">
                         {transaction.reference} • {new Date(transaction.date).toLocaleDateString()}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className={`font-bold text-sm ${
+                      <p className={`font-medium text-sm ${
                         transaction.type === 'CREDIT' ? 'text-green-600' : 'text-red-600'
                       }`}>
                         {transaction.type === 'CREDIT' ? '+' : '-'}₹{transaction.amount.toLocaleString()}
@@ -333,7 +333,7 @@ export default function FinanceManagementPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`py-2 px-1 border-b-2 font-medium text-sm ${
+              className={`py-2 px-1 border-b-2 font-normal text-sm ${
                 activeTab === tab.id
                   ? 'border-primary text-primary'
                   : 'border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground'
@@ -413,7 +413,7 @@ export default function FinanceManagementPage() {
                   return (
                     <div key={index} className="space-y-2">
                       <div className="flex justify-between text-sm">
-                        <span className="font-medium">{item.category}</span>
+                        <span className="font-normal">{item.category}</span>
                         <span className={isOverBudget ? 'text-red-600' : 'text-green-600'}>
                           {percentage.toFixed(1)}%
                         </span>
@@ -453,10 +453,10 @@ export default function FinanceManagementPage() {
                 ].map((item, index) => (
                   <div key={index} className="flex justify-between items-center p-3 border rounded">
                     <div>
-                      <span className="font-medium text-sm">{item.category}</span>
+                      <span className="font-normal text-sm">{item.category}</span>
                       <p className="text-xs text-gray-500">{item.percentage}% of total budget</p>
                     </div>
-                    <span className="font-bold">₹{(item.amount / 10000000).toFixed(1)}Cr</span>
+                    <span className="font-medium">₹{(item.amount / 10000000).toFixed(1)}Cr</span>
                   </div>
                 ))}
               </div>
@@ -470,7 +470,7 @@ export default function FinanceManagementPage() {
           <Card className="hover:shadow-md transition-shadow cursor-pointer">
             <CardContent className="p-6 text-center">
               <FileText className="w-8 h-8 mx-auto mb-2 text-blue-600" />
-              <h3 className="font-medium">Balance Sheet</h3>
+              <h3 className="font-normal">Balance Sheet</h3>
               <p className="text-sm text-gray-500 mt-1">Assets, liabilities, and equity</p>
               <Button className="mt-3" size="sm">Generate</Button>
             </CardContent>
@@ -479,7 +479,7 @@ export default function FinanceManagementPage() {
           <Card className="hover:shadow-md transition-shadow cursor-pointer">
             <CardContent className="p-6 text-center">
               <BarChart3 className="w-8 h-8 mx-auto mb-2 text-green-600" />
-              <h3 className="font-medium">P&L Statement</h3>
+              <h3 className="font-normal">P&L Statement</h3>
               <p className="text-sm text-gray-500 mt-1">Profit and loss analysis</p>
               <Button className="mt-3" size="sm" variant="outline">Generate</Button>
             </CardContent>
@@ -488,7 +488,7 @@ export default function FinanceManagementPage() {
           <Card className="hover:shadow-md transition-shadow cursor-pointer">
             <CardContent className="p-6 text-center">
               <TrendingUp className="w-8 h-8 mx-auto mb-2 text-purple-600" />
-              <h3 className="font-medium">Cash Flow</h3>
+              <h3 className="font-normal">Cash Flow</h3>
               <p className="text-sm text-gray-500 mt-1">Cash inflows and outflows</p>
               <Button className="mt-3" size="sm" variant="outline">Generate</Button>
             </CardContent>

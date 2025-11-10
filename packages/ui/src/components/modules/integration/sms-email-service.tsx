@@ -274,7 +274,7 @@ export function SMSEmailService() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">SMS & Email Service</h2>
+          <h2 className="text-3xl font-medium tracking-tight">SMS & Email Service</h2>
           <p className="text-muted-foreground">
             Bulk messaging system with templates and campaign management
           </p>
@@ -295,11 +295,11 @@ export function SMSEmailService() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Messages Sent</CardTitle>
+            <CardTitle className="text-sm font-normal">Messages Sent</CardTitle>
             <Send className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalSent.toLocaleString()}</div>
+            <div className="text-2xl font-medium">{totalSent.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground">
               This month
             </p>
@@ -308,11 +308,11 @@ export function SMSEmailService() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Delivery Rate</CardTitle>
+            <CardTitle className="text-sm font-normal">Delivery Rate</CardTitle>
             <CheckCircle className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{deliveryRate.toFixed(1)}%</div>
+            <div className="text-2xl font-medium">{deliveryRate.toFixed(1)}%</div>
             <p className="text-xs text-muted-foreground">
               +1.2% from last month
             </p>
@@ -321,11 +321,11 @@ export function SMSEmailService() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Templates</CardTitle>
+            <CardTitle className="text-sm font-normal">Active Templates</CardTitle>
             <FileText className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-medium">
               {messageTemplates.filter(t => t.isActive).length}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -336,11 +336,11 @@ export function SMSEmailService() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Campaigns</CardTitle>
+            <CardTitle className="text-sm font-normal">Active Campaigns</CardTitle>
             <Zap className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-medium">
               {campaigns.filter(c => c.status === 'sending' || c.status === 'scheduled').length}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -373,7 +373,7 @@ export function SMSEmailService() {
                       <div className="flex items-center space-x-3">
                         <MessageSquare className="h-5 w-5 text-blue-600" />
                         <div>
-                          <p className="font-medium">{provider.name}</p>
+                          <p className="font-normal">{provider.name}</p>
                           <p className="text-sm text-muted-foreground">
                             {provider.used}/{provider.dailyLimit} used
                           </p>
@@ -399,7 +399,7 @@ export function SMSEmailService() {
                       <div className="flex items-center space-x-3">
                         <Mail className="h-5 w-5 text-green-600" />
                         <div>
-                          <p className="font-medium">{provider.name}</p>
+                          <p className="font-normal">{provider.name}</p>
                           <p className="text-sm text-muted-foreground">
                             {provider.used}/{provider.dailyLimit} used
                           </p>
@@ -429,7 +429,7 @@ export function SMSEmailService() {
                       <div className="flex items-center space-x-4">
                         <IconComponent className="h-5 w-5 text-muted-foreground" />
                         <div>
-                          <p className="font-medium">{campaign.name}</p>
+                          <p className="font-normal">{campaign.name}</p>
                           <p className="text-sm text-muted-foreground">
                             {campaign.sent}/{campaign.recipients} sent • {campaign.delivered} delivered
                           </p>
@@ -480,7 +480,7 @@ export function SMSEmailService() {
                         <TableRow key={campaign.id}>
                           <TableCell>
                             <div>
-                              <div className="font-medium">{campaign.name}</div>
+                              <div className="font-normal">{campaign.name}</div>
                               <div className="text-sm text-muted-foreground">by {campaign.createdBy}</div>
                             </div>
                           </TableCell>
@@ -569,16 +569,16 @@ export function SMSEmailService() {
                       <CardContent>
                         {template.subject && (
                           <div className="mb-3">
-                            <span className="text-sm font-medium">Subject:</span>
+                            <span className="text-sm font-normal">Subject:</span>
                             <p className="text-sm text-muted-foreground">{template.subject}</p>
                           </div>
                         )}
                         <div className="mb-3">
-                          <span className="text-sm font-medium">Content:</span>
+                          <span className="text-sm font-normal">Content:</span>
                           <p className="text-sm text-muted-foreground line-clamp-2">{template.content}</p>
                         </div>
                         <div className="mb-4">
-                          <span className="text-sm font-medium">Variables:</span>
+                          <span className="text-sm font-normal">Variables:</span>
                           <div className="flex flex-wrap gap-1 mt-1">
                             {template.variables.map((variable) => (
                               <Badge key={variable} variant="outline" className="text-xs">
@@ -642,19 +642,19 @@ export function SMSEmailService() {
                   <CardContent>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                       <div>
-                        <span className="text-sm font-medium">Daily Limit:</span>
-                        <p className="text-lg font-bold">{provider.dailyLimit.toLocaleString()}</p>
+                        <span className="text-sm font-normal">Daily Limit:</span>
+                        <p className="text-lg font-medium">{provider.dailyLimit.toLocaleString()}</p>
                       </div>
                       <div>
-                        <span className="text-sm font-medium">Used Today:</span>
-                        <p className="text-lg font-bold">{provider.used.toLocaleString()}</p>
+                        <span className="text-sm font-normal">Used Today:</span>
+                        <p className="text-lg font-medium">{provider.used.toLocaleString()}</p>
                       </div>
                       <div>
-                        <span className="text-sm font-medium">Delivery Rate:</span>
-                        <p className="text-lg font-bold">{provider.deliveryRate}%</p>
+                        <span className="text-sm font-normal">Delivery Rate:</span>
+                        <p className="text-lg font-medium">{provider.deliveryRate}%</p>
                       </div>
                       <div>
-                        <span className="text-sm font-medium">API Key:</span>
+                        <span className="text-sm font-normal">API Key:</span>
                         <p className="text-sm font-mono">{provider.apiKey || 'Not configured'}</p>
                       </div>
                     </div>
@@ -721,7 +721,7 @@ export function SMSEmailService() {
                           <TableCell>
                             <div className="max-w-xs">
                               {log.subject && (
-                                <div className="font-medium text-sm">{log.subject}</div>
+                                <div className="font-normal text-sm">{log.subject}</div>
                               )}
                               <div className="text-sm text-muted-foreground truncate">
                                 {log.content}

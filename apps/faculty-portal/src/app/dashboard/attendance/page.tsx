@@ -207,7 +207,7 @@ export default function FacultyAttendancePage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Attendance Management</h1>
+          <h1 className="text-3xl font-medium">Attendance Management</h1>
           <p className="text-muted-foreground">
             Mark attendance, view reports, and track student participation
           </p>
@@ -234,10 +234,10 @@ export default function FacultyAttendancePage() {
                   <stat.icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-500">
+                  <p className="text-sm font-normal text-gray-500">
                     {stat.title}
                   </p>
-                  <p className="text-2xl font-bold">{stat.value}</p>
+                  <p className="text-2xl font-medium">{stat.value}</p>
                 </div>
               </div>
             </CardContent>
@@ -266,7 +266,7 @@ export default function FacultyAttendancePage() {
                       <Users className="w-5 h-5 text-gray-600" />
                     </div>
                     <div>
-                      <h4 className="font-medium">{student.name}</h4>
+                      <h4 className="font-normal">{student.name}</h4>
                       <p className="text-sm text-gray-500">{student.studentId}</p>
                     </div>
                   </div>
@@ -329,7 +329,7 @@ export default function FacultyAttendancePage() {
                       <Calendar className="w-6 h-6 text-blue-600" />
                     </div>
                     <div>
-                      <h4 className="font-medium">{session.subject.name}</h4>
+                      <h4 className="font-normal">{session.subject.name}</h4>
                       <p className="text-sm text-gray-500">
                         {session.subject.code} • Semester {session.semester} Section {session.section}
                       </p>
@@ -341,11 +341,11 @@ export default function FacultyAttendancePage() {
                   <div className="text-right">
                     <div className="flex items-center space-x-4 mb-2">
                       <div className="text-center">
-                        <p className="text-lg font-bold text-green-600">{session.presentStudents}</p>
+                        <p className="text-lg font-medium text-green-600">{session.presentStudents}</p>
                         <p className="text-xs text-gray-500">Present</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-lg font-bold text-red-600">{session.absentStudents}</p>
+                        <p className="text-lg font-medium text-red-600">{session.absentStudents}</p>
                         <p className="text-xs text-gray-500">Absent</p>
                       </div>
                     </div>
@@ -474,7 +474,7 @@ export default function FacultyAttendancePage() {
               ].map((item, index) => (
                 <div key={index} className="space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span className="font-medium">{item.subject} ({item.code})</span>
+                    <span className="font-normal">{item.subject} ({item.code})</span>
                     <span>{item.rate}%</span>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
@@ -507,7 +507,7 @@ export default function FacultyAttendancePage() {
                 const rate = 85 + Math.random() * 10 // Mock data
                 return (
                   <div key={index} className="flex justify-between items-center p-2">
-                    <span className="text-sm font-medium">{day}</span>
+                    <span className="text-sm font-normal">{day}</span>
                     <div className="flex items-center space-x-2">
                       <div className="w-20 bg-gray-200 rounded-full h-2">
                         <div 

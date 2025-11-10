@@ -40,26 +40,31 @@ export default function FacultySignInPage() {
     }
   }
 
+  const fillDemoCredentials = () => {
+    setUsername('faculty')
+    setPassword('faculty123')
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-blue-50 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 bg-blue-600">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-lg mb-4 bg-blue-600">
             <UserCheck className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">UniERP</h1>
+          <h1 className="text-3xl font-medium text-gray-900">UniERP</h1>
           <p className="text-gray-600 mt-1">Educational Management System</p>
         </div>
 
-        <div className="bg-white shadow-lg rounded-lg">
-          <div className="p-6 text-center border-b">
+        <div className="bg-white shadow-lg rounded-xl border border-gray-200">
+          <div className="p-6 text-center border-b border-gray-200">
             <h2 className="text-xl font-semibold text-blue-600">Faculty Portal</h2>
-            <p className="text-gray-600 text-sm">Teaching staff access for academic management</p>
+            <p className="text-gray-600 text-sm">Teaching and academic management access</p>
           </div>
           <div className="p-6">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Username</label>
+                <label className="text-sm font-normal text-gray-700">Username</label>
                 <div className="relative">
                   <User className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                   <input
@@ -74,7 +79,7 @@ export default function FacultySignInPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Password</label>
+                <label className="text-sm font-normal text-gray-700">Password</label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                   <input
@@ -139,13 +144,13 @@ export default function FacultySignInPage() {
         <div className="text-center">
           <p className="text-sm text-gray-600 mb-2">Access other portals:</p>
           <div className="flex justify-center space-x-2">
-            <a href="/admin-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-purple-600 hover:bg-gray-50">
+            <a href="/admin-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-blue-600 hover:bg-gray-50">
               Admin Portal
             </a>
-            <a href="/student-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-green-600 hover:bg-gray-50">
+            <a href="/student-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-blue-600 hover:bg-gray-50">
               Student Portal
             </a>
-            <a href="/parent-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-orange-600 hover:bg-gray-50">
+            <a href="/parent-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-blue-600 hover:bg-gray-50">
               Parent Portal
             </a>
           </div>

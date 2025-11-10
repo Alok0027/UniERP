@@ -142,7 +142,7 @@ export default function CompliancePage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Compliance & Accreditation</h1>
+          <h1 className="text-3xl font-medium">Compliance & Accreditation</h1>
           <p className="text-muted-foreground">
             Manage regulatory compliance and accreditation requirements
           </p>
@@ -169,10 +169,10 @@ export default function CompliancePage() {
                   <stat.icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-500">
+                  <p className="text-sm font-normal text-gray-500">
                     {stat.title}
                   </p>
-                  <p className="text-2xl font-bold">{stat.value}</p>
+                  <p className="text-2xl font-medium">{stat.value}</p>
                   <p className="text-xs text-gray-400">{stat.status}</p>
                 </div>
               </div>
@@ -198,9 +198,9 @@ export default function CompliancePage() {
               {keyMetrics.map((metric, index) => (
                 <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
                   <div className="flex-1">
-                    <h4 className="font-medium text-sm">{metric.name}</h4>
+                    <h4 className="font-normal text-sm">{metric.name}</h4>
                     <div className="flex items-center space-x-2 mt-1">
-                      <span className="text-lg font-bold">{metric.current}{metric.unit}</span>
+                      <span className="text-lg font-medium">{metric.current}{metric.unit}</span>
                       <span className="text-xs text-gray-500">Target: {metric.target}{metric.unit}</span>
                     </div>
                   </div>
@@ -240,7 +240,7 @@ export default function CompliancePage() {
               <div className="flex items-start space-x-3 p-3 border rounded-lg">
                 <AlertCircle className="w-5 h-5 text-red-500 mt-0.5" />
                 <div className="flex-1">
-                  <h4 className="font-medium text-sm">AICTE Annual Report</h4>
+                  <h4 className="font-normal text-sm">AICTE Annual Report</h4>
                   <p className="text-xs text-gray-500">Due: March 31, 2024</p>
                   <p className="text-xs text-red-600 mt-1">7 days remaining</p>
                 </div>
@@ -252,7 +252,7 @@ export default function CompliancePage() {
               <div className="flex items-start space-x-3 p-3 border rounded-lg">
                 <Calendar className="w-5 h-5 text-yellow-500 mt-0.5" />
                 <div className="flex-1">
-                  <h4 className="font-medium text-sm">UGC Faculty Data</h4>
+                  <h4 className="font-normal text-sm">UGC Faculty Data</h4>
                   <p className="text-xs text-gray-500">Due: April 15, 2024</p>
                   <p className="text-xs text-yellow-600 mt-1">21 days remaining</p>
                 </div>
@@ -264,7 +264,7 @@ export default function CompliancePage() {
               <div className="flex items-start space-x-3 p-3 border rounded-lg">
                 <CheckCircle className="w-5 h-5 text-green-500 mt-0.5" />
                 <div className="flex-1">
-                  <h4 className="font-medium text-sm">NAAC Self-Assessment</h4>
+                  <h4 className="font-normal text-sm">NAAC Self-Assessment</h4>
                   <p className="text-xs text-gray-500">Due: May 30, 2024</p>
                   <p className="text-xs text-green-600 mt-1">67 days remaining</p>
                 </div>
@@ -303,7 +303,7 @@ export default function CompliancePage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <FileCheck className="w-8 h-8 mx-auto mb-2 text-blue-600" />
-            <h3 className="font-medium">Generate UGC Report</h3>
+            <h3 className="font-normal">Generate UGC Report</h3>
             <p className="text-sm text-gray-500 mt-1">Create annual UGC compliance report</p>
             <Button className="mt-3" size="sm">Generate</Button>
           </CardContent>
@@ -312,7 +312,7 @@ export default function CompliancePage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <TrendingUp className="w-8 h-8 mx-auto mb-2 text-green-600" />
-            <h3 className="font-medium">Update Metrics</h3>
+            <h3 className="font-normal">Update Metrics</h3>
             <p className="text-sm text-gray-500 mt-1">Update accreditation metrics data</p>
             <Button className="mt-3" size="sm">Update</Button>
           </CardContent>
@@ -321,7 +321,7 @@ export default function CompliancePage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <Shield className="w-8 h-8 mx-auto mb-2 text-purple-600" />
-            <h3 className="font-medium">Audit Trail</h3>
+            <h3 className="font-normal">Audit Trail</h3>
             <p className="text-sm text-gray-500 mt-1">View compliance audit history</p>
             <Button className="mt-3" size="sm">View</Button>
           </CardContent>

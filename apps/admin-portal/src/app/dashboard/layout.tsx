@@ -230,14 +230,14 @@ export default function AdminDashboardLayout({
         >
           <div className="flex items-center space-x-4">
             <div className="text-right">
-              <p className="text-sm font-medium">
+              <p className="text-sm font-normal">
                 {session.user?.name}
               </p>
               <p className="text-xs text-purple-100">
                 {session.user?.role} • System Administrator
               </p>
             </div>
-            <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm font-medium">
+            <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm font-normal">
               {session.user?.name?.charAt(0)}
             </div>
             <button

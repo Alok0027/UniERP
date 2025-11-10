@@ -7,14 +7,28 @@
         "name": "next"
       }
     ],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "es2017",
+      "webworker"
+    ],
+    "skipLibCheck": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    "src/app/sw-types.d.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "src/app/sw.js"
   ]
 }

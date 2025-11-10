@@ -143,7 +143,7 @@ export default function StudentsManagementPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Student Management</h1>
+          <h1 className="text-3xl font-medium">Student Management</h1>
           <p className="text-muted-foreground">
             Manage student records, enrollment, and academic information
           </p>
@@ -170,10 +170,10 @@ export default function StudentsManagementPage() {
                   <stat.icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-500">
+                  <p className="text-sm font-normal text-gray-500">
                     {stat.title}
                   </p>
-                  <p className="text-2xl font-bold">{stat.value}</p>
+                  <p className="text-2xl font-medium">{stat.value}</p>
                 </div>
               </div>
             </CardContent>
@@ -256,7 +256,7 @@ export default function StudentsManagementPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <UserPlus className="w-8 h-8 mx-auto mb-2 text-blue-600" />
-            <h3 className="font-medium">Bulk Import</h3>
+            <h3 className="font-normal">Bulk Import</h3>
             <p className="text-sm text-gray-500 mt-1">Import students from Excel/CSV</p>
             <Button className="mt-3" size="sm">Import</Button>
           </CardContent>
@@ -265,7 +265,7 @@ export default function StudentsManagementPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <Eye className="w-8 h-8 mx-auto mb-2 text-green-600" />
-            <h3 className="font-medium">Student Analytics</h3>
+            <h3 className="font-normal">Student Analytics</h3>
             <p className="text-sm text-gray-500 mt-1">View detailed analytics and reports</p>
             <Button className="mt-3" size="sm" variant="outline">View Analytics</Button>
           </CardContent>
@@ -274,7 +274,7 @@ export default function StudentsManagementPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <Download className="w-8 h-8 mx-auto mb-2 text-purple-600" />
-            <h3 className="font-medium">Generate Reports</h3>
+            <h3 className="font-normal">Generate Reports</h3>
             <p className="text-sm text-gray-500 mt-1">Create custom student reports</p>
             <Button className="mt-3" size="sm" variant="outline">Generate</Button>
           </CardContent>

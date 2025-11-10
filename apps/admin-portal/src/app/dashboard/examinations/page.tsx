@@ -59,7 +59,7 @@ export default function ExaminationsPage() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Examination Management</h1>
+          <h1 className="text-3xl font-medium">Examination Management</h1>
           <p className="text-muted-foreground">
             Comprehensive examination system with AI-powered features
           </p>

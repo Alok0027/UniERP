@@ -146,7 +146,7 @@ export function RFIDScanner({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">RFID Scanner</h2>
+          <h2 className="text-2xl font-medium">RFID Scanner</h2>
           <p className="text-gray-600">Scan books and student IDs for library operations</p>
         </div>
         <div className="flex items-center gap-2">
@@ -235,10 +235,10 @@ export function RFIDScanner({
           <CardContent className="space-y-4">
             {/* Selected Book */}
             <div className="p-4 border rounded-lg">
-              <h4 className="font-medium mb-2">Selected Book</h4>
+              <h4 className="font-normal mb-2">Selected Book</h4>
               {currentBook ? (
                 <div className="space-y-2">
-                  <p className="font-medium">{currentBook.title}</p>
+                  <p className="font-normal">{currentBook.title}</p>
                   <p className="text-sm text-gray-600">ISBN: {currentBook.isbn}</p>
                   <p className="text-sm text-gray-600">RFID: {currentBook.rfidTag}</p>
                 </div>
@@ -249,10 +249,10 @@ export function RFIDScanner({
 
             {/* Selected Student */}
             <div className="p-4 border rounded-lg">
-              <h4 className="font-medium mb-2">Selected Student</h4>
+              <h4 className="font-normal mb-2">Selected Student</h4>
               {currentStudent ? (
                 <div className="space-y-2">
-                  <p className="font-medium">{currentStudent.studentName}</p>
+                  <p className="font-normal">{currentStudent.studentName}</p>
                   <p className="text-sm text-gray-600">ID: {currentStudent.studentId}</p>
                   <p className="text-sm text-gray-600">RFID: {currentStudent.rfidTag}</p>
                 </div>
@@ -264,7 +264,7 @@ export function RFIDScanner({
             {/* Action Confirmation */}
             {operation && currentBook && currentStudent && (
               <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <h4 className="font-medium mb-2">Confirm {operation === 'issue' ? 'Issue' : 'Return'}</h4>
+                <h4 className="font-normal mb-2">Confirm {operation === 'issue' ? 'Issue' : 'Return'}</h4>
                 <p className="text-sm mb-3">
                   {operation === 'issue' ? 'Issue' : 'Return'} "{currentBook.title}" 
                   {operation === 'issue' ? ' to ' : ' from '} {currentStudent.studentName}?
@@ -301,7 +301,7 @@ export function RFIDScanner({
                   <div className="flex items-center gap-3">
                     {getStatusIcon(scan.status)}
                     <div>
-                      <p className="font-medium text-sm">
+                      <p className="font-normal text-sm">
                         {scan.title || scan.studentName || 'Unknown'}
                       </p>
                       <p className="text-xs text-gray-600">{scan.message}</p>

@@ -151,7 +151,7 @@ export function NAACUGCReports() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">NAAC/UGC Reports</h2>
+          <h2 className="text-3xl font-medium tracking-tight">NAAC/UGC Reports</h2>
           <p className="text-muted-foreground">
             Automated compliance reporting and regulatory submissions
           </p>
@@ -231,7 +231,7 @@ export function NAACUGCReports() {
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-muted-foreground">Progress</span>
-                    <span className="font-medium">{report.completionPercentage}%</span>
+                    <span className="font-normal">{report.completionPercentage}%</span>
                   </div>
                   <Progress value={report.completionPercentage} className="h-2" />
                   
@@ -268,7 +268,7 @@ export function NAACUGCReports() {
             {complianceMetrics.map((metric) => (
               <Card key={metric.id}>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">{metric.name}</CardTitle>
+                  <CardTitle className="text-sm font-normal">{metric.name}</CardTitle>
                   <div className="flex items-center">
                     {metric.trend === 'up' && <TrendingUp className="h-4 w-4 text-green-600" />}
                     {metric.trend === 'down' && <TrendingUp className="h-4 w-4 text-red-600 rotate-180" />}
@@ -276,7 +276,7 @@ export function NAACUGCReports() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">
+                  <div className="text-2xl font-medium">
                     {metric.value.toLocaleString()}{metric.unit}
                   </div>
                   <div className="text-xs text-muted-foreground">
@@ -309,11 +309,11 @@ export function NAACUGCReports() {
                   {reportTemplates.map((report) => (
                     <div key={report.id} className="flex items-center justify-between">
                       <div className="space-y-1">
-                        <p className="text-sm font-medium">{report.name}</p>
+                        <p className="text-sm font-normal">{report.name}</p>
                         <p className="text-xs text-muted-foreground">{report.type}</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm font-medium">{report.completionPercentage}%</p>
+                        <p className="text-sm font-normal">{report.completionPercentage}%</p>
                         <Progress value={report.completionPercentage} className="h-1 w-20" />
                       </div>
                     </div>
@@ -333,7 +333,7 @@ export function NAACUGCReports() {
                       <CheckCircle className="mr-2 h-4 w-4 text-green-600" />
                       <span className="text-sm">Completed Reports</span>
                     </div>
-                    <span className="text-sm font-medium">
+                    <span className="text-sm font-normal">
                       {reportTemplates.filter(r => r.status === 'completed').length}
                     </span>
                   </div>
@@ -342,7 +342,7 @@ export function NAACUGCReports() {
                       <Clock className="mr-2 h-4 w-4 text-blue-600" />
                       <span className="text-sm">In Progress</span>
                     </div>
-                    <span className="text-sm font-medium">
+                    <span className="text-sm font-normal">
                       {reportTemplates.filter(r => r.status === 'in-progress').length}
                     </span>
                   </div>
@@ -351,7 +351,7 @@ export function NAACUGCReports() {
                       <AlertCircle className="mr-2 h-4 w-4 text-yellow-600" />
                       <span className="text-sm">Pending</span>
                     </div>
-                    <span className="text-sm font-medium">
+                    <span className="text-sm font-normal">
                       {reportTemplates.filter(r => r.status === 'draft').length}
                     </span>
                   </div>

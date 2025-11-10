@@ -50,28 +50,28 @@ export default function AdminSignInPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-purple-50 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
       <div className="w-full max-w-md space-y-6">
         {/* Header */}
         <div className="text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 bg-purple-600">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-lg mb-4 bg-blue-600">
             <Building className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">UniERP</h1>
+          <h1 className="text-3xl font-medium text-gray-900">UniERP</h1>
           <p className="text-gray-600 mt-1">Educational Management System</p>
         </div>
 
         {/* Login Card */}
-        <div className="bg-white shadow-lg rounded-lg">
-          <div className="p-6 text-center border-b">
-            <h2 className="text-xl font-semibold text-purple-600">Admin Portal</h2>
+        <div className="bg-white shadow-lg rounded-xl border border-gray-200">
+          <div className="p-6 text-center border-b border-gray-200">
+            <h2 className="text-xl font-semibold text-blue-600">Admin Portal</h2>
             <p className="text-gray-600 text-sm">Administrative access to the complete ERP system</p>
           </div>
           <div className="p-6">
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Username Field */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Username</label>
+                <label className="text-sm font-normal text-gray-700">Username</label>
                 <div className="relative">
                   <User className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                   <input
@@ -79,7 +79,7 @@ export default function AdminSignInPage() {
                     placeholder="Admin ID (e.g., ADM001)"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -87,7 +87,7 @@ export default function AdminSignInPage() {
 
               {/* Password Field */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Password</label>
+                <label className="text-sm font-normal text-gray-700">Password</label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                   <input
@@ -95,7 +95,7 @@ export default function AdminSignInPage() {
                     placeholder="Enter your password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                    className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   />
                   <button
@@ -118,7 +118,7 @@ export default function AdminSignInPage() {
               {/* Login Button */}
               <button
                 type="submit"
-                className="w-full bg-purple-600 text-white py-2 px-4 rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={isLoading}
               >
                 {isLoading ? 'Signing in...' : 'Sign In'}

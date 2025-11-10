@@ -1,0 +1,632 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: unierp-production
+  labels:
+    name: unierp-production
+    environment: production
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unierp-web
+  namespace: unierp-production
+  labels:
+    app: unierp-web
+    version: v1
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: unierp-web
+  template:
+    metadata:
+      labels:
+        app: unierp-web
+        version: v1
+    spec:
+      containers:
+      - name: web
+        image: ghcr.io/your-org/unierp-web:${IMAGE_TAG}
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: database-url
+        - name: NEXTAUTH_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: nextauth-secret
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: redis-url
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /api/ready
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        volumeMounts:
+        - name: uploads
+          mountPath: /app/uploads
+        - name: logs
+          mountPath: /app/logs
+      volumes:
+      - name: uploads
+        persistentVolumeClaim:
+          claimName: unierp-uploads-pvc
+      - name: logs
+        persistentVolumeClaim:
+          claimName: unierp-logs-pvc
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unierp-admin
+  namespace: unierp-production
+  labels:
+    app: unierp-admin
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: unierp-admin
+  template:
+    metadata:
+      labels:
+        app: unierp-admin
+        version: v1
+    spec:
+      containers:
+      - name: admin
+        image: ghcr.io/your-org/unierp-admin-portal:${IMAGE_TAG}
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: database-url
+        - name: NEXTAUTH_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: nextauth-secret
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /api/ready
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unierp-student
+  namespace: unierp-production
+  labels:
+    app: unierp-student
+    version: v1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: unierp-student
+  template:
+    metadata:
+      labels:
+        app: unierp-student
+        version: v1
+    spec:
+      containers:
+      - name: student
+        image: ghcr.io/your-org/unierp-student-portal:${IMAGE_TAG}
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: database-url
+        - name: NEXTAUTH_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: nextauth-secret
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /api/ready
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unierp-faculty
+  namespace: unierp-production
+  labels:
+    app: unierp-faculty
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: unierp-faculty
+  template:
+    metadata:
+      labels:
+        app: unierp-faculty
+        version: v1
+    spec:
+      containers:
+      - name: faculty
+        image: ghcr.io/your-org/unierp-faculty-portal:${IMAGE_TAG}
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: database-url
+        - name: NEXTAUTH_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: nextauth-secret
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unierp-parent
+  namespace: unierp-production
+  labels:
+    app: unierp-parent
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: unierp-parent
+  template:
+    metadata:
+      labels:
+        app: unierp-parent
+        version: v1
+    spec:
+      containers:
+      - name: parent
+        image: ghcr.io/your-org/unierp-parent-portal:${IMAGE_TAG}
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: database-url
+        - name: NEXTAUTH_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: nextauth-secret
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unierp-worker
+  namespace: unierp-production
+  labels:
+    app: unierp-worker
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: unierp-worker
+  template:
+    metadata:
+      labels:
+        app: unierp-worker
+        version: v1
+    spec:
+      containers:
+      - name: worker
+        image: ghcr.io/your-org/unierp-worker:${IMAGE_TAG}
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: database-url
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: unierp-secrets
+              key: redis-url
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+
+---
+# Services
+apiVersion: v1
+kind: Service
+metadata:
+  name: unierp-web-service
+  namespace: unierp-production
+  labels:
+    app: unierp-web
+spec:
+  selector:
+    app: unierp-web
+  ports:
+  - name: http
+    port: 80
+    targetPort: 3000
+    protocol: TCP
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unierp-admin-service
+  namespace: unierp-production
+  labels:
+    app: unierp-admin
+spec:
+  selector:
+    app: unierp-admin
+  ports:
+  - name: http
+    port: 80
+    targetPort: 3000
+    protocol: TCP
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unierp-student-service
+  namespace: unierp-production
+  labels:
+    app: unierp-student
+spec:
+  selector:
+    app: unierp-student
+  ports:
+  - name: http
+    port: 80
+    targetPort: 3000
+    protocol: TCP
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unierp-faculty-service
+  namespace: unierp-production
+  labels:
+    app: unierp-faculty
+spec:
+  selector:
+    app: unierp-faculty
+  ports:
+  - name: http
+    port: 80
+    targetPort: 3000
+    protocol: TCP
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unierp-parent-service
+  namespace: unierp-production
+  labels:
+    app: unierp-parent
+spec:
+  selector:
+    app: unierp-parent
+  ports:
+  - name: http
+    port: 80
+    targetPort: 3000
+    protocol: TCP
+  type: ClusterIP
+
+---
+# Ingress
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: unierp-ingress
+  namespace: unierp-production
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/rate-limit-window: "1m"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+spec:
+  tls:
+  - hosts:
+    - unierp.com
+    - admin.unierp.com
+    - student.unierp.com
+    - faculty.unierp.com
+    - parent.unierp.com
+    secretName: unierp-tls
+  rules:
+  - host: unierp.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: unierp-web-service
+            port:
+              number: 80
+  - host: admin.unierp.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: unierp-admin-service
+            port:
+              number: 80
+  - host: student.unierp.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: unierp-student-service
+            port:
+              number: 80
+  - host: faculty.unierp.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: unierp-faculty-service
+            port:
+              number: 80
+  - host: parent.unierp.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: unierp-parent-service
+            port:
+              number: 80
+
+---
+# Horizontal Pod Autoscaler
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: unierp-web-hpa
+  namespace: unierp-production
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: unierp-web
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: unierp-student-hpa
+  namespace: unierp-production
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: unierp-student
+  minReplicas: 3
+  maxReplicas: 15
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+
+---
+# Persistent Volume Claims
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: unierp-uploads-pvc
+  namespace: unierp-production
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 100Gi
+  storageClassName: efs-sc
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: unierp-logs-pvc
+  namespace: unierp-production
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 50Gi
+  storageClassName: efs-sc
+
+---
+# Network Policies
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: unierp-network-policy
+  namespace: unierp-production
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: nginx-ingress
+    - namespaceSelector:
+        matchLabels:
+          name: monitoring
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: database
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: redis
+  - to: []
+    ports:
+    - protocol: TCP
+      port: 53
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 443

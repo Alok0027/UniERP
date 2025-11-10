@@ -197,7 +197,7 @@ export function AccreditationTracking() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Accreditation Tracking</h2>
+          <h2 className="text-3xl font-medium tracking-tight">Accreditation Tracking</h2>
           <p className="text-muted-foreground">
             Monitor accreditation status, metrics, and benchmarking
           </p>
@@ -218,11 +218,11 @@ export function AccreditationTracking() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Accreditations</CardTitle>
+            <CardTitle className="text-sm font-normal">Active Accreditations</CardTitle>
             <Award className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-medium">
               {accreditationBodies.filter(b => b.status === 'active').length}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -233,11 +233,11 @@ export function AccreditationTracking() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Overall Score</CardTitle>
+            <CardTitle className="text-sm font-normal">Overall Score</CardTitle>
             <Star className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">3.65/4.0</div>
+            <div className="text-2xl font-medium">3.65/4.0</div>
             <p className="text-xs text-muted-foreground">
               NAAC Grade A++
             </p>
@@ -246,11 +246,11 @@ export function AccreditationTracking() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">NIRF Ranking</CardTitle>
+            <CardTitle className="text-sm font-normal">NIRF Ranking</CardTitle>
             <Trophy className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">75</div>
+            <div className="text-2xl font-medium">75</div>
             <p className="text-xs text-muted-foreground">
               Band 51-100 (Engineering)
             </p>
@@ -259,11 +259,11 @@ export function AccreditationTracking() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Criteria Met</CardTitle>
+            <CardTitle className="text-sm font-normal">Criteria Met</CardTitle>
             <Target className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-medium">
               {criteria.filter(c => c.status === 'achieved').length}/{criteria.length}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -305,19 +305,19 @@ export function AccreditationTracking() {
                 <CardContent>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                     <div>
-                      <span className="text-sm font-medium">Score:</span>
-                      <p className="text-lg font-bold">{body.score}/{body.maxScore}</p>
+                      <span className="text-sm font-normal">Score:</span>
+                      <p className="text-lg font-medium">{body.score}/{body.maxScore}</p>
                     </div>
                     <div>
-                      <span className="text-sm font-medium">Valid Until:</span>
+                      <span className="text-sm font-normal">Valid Until:</span>
                       <p className="text-sm">{new Date(body.validUntil).toLocaleDateString()}</p>
                     </div>
                     <div>
-                      <span className="text-sm font-medium">Last Assessment:</span>
+                      <span className="text-sm font-normal">Last Assessment:</span>
                       <p className="text-sm">{new Date(body.lastAssessment).toLocaleDateString()}</p>
                     </div>
                     <div>
-                      <span className="text-sm font-medium">Next Assessment:</span>
+                      <span className="text-sm font-normal">Next Assessment:</span>
                       <p className="text-sm">{new Date(body.nextAssessment).toLocaleDateString()}</p>
                     </div>
                   </div>
@@ -359,7 +359,7 @@ export function AccreditationTracking() {
                   <div key={criterion.id} className="border rounded-lg p-4">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <h4 className="font-medium">{criterion.name}</h4>
+                        <h4 className="font-normal">{criterion.name}</h4>
                         <Badge className={getStatusColor(criterion.status)}>
                           {criterion.status}
                         </Badge>
@@ -376,11 +376,11 @@ export function AccreditationTracking() {
                     <div className="grid grid-cols-3 gap-4 mb-3">
                       <div>
                         <span className="text-sm text-muted-foreground">Current:</span>
-                        <p className="font-medium">{criterion.currentScore}/{criterion.maxScore}</p>
+                        <p className="font-normal">{criterion.currentScore}/{criterion.maxScore}</p>
                       </div>
                       <div>
                         <span className="text-sm text-muted-foreground">Target:</span>
-                        <p className="font-medium">{criterion.targetScore}/{criterion.maxScore}</p>
+                        <p className="font-normal">{criterion.targetScore}/{criterion.maxScore}</p>
                       </div>
                       <div>
                         <span className="text-sm text-muted-foreground">Last Updated:</span>
@@ -433,11 +433,11 @@ export function AccreditationTracking() {
                       <TableRow key={benchmark.id}>
                         <TableCell>
                           <div>
-                            <div className="font-medium">{benchmark.name}</div>
+                            <div className="font-normal">{benchmark.name}</div>
                             <div className="text-sm text-muted-foreground">{benchmark.category}</div>
                           </div>
                         </TableCell>
-                        <TableCell className="font-medium">
+                        <TableCell className="font-normal">
                           {benchmark.ourValue}{benchmark.unit}
                         </TableCell>
                         <TableCell>
@@ -481,7 +481,7 @@ export function AccreditationTracking() {
                   {accreditationBodies.map((body) => (
                     <div key={body.id} className="flex items-center justify-between p-3 border rounded">
                       <div>
-                        <p className="font-medium">{body.name}</p>
+                        <p className="font-normal">{body.name}</p>
                         <p className="text-sm text-muted-foreground">
                           Next: {new Date(body.nextAssessment).toLocaleDateString()}
                         </p>
@@ -503,25 +503,25 @@ export function AccreditationTracking() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-sm">Criteria Achieved</span>
-                    <span className="font-medium">
+                    <span className="font-normal">
                       {criteria.filter(c => c.status === 'achieved').length}/{criteria.length}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm">On Track</span>
-                    <span className="font-medium">
+                    <span className="font-normal">
                       {criteria.filter(c => c.status === 'on-track').length}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm">At Risk</span>
-                    <span className="font-medium">
+                    <span className="font-normal">
                       {criteria.filter(c => c.status === 'at-risk').length}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm">Critical</span>
-                    <span className="font-medium">
+                    <span className="font-normal">
                       {criteria.filter(c => c.status === 'critical').length}
                     </span>
                   </div>

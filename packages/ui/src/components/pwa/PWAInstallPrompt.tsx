@@ -64,13 +64,13 @@ export function PWAInstallPrompt({ className }: PWAInstallPromptProps) {
           <div className="flex space-x-2 mt-3">
             <button
               onClick={handleInstall}
-              className="flex-1 bg-blue-600 text-white text-xs font-medium py-2 px-3 rounded-md hover:bg-blue-700 transition-colors"
+              className="flex-1 bg-blue-600 text-white text-xs font-normal py-2 px-3 rounded-md hover:bg-blue-700 transition-colors"
             >
               Install
             </button>
             <button
               onClick={handleDismiss}
-              className="flex-1 bg-gray-100 text-gray-700 text-xs font-medium py-2 px-3 rounded-md hover:bg-gray-200 transition-colors"
+              className="flex-1 bg-gray-100 text-gray-700 text-xs font-normal py-2 px-3 rounded-md hover:bg-gray-200 transition-colors"
             >
               Not Now
             </button>
@@ -215,7 +215,7 @@ export function PWAFeatures({ className }: PWAFeaturesProps) {
               feature.available ? "bg-green-600" : "bg-gray-400"
             )} />
             <div>
-              <h4 className="text-sm font-medium text-gray-900">
+              <h4 className="text-sm font-normal text-gray-900">
                 {feature.title}
               </h4>
               <p className="text-xs text-gray-600 mt-1">
@@ -258,7 +258,7 @@ export function PWAInstallButton({
     return null
   }
 
-  const baseClasses = "inline-flex items-center justify-center font-medium rounded-lg transition-colors"
+  const baseClasses = "inline-flex items-center justify-center font-normal rounded-lg transition-colors"
   
   const variantClasses = {
     primary: "bg-blue-600 text-white hover:bg-blue-700",

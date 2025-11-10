@@ -100,7 +100,7 @@ export default function StudentAttendancePage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">My Attendance</h1>
+          <h1 className="text-3xl font-medium">My Attendance</h1>
           <p className="text-muted-foreground">
             Track your class attendance and maintain minimum requirements
           </p>
@@ -126,8 +126,8 @@ export default function StudentAttendancePage() {
             <div className="flex items-center">
               <BarChart3 className={`h-8 w-8 ${getAttendanceColor(attendanceStats.overall)}`} />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Overall</p>
-                <p className="text-2xl font-bold">{attendanceStats.overall}%</p>
+                <p className="text-sm font-normal text-gray-500">Overall</p>
+                <p className="text-2xl font-medium">{attendanceStats.overall}%</p>
               </div>
             </div>
           </CardContent>
@@ -138,8 +138,8 @@ export default function StudentAttendancePage() {
             <div className="flex items-center">
               <CheckCircle className="h-8 w-8 text-green-600" />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Present</p>
-                <p className="text-2xl font-bold">{attendanceStats.present}</p>
+                <p className="text-sm font-normal text-gray-500">Present</p>
+                <p className="text-2xl font-medium">{attendanceStats.present}</p>
               </div>
             </div>
           </CardContent>
@@ -150,8 +150,8 @@ export default function StudentAttendancePage() {
             <div className="flex items-center">
               <XCircle className="h-8 w-8 text-red-600" />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Absent</p>
-                <p className="text-2xl font-bold">{attendanceStats.absent}</p>
+                <p className="text-sm font-normal text-gray-500">Absent</p>
+                <p className="text-2xl font-medium">{attendanceStats.absent}</p>
               </div>
             </div>
           </CardContent>
@@ -162,8 +162,8 @@ export default function StudentAttendancePage() {
             <div className="flex items-center">
               <Clock className="h-8 w-8 text-yellow-600" />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Late</p>
-                <p className="text-2xl font-bold">{attendanceStats.late}</p>
+                <p className="text-sm font-normal text-gray-500">Late</p>
+                <p className="text-2xl font-medium">{attendanceStats.late}</p>
               </div>
             </div>
           </CardContent>
@@ -174,8 +174,8 @@ export default function StudentAttendancePage() {
             <div className="flex items-center">
               <Calendar className="h-8 w-8 text-blue-600" />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Total Classes</p>
-                <p className="text-2xl font-bold">{attendanceStats.totalClasses}</p>
+                <p className="text-sm font-normal text-gray-500">Total Classes</p>
+                <p className="text-2xl font-medium">{attendanceStats.totalClasses}</p>
               </div>
             </div>
           </CardContent>
@@ -189,7 +189,7 @@ export default function StudentAttendancePage() {
             <div className="flex items-center">
               <AlertTriangle className="h-5 w-5 text-red-600 mr-3" />
               <div>
-                <h3 className="font-medium text-red-800">Attendance Warning</h3>
+                <h3 className="font-normal text-red-800">Attendance Warning</h3>
                 <p className="text-sm text-red-700">
                   Your attendance is below the minimum requirement of 75%. Please attend classes regularly to avoid academic penalties.
                 </p>
@@ -213,7 +213,7 @@ export default function StudentAttendancePage() {
               {subjectWiseAttendance.map((subject, index) => (
                 <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
                   <div className="flex-1">
-                    <h4 className="font-medium text-sm">{subject.subject}</h4>
+                    <h4 className="font-normal text-sm">{subject.subject}</h4>
                     <p className="text-xs text-gray-500">{subject.code}</p>
                     <div className="flex items-center space-x-2 mt-2">
                       <div className="w-full bg-gray-200 rounded-full h-2">
@@ -232,7 +232,7 @@ export default function StudentAttendancePage() {
                     </p>
                   </div>
                   <div className="text-right ml-4">
-                    <p className={`text-lg font-bold ${getAttendanceColor(subject.percentage)}`}>
+                    <p className={`text-lg font-medium ${getAttendanceColor(subject.percentage)}`}>
                       {subject.percentage}%
                     </p>
                     {subject.percentage < 75 && (
@@ -265,14 +265,14 @@ export default function StudentAttendancePage() {
                       'bg-blue-500'
                     }`}></div>
                     <div>
-                      <h4 className="font-medium text-sm">{record.subject.name}</h4>
+                      <h4 className="font-normal text-sm">{record.subject.name}</h4>
                       <p className="text-xs text-gray-500">
                         {record.subject.code} • {record.faculty.user.firstName} {record.faculty.user.lastName}
                       </p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-medium">{new Date(record.date).toLocaleDateString()}</p>
+                    <p className="text-sm font-normal">{new Date(record.date).toLocaleDateString()}</p>
                     <span className={`text-xs px-2 py-1 rounded-full ${
                       record.status === 'PRESENT' ? 'bg-green-100 text-green-800' :
                       record.status === 'ABSENT' ? 'bg-red-100 text-red-800' :
@@ -300,7 +300,7 @@ export default function StudentAttendancePage() {
         <CardContent>
           <div className="grid grid-cols-7 gap-2 mb-4">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-              <div key={day} className="text-center text-sm font-medium text-gray-500 p-2">
+              <div key={day} className="text-center text-sm font-normal text-gray-500 p-2">
                 {day}
               </div>
             ))}

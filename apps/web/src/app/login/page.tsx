@@ -58,7 +58,7 @@ export default function LoginPage() {
           <div className="flex justify-between items-center h-16">
             <Link href="/" className="flex items-center space-x-2">
               <GraduationCap className="h-8 w-8 text-blue-600" />
-              <span className="text-xl font-bold text-gray-900">UniERP</span>
+              <span className="text-xl font-medium text-gray-900">UniERP</span>
             </Link>
             <nav className="flex space-x-6">
               <Link href="/" className="text-gray-600 hover:text-blue-600 transition-colors">Home</Link>
@@ -73,7 +73,7 @@ export default function LoginPage() {
       {/* Hero Section */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
+          <h1 className="text-5xl font-medium text-gray-900 mb-6">
             Choose Your <span className="text-blue-600">Portal</span>
           </h1>
           <p className="text-xl text-gray-600 mb-12 max-w-3xl mx-auto">
@@ -143,7 +143,7 @@ export default function LoginPage() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Demo System Information</h2>
+            <h2 className="text-3xl font-medium text-gray-900 mb-4">Demo System Information</h2>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
               This is a fully functional demo of the UniERP system. You can explore all features 
               and functionality using the provided demo credentials.
@@ -187,7 +187,7 @@ export default function LoginPage() {
       {/* Quick Access */}
       <section className="py-16 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4">Quick Access</h2>
+          <h2 className="text-3xl font-medium mb-4">Quick Access</h2>
           <p className="text-xl text-blue-100 mb-8">
             Jump directly to any portal or explore the system overview
           </p>
@@ -230,7 +230,7 @@ export default function LoginPage() {
             <div>
               <div className="flex items-center mb-4">
                 <GraduationCap className="h-6 w-6 text-blue-400 mr-2" />
-                <span className="text-lg font-bold">UniERP</span>
+                <span className="text-lg font-medium">UniERP</span>
               </div>
               <p className="text-gray-400 text-sm">
                 Complete ERP solution for educational institutions in India.

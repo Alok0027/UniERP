@@ -247,7 +247,7 @@ export function MaintenanceTracking({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Maintenance Tracking</h2>
+          <h2 className="text-2xl font-medium">Maintenance Tracking</h2>
           <p className="text-gray-600">Track and manage hostel maintenance requests</p>
         </div>
         <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
@@ -263,7 +263,7 @@ export function MaintenanceTracking({
             </DialogHeader>
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-medium">Title *</label>
+                <label className="text-sm font-normal">Title *</label>
                 <Input
                   value={newRequest.title}
                   onChange={(e) => setNewRequest(prev => ({ ...prev, title: e.target.value }))}
@@ -272,7 +272,7 @@ export function MaintenanceTracking({
               </div>
 
               <div>
-                <label className="text-sm font-medium">Description *</label>
+                <label className="text-sm font-normal">Description *</label>
                 <Textarea
                   value={newRequest.description}
                   onChange={(e) => setNewRequest(prev => ({ ...prev, description: e.target.value }))}
@@ -283,7 +283,7 @@ export function MaintenanceTracking({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Category</label>
+                  <label className="text-sm font-normal">Category</label>
                   <Select value={newRequest.category} onValueChange={(value: any) => 
                     setNewRequest(prev => ({ ...prev, category: value }))}>
                     <SelectTrigger>
@@ -301,7 +301,7 @@ export function MaintenanceTracking({
                   </Select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Priority</label>
+                  <label className="text-sm font-normal">Priority</label>
                   <Select value={newRequest.priority} onValueChange={(value: any) => 
                     setNewRequest(prev => ({ ...prev, priority: value }))}>
                     <SelectTrigger>
@@ -319,7 +319,7 @@ export function MaintenanceTracking({
 
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Block</label>
+                  <label className="text-sm font-normal">Block</label>
                   <Input
                     value={newRequest.block}
                     onChange={(e) => setNewRequest(prev => ({ ...prev, block: e.target.value }))}
@@ -327,7 +327,7 @@ export function MaintenanceTracking({
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Room Number</label>
+                  <label className="text-sm font-normal">Room Number</label>
                   <Input
                     value={newRequest.roomNumber}
                     onChange={(e) => setNewRequest(prev => ({ ...prev, roomNumber: e.target.value }))}
@@ -335,7 +335,7 @@ export function MaintenanceTracking({
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Estimated Cost (₹)</label>
+                  <label className="text-sm font-normal">Estimated Cost (₹)</label>
                   <Input
                     type="number"
                     value={newRequest.estimatedCost}
@@ -346,7 +346,7 @@ export function MaintenanceTracking({
               </div>
 
               <div>
-                <label className="text-sm font-medium">Location</label>
+                <label className="text-sm font-normal">Location</label>
                 <Input
                   value={newRequest.location}
                   onChange={(e) => setNewRequest(prev => ({ ...prev, location: e.target.value }))}
@@ -373,8 +373,8 @@ export function MaintenanceTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Open Requests</p>
-                <p className="text-2xl font-bold text-red-600">{statistics.openRequests}</p>
+                <p className="text-sm font-normal text-gray-600">Open Requests</p>
+                <p className="text-2xl font-medium text-red-600">{statistics.openRequests}</p>
               </div>
               <AlertTriangle className="h-8 w-8 text-red-600" />
             </div>
@@ -384,8 +384,8 @@ export function MaintenanceTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">In Progress</p>
-                <p className="text-2xl font-bold text-yellow-600">{statistics.inProgress}</p>
+                <p className="text-sm font-normal text-gray-600">In Progress</p>
+                <p className="text-2xl font-medium text-yellow-600">{statistics.inProgress}</p>
               </div>
               <Clock className="h-8 w-8 text-yellow-600" />
             </div>
@@ -395,8 +395,8 @@ export function MaintenanceTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Completed</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.completedRequests}</p>
+                <p className="text-sm font-normal text-gray-600">Completed</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.completedRequests}</p>
               </div>
               <CheckCircle className="h-8 w-8 text-green-600" />
             </div>
@@ -406,8 +406,8 @@ export function MaintenanceTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Available Staff</p>
-                <p className="text-2xl font-bold">{statistics.availableStaff}</p>
+                <p className="text-sm font-normal text-gray-600">Available Staff</p>
+                <p className="text-2xl font-medium">{statistics.availableStaff}</p>
               </div>
               <User className="h-8 w-8 text-blue-600" />
             </div>
@@ -492,20 +492,20 @@ export function MaintenanceTracking({
                   
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600 mb-3">
                     <div>
-                      <p className="font-medium">Location</p>
+                      <p className="font-normal">Location</p>
                       <p>{request.location}</p>
                     </div>
                     <div>
-                      <p className="font-medium">Reported By</p>
+                      <p className="font-normal">Reported By</p>
                       <p>{request.reportedBy}</p>
                     </div>
                     <div>
-                      <p className="font-medium">Reported Date</p>
+                      <p className="font-normal">Reported Date</p>
                       <p>{request.reportedDate.toLocaleDateString()}</p>
                     </div>
                     {request.assignedTo && (
                       <div>
-                        <p className="font-medium">Assigned To</p>
+                        <p className="font-normal">Assigned To</p>
                         <p>{request.assignedTo}</p>
                       </div>
                     )}
@@ -515,12 +515,12 @@ export function MaintenanceTracking({
                     <div className="flex gap-4 text-sm">
                       <div>
                         <span className="text-gray-600">Estimated Cost: </span>
-                        <span className="font-medium">₹{request.estimatedCost.toLocaleString()}</span>
+                        <span className="font-normal">₹{request.estimatedCost.toLocaleString()}</span>
                       </div>
                       {request.actualCost && (
                         <div>
                           <span className="text-gray-600">Actual Cost: </span>
-                          <span className="font-medium">₹{request.actualCost.toLocaleString()}</span>
+                          <span className="font-normal">₹{request.actualCost.toLocaleString()}</span>
                         </div>
                       )}
                     </div>
@@ -528,7 +528,7 @@ export function MaintenanceTracking({
 
                   {request.notes && request.notes.length > 0 && (
                     <div className="mt-3">
-                      <p className="text-sm font-medium text-gray-700 mb-1">Notes:</p>
+                      <p className="text-sm font-normal text-gray-700 mb-1">Notes:</p>
                       <div className="space-y-1">
                         {request.notes.map((note, index) => (
                           <p key={index} className="text-sm text-gray-600 bg-gray-50 p-2 rounded">
@@ -570,7 +570,7 @@ export function MaintenanceTracking({
         <Card>
           <CardContent className="text-center py-12">
             <Wrench className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No requests found</h3>
+            <h3 className="text-lg font-normal text-gray-900 mb-2">No requests found</h3>
             <p className="text-gray-500">No maintenance requests match your current filters.</p>
           </CardContent>
         </Card>
@@ -586,7 +586,7 @@ export function MaintenanceTracking({
             {staffData.map((member) => (
               <div key={member.id} className="p-4 border rounded-lg">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-medium">{member.name}</h4>
+                  <h4 className="font-normal">{member.name}</h4>
                   <Badge className={member.isAvailable ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>
                     {member.isAvailable ? 'Available' : 'Busy'}
                   </Badge>

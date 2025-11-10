@@ -229,7 +229,7 @@ export function GPSTracking({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">GPS Tracking</h2>
+          <h2 className="text-2xl font-medium">GPS Tracking</h2>
           <p className="text-gray-600">Real-time vehicle tracking and route monitoring</p>
         </div>
         <div className="flex gap-2">
@@ -259,8 +259,8 @@ export function GPSTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Vehicles</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.activeVehicles}</p>
+                <p className="text-sm font-normal text-gray-600">Active Vehicles</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.activeVehicles}</p>
               </div>
               <Navigation className="h-8 w-8 text-green-600" />
             </div>
@@ -270,8 +270,8 @@ export function GPSTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Students Onboard</p>
-                <p className="text-2xl font-bold">{statistics.totalStudents}</p>
+                <p className="text-sm font-normal text-gray-600">Students Onboard</p>
+                <p className="text-2xl font-medium">{statistics.totalStudents}</p>
               </div>
               <Users className="h-8 w-8 text-blue-600" />
             </div>
@@ -281,8 +281,8 @@ export function GPSTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Speed</p>
-                <p className="text-2xl font-bold">{statistics.averageSpeed.toFixed(0)} km/h</p>
+                <p className="text-sm font-normal text-gray-600">Avg Speed</p>
+                <p className="text-2xl font-medium">{statistics.averageSpeed.toFixed(0)} km/h</p>
               </div>
               <MapPin className="h-8 w-8 text-purple-600" />
             </div>
@@ -292,8 +292,8 @@ export function GPSTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">On-Time %</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.onTimePerformance}%</p>
+                <p className="text-sm font-normal text-gray-600">On-Time %</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.onTimePerformance}%</p>
               </div>
               <Clock className="h-8 w-8 text-green-600" />
             </div>
@@ -323,7 +323,7 @@ export function GPSTracking({
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium">{vehicle.number}</span>
+                      <span className="font-normal">{vehicle.number}</span>
                       <Badge className={getStatusColor(vehicle.status)}>
                         <div className="flex items-center gap-1">
                           {getStatusIcon(vehicle.status)}
@@ -400,7 +400,7 @@ export function GPSTracking({
             {selectedVehicle && (
               <div className="mt-4 p-4 bg-gray-50 rounded-lg">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-medium">{selectedVehicle.number}</h4>
+                  <h4 className="font-normal">{selectedVehicle.number}</h4>
                   <Badge className={getStatusColor(selectedVehicle.status)}>
                     {selectedVehicle.status}
                   </Badge>
@@ -408,19 +408,19 @@ export function GPSTracking({
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
                     <p className="text-gray-600">Current Location:</p>
-                    <p className="font-medium">{selectedVehicle.currentLocation.address}</p>
+                    <p className="font-normal">{selectedVehicle.currentLocation.address}</p>
                   </div>
                   <div>
                     <p className="text-gray-600">Next Stop:</p>
-                    <p className="font-medium">{selectedVehicle.nextStop}</p>
+                    <p className="font-normal">{selectedVehicle.nextStop}</p>
                   </div>
                   <div>
                     <p className="text-gray-600">ETA:</p>
-                    <p className="font-medium">{getTimeUntilArrival(selectedVehicle.estimatedArrival)}</p>
+                    <p className="font-normal">{getTimeUntilArrival(selectedVehicle.estimatedArrival)}</p>
                   </div>
                   <div>
                     <p className="text-gray-600">Students:</p>
-                    <p className="font-medium">{selectedVehicle.studentsOnBoard}/{selectedVehicle.capacity}</p>
+                    <p className="font-normal">{selectedVehicle.studentsOnBoard}/{selectedVehicle.capacity}</p>
                   </div>
                 </div>
               </div>
@@ -458,11 +458,11 @@ export function GPSTracking({
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="font-medium">{stop.name}</h4>
+                        <h4 className="font-normal">{stop.name}</h4>
                         <p className="text-sm text-gray-600">{stop.address}</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm font-medium">{stop.estimatedTime}</p>
+                        <p className="text-sm font-normal">{stop.estimatedTime}</p>
                         <p className="text-sm text-gray-600">{stop.studentsCount} students</p>
                       </div>
                     </div>

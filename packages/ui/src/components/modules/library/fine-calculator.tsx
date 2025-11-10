@@ -185,7 +185,7 @@ export function FineCalculator({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Fine Calculator</h2>
+          <h2 className="text-2xl font-medium">Fine Calculator</h2>
           <p className="text-gray-600">Manage library fines and penalties</p>
         </div>
         <Button>
@@ -200,8 +200,8 @@ export function FineCalculator({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Overdue</p>
-                <p className="text-2xl font-bold text-red-600">{totalOverdue}</p>
+                <p className="text-sm font-normal text-gray-600">Total Overdue</p>
+                <p className="text-2xl font-medium text-red-600">{totalOverdue}</p>
               </div>
               <AlertTriangle className="h-8 w-8 text-red-600" />
             </div>
@@ -211,8 +211,8 @@ export function FineCalculator({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Pending Fines</p>
-                <p className="text-2xl font-bold">₹{totalFines.toFixed(2)}</p>
+                <p className="text-sm font-normal text-gray-600">Pending Fines</p>
+                <p className="text-2xl font-medium">₹{totalFines.toFixed(2)}</p>
               </div>
               <DollarSign className="h-8 w-8 text-orange-600" />
             </div>
@@ -222,8 +222,8 @@ export function FineCalculator({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Collected</p>
-                <p className="text-2xl font-bold text-green-600">₹{totalCollected.toFixed(2)}</p>
+                <p className="text-sm font-normal text-gray-600">Collected</p>
+                <p className="text-2xl font-medium text-green-600">₹{totalCollected.toFixed(2)}</p>
               </div>
               <CheckCircle className="h-8 w-8 text-green-600" />
             </div>
@@ -233,8 +233,8 @@ export function FineCalculator({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Fine</p>
-                <p className="text-2xl font-bold">₹{items.length > 0 ? (totalFines / items.length).toFixed(2) : '0.00'}</p>
+                <p className="text-sm font-normal text-gray-600">Avg Fine</p>
+                <p className="text-2xl font-medium">₹{items.length > 0 ? (totalFines / items.length).toFixed(2) : '0.00'}</p>
               </div>
               <Calculator className="h-8 w-8 text-blue-600" />
             </div>
@@ -251,7 +251,7 @@ export function FineCalculator({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {rules.map((rule) => (
               <div key={rule.id} className="p-4 border rounded-lg">
-                <h4 className="font-medium mb-2">{rule.name}</h4>
+                <h4 className="font-normal mb-2">{rule.name}</h4>
                 <div className="space-y-1 text-sm text-gray-600">
                   <p>Rate: ₹{rule.amount} {rule.type === 'per_day' ? 'per day' : rule.type === 'flat_rate' ? 'flat' : 'progressive'}</p>
                   <p>Grace Period: {rule.gracePeriod} days</p>
@@ -327,35 +327,35 @@ export function FineCalculator({
                     />
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
-                        <h4 className="font-medium">{item.bookTitle}</h4>
+                        <h4 className="font-normal">{item.bookTitle}</h4>
                         <Badge className={getStatusColor(item.status)}>
                           {item.status}
                         </Badge>
                       </div>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
                         <div>
-                          <p className="font-medium">Student</p>
+                          <p className="font-normal">Student</p>
                           <p>{item.studentName}</p>
                           <p>{item.studentId}</p>
                         </div>
                         <div>
-                          <p className="font-medium">Issue Date</p>
+                          <p className="font-normal">Issue Date</p>
                           <p>{item.issueDate.toLocaleDateString()}</p>
                         </div>
                         <div>
-                          <p className="font-medium">Due Date</p>
+                          <p className="font-normal">Due Date</p>
                           <p>{item.dueDate.toLocaleDateString()}</p>
                         </div>
                         <div>
-                          <p className="font-medium">Days Overdue</p>
-                          <p className="text-red-600 font-bold">{item.daysOverdue} days</p>
+                          <p className="font-normal">Days Overdue</p>
+                          <p className="text-red-600 font-medium">{item.daysOverdue} days</p>
                         </div>
                       </div>
                     </div>
                   </div>
                   
                   <div className="text-right">
-                    <div className="text-lg font-bold text-red-600 mb-2">
+                    <div className="text-lg font-medium text-red-600 mb-2">
                       ₹{item.fineAmount.toFixed(2)}
                     </div>
                     <div className="flex gap-2">
@@ -383,7 +383,7 @@ export function FineCalculator({
           {filteredItems.length === 0 && (
             <div className="text-center py-12">
               <CheckCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No items found</h3>
+              <h3 className="text-lg font-normal text-gray-900 mb-2">No items found</h3>
               <p className="text-gray-500">No overdue items match your current filter.</p>
             </div>
           )}

@@ -115,7 +115,7 @@ export function ResultProcessing({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Result Processing</h2>
+          <h2 className="text-2xl font-medium">Result Processing</h2>
           <p className="text-gray-600">
             {examType === 'semester' ? `Semester ${semester}` : 'Annual'} Results - {academicYear}
           </p>
@@ -153,7 +153,7 @@ export function ResultProcessing({
           <CardContent className="pt-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Processing Results</span>
+                <span className="text-sm font-normal">Processing Results</span>
                 <span className="text-sm text-gray-500">Calculating SGPA/CGPA...</span>
               </div>
               <Progress value={66} className="w-full" />
@@ -172,8 +172,8 @@ export function ResultProcessing({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Students</p>
-                <p className="text-2xl font-bold">{statistics.totalStudents}</p>
+                <p className="text-sm font-normal text-gray-600">Total Students</p>
+                <p className="text-2xl font-medium">{statistics.totalStudents}</p>
               </div>
               <Users className="h-8 w-8 text-blue-600" />
             </div>
@@ -183,8 +183,8 @@ export function ResultProcessing({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Pass Rate</p>
-                <p className="text-2xl font-bold text-green-600">{passPercentage.toFixed(1)}%</p>
+                <p className="text-sm font-normal text-gray-600">Pass Rate</p>
+                <p className="text-2xl font-medium text-green-600">{passPercentage.toFixed(1)}%</p>
               </div>
               <CheckCircle className="h-8 w-8 text-green-600" />
             </div>
@@ -194,8 +194,8 @@ export function ResultProcessing({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg SGPA</p>
-                <p className="text-2xl font-bold">{statistics.averageSGPA.toFixed(2)}</p>
+                <p className="text-sm font-normal text-gray-600">Avg SGPA</p>
+                <p className="text-2xl font-medium">{statistics.averageSGPA.toFixed(2)}</p>
               </div>
               <TrendingUp className="h-8 w-8 text-purple-600" />
             </div>
@@ -205,8 +205,8 @@ export function ResultProcessing({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg CGPA</p>
-                <p className="text-2xl font-bold">{statistics.averageCGPA.toFixed(2)}</p>
+                <p className="text-sm font-normal text-gray-600">Avg CGPA</p>
+                <p className="text-2xl font-medium">{statistics.averageCGPA.toFixed(2)}</p>
               </div>
               <Award className="h-8 w-8 text-orange-600" />
             </div>
@@ -243,7 +243,7 @@ export function ResultProcessing({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div>
-                      <h3 className="font-medium">{result.studentName}</h3>
+                      <h3 className="font-normal">{result.studentName}</h3>
                       <p className="text-sm text-gray-500">Roll: {result.rollNumber}</p>
                     </div>
                     <Badge className={getStatusColor(result.status)}>
@@ -257,15 +257,15 @@ export function ResultProcessing({
                     <div className="flex items-center gap-4">
                       <div>
                         <p className="text-sm text-gray-500">SGPA</p>
-                        <p className="text-lg font-bold">{result.sgpa.toFixed(2)}</p>
+                        <p className="text-lg font-medium">{result.sgpa.toFixed(2)}</p>
                       </div>
                       <div>
                         <p className="text-sm text-gray-500">CGPA</p>
-                        <p className="text-lg font-bold">{result.cgpa.toFixed(2)}</p>
+                        <p className="text-lg font-medium">{result.cgpa.toFixed(2)}</p>
                       </div>
                       <div>
                         <p className="text-sm text-gray-500">Rank</p>
-                        <p className="text-lg font-bold">#{result.rank}</p>
+                        <p className="text-lg font-medium">#{result.rank}</p>
                       </div>
                     </div>
                   </div>
@@ -314,7 +314,7 @@ export function ResultProcessing({
                           <tr key={subject.subjectCode} className="border-b">
                             <td className="p-2">
                               <div>
-                                <div className="font-medium">{subject.subjectName}</div>
+                                <div className="font-normal">{subject.subjectName}</div>
                                 <div className="text-gray-500">{subject.subjectCode}</div>
                               </div>
                             </td>
@@ -352,7 +352,7 @@ export function ResultProcessing({
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <h4 className="font-medium mb-4">Grade Distribution</h4>
+                  <h4 className="font-normal mb-4">Grade Distribution</h4>
                   {/* Grade distribution chart would go here */}
                   <div className="space-y-2">
                     {['A+', 'A', 'B+', 'B', 'C+', 'C', 'D', 'F'].map(grade => {
@@ -371,19 +371,19 @@ export function ResultProcessing({
                   </div>
                 </div>
                 <div>
-                  <h4 className="font-medium mb-4">Performance Metrics</h4>
+                  <h4 className="font-normal mb-4">Performance Metrics</h4>
                   <div className="space-y-4">
                     <div className="flex justify-between">
                       <span>Highest SGPA:</span>
-                      <span className="font-bold">{Math.max(...results.map(r => r.sgpa)).toFixed(2)}</span>
+                      <span className="font-medium">{Math.max(...results.map(r => r.sgpa)).toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Lowest SGPA:</span>
-                      <span className="font-bold">{Math.min(...results.map(r => r.sgpa)).toFixed(2)}</span>
+                      <span className="font-medium">{Math.min(...results.map(r => r.sgpa)).toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Pass Rate:</span>
-                      <span className="font-bold">{passPercentage.toFixed(1)}%</span>
+                      <span className="font-medium">{passPercentage.toFixed(1)}%</span>
                     </div>
                   </div>
                 </div>
@@ -400,7 +400,7 @@ export function ResultProcessing({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <CheckCircle className="h-5 w-5 text-green-600" />
-                <span className="font-medium">Results processed successfully</span>
+                <span className="font-normal">Results processed successfully</span>
               </div>
               <Button onClick={onPublishResults}>
                 Publish Results

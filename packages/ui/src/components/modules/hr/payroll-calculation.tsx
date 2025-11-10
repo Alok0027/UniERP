@@ -250,7 +250,7 @@ export function PayrollCalculation({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Payroll Calculation</h2>
+          <h2 className="text-2xl font-medium">Payroll Calculation</h2>
           <p className="text-gray-600">Process salaries and generate payslips</p>
         </div>
         <div className="flex gap-2">
@@ -271,8 +271,8 @@ export function PayrollCalculation({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Employees</p>
-                <p className="text-2xl font-bold">{statistics.totalEmployees}</p>
+                <p className="text-sm font-normal text-gray-600">Total Employees</p>
+                <p className="text-2xl font-medium">{statistics.totalEmployees}</p>
               </div>
               <Users className="h-8 w-8 text-blue-600" />
             </div>
@@ -282,8 +282,8 @@ export function PayrollCalculation({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Processed</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.processedRecords}</p>
+                <p className="text-sm font-normal text-gray-600">Processed</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.processedRecords}</p>
               </div>
               <Calculator className="h-8 w-8 text-green-600" />
             </div>
@@ -293,8 +293,8 @@ export function PayrollCalculation({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Payroll</p>
-                <p className="text-2xl font-bold">₹{statistics.totalPayroll.toLocaleString()}</p>
+                <p className="text-sm font-normal text-gray-600">Total Payroll</p>
+                <p className="text-2xl font-medium">₹{statistics.totalPayroll.toLocaleString()}</p>
               </div>
               <DollarSign className="h-8 w-8 text-purple-600" />
             </div>
@@ -304,8 +304,8 @@ export function PayrollCalculation({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Salary</p>
-                <p className="text-2xl font-bold">₹{statistics.avgSalary.toLocaleString()}</p>
+                <p className="text-sm font-normal text-gray-600">Avg Salary</p>
+                <p className="text-2xl font-medium">₹{statistics.avgSalary.toLocaleString()}</p>
               </div>
               <TrendingUp className="h-8 w-8 text-orange-600" />
             </div>
@@ -319,7 +319,7 @@ export function PayrollCalculation({
           <CardContent className="pt-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Processing Payroll...</span>
+                <span className="text-sm font-normal">Processing Payroll...</span>
                 <span className="text-sm text-gray-500">{processingProgress}%</span>
               </div>
               <Progress value={processingProgress} className="w-full" />
@@ -337,7 +337,7 @@ export function PayrollCalculation({
         <CardContent className="pt-6">
           <div className="flex gap-4 items-center">
             <div>
-              <label className="text-sm font-medium">Month</label>
+              <label className="text-sm font-normal">Month</label>
               <Select value={selectedMonth} onValueChange={setSelectedMonth}>
                 <SelectTrigger className="w-40">
                   <SelectValue />
@@ -352,7 +352,7 @@ export function PayrollCalculation({
               </Select>
             </div>
             <div>
-              <label className="text-sm font-medium">Year</label>
+              <label className="text-sm font-normal">Year</label>
               <Select value={selectedYear} onValueChange={setSelectedYear}>
                 <SelectTrigger className="w-32">
                   <SelectValue />
@@ -400,26 +400,26 @@ export function PayrollCalculation({
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                       <div>
                         <p className="text-gray-600">Basic Salary</p>
-                        <p className="font-medium">₹{employee.basicSalary.toLocaleString()}</p>
+                        <p className="font-normal">₹{employee.basicSalary.toLocaleString()}</p>
                       </div>
                       <div>
                         <p className="text-gray-600">Gross Salary</p>
-                        <p className="font-medium">₹{calculatedRecord.grossSalary.toLocaleString()}</p>
+                        <p className="font-normal">₹{calculatedRecord.grossSalary.toLocaleString()}</p>
                       </div>
                       <div>
                         <p className="text-gray-600">Total Deductions</p>
-                        <p className="font-medium text-red-600">₹{calculatedRecord.totalDeductions.toLocaleString()}</p>
+                        <p className="font-normal text-red-600">₹{calculatedRecord.totalDeductions.toLocaleString()}</p>
                       </div>
                       <div>
                         <p className="text-gray-600">Net Salary</p>
-                        <p className="font-bold text-green-600">₹{calculatedRecord.netSalary.toLocaleString()}</p>
+                        <p className="font-medium text-green-600">₹{calculatedRecord.netSalary.toLocaleString()}</p>
                       </div>
                     </div>
 
                     {/* Detailed Breakdown */}
                     <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <h4 className="font-medium text-sm mb-2 text-green-700">Earnings</h4>
+                        <h4 className="font-normal text-sm mb-2 text-green-700">Earnings</h4>
                         <div className="space-y-1 text-sm">
                           {Object.entries(calculatedRecord.earnings).map(([key, value]) => (
                             <div key={key} className="flex justify-between">
@@ -430,7 +430,7 @@ export function PayrollCalculation({
                         </div>
                       </div>
                       <div>
-                        <h4 className="font-medium text-sm mb-2 text-red-700">Deductions</h4>
+                        <h4 className="font-normal text-sm mb-2 text-red-700">Deductions</h4>
                         <div className="space-y-1 text-sm">
                           {Object.entries(calculatedRecord.deductions).map(([key, value]) => (
                             <div key={key} className="flex justify-between">
@@ -467,14 +467,14 @@ export function PayrollCalculation({
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-medium mb-3 text-green-700">Earnings</h4>
+              <h4 className="font-normal mb-3 text-green-700">Earnings</h4>
               <div className="space-y-2">
                 {componentData.filter(c => c.type === 'earning' && c.isActive).map((component) => (
                   <div key={component.id} className="flex justify-between items-center p-2 bg-green-50 rounded">
                     <span className="text-sm">{component.name}</span>
                     <div className="flex items-center gap-2">
                       {component.isStatutory && <Badge variant="outline" className="text-xs">Statutory</Badge>}
-                      <span className="text-sm font-medium">
+                      <span className="text-sm font-normal">
                         {component.calculationType === 'percentage' ? `${component.value}%` : 
                          component.calculationType === 'fixed' ? `₹${component.value}` : 'Formula'}
                       </span>
@@ -484,14 +484,14 @@ export function PayrollCalculation({
               </div>
             </div>
             <div>
-              <h4 className="font-medium mb-3 text-red-700">Deductions</h4>
+              <h4 className="font-normal mb-3 text-red-700">Deductions</h4>
               <div className="space-y-2">
                 {componentData.filter(c => c.type === 'deduction' && c.isActive).map((component) => (
                   <div key={component.id} className="flex justify-between items-center p-2 bg-red-50 rounded">
                     <span className="text-sm">{component.name}</span>
                     <div className="flex items-center gap-2">
                       {component.isStatutory && <Badge variant="outline" className="text-xs">Statutory</Badge>}
-                      <span className="text-sm font-medium">
+                      <span className="text-sm font-normal">
                         {component.calculationType === 'percentage' ? `${component.value}%` : 
                          component.calculationType === 'fixed' ? `₹${component.value}` : 'Formula'}
                       </span>

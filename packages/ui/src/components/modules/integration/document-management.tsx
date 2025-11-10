@@ -246,7 +246,7 @@ export function DocumentManagement() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Document Management</h2>
+          <h2 className="text-3xl font-medium tracking-tight">Document Management</h2>
           <p className="text-muted-foreground">
             File upload, processing, and document management system
           </p>
@@ -267,11 +267,11 @@ export function DocumentManagement() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Files</CardTitle>
+            <CardTitle className="text-sm font-normal">Total Files</CardTitle>
             <FileText className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalFiles.toLocaleString()}</div>
+            <div className="text-2xl font-medium">{totalFiles.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground">
               Across all categories
             </p>
@@ -280,11 +280,11 @@ export function DocumentManagement() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Storage Used</CardTitle>
+            <CardTitle className="text-sm font-normal">Storage Used</CardTitle>
             <HardDrive className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{formatFileSize(totalSize)}</div>
+            <div className="text-2xl font-medium">{formatFileSize(totalSize)}</div>
             <p className="text-xs text-muted-foreground">
               Of 10 GB allocated
             </p>
@@ -293,11 +293,11 @@ export function DocumentManagement() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Processing</CardTitle>
+            <CardTitle className="text-sm font-normal">Processing</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{processingFiles}</div>
+            <div className="text-2xl font-medium">{processingFiles}</div>
             <p className="text-xs text-muted-foreground">
               Files being processed
             </p>
@@ -306,11 +306,11 @@ export function DocumentManagement() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Categories</CardTitle>
+            <CardTitle className="text-sm font-normal">Categories</CardTitle>
             <FolderOpen className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{categories.length}</div>
+            <div className="text-2xl font-medium">{categories.length}</div>
             <p className="text-xs text-muted-foreground">
               Document categories
             </p>
@@ -400,7 +400,7 @@ export function DocumentManagement() {
                             <div className="flex items-center space-x-3">
                               <FileIcon className="h-5 w-5 text-muted-foreground" />
                               <div>
-                                <div className="font-medium">{document.name}</div>
+                                <div className="font-normal">{document.name}</div>
                                 <div className="text-sm text-muted-foreground">
                                   v{document.version} • {document.uploadedBy}
                                 </div>
@@ -471,7 +471,7 @@ export function DocumentManagement() {
                       <div className="flex items-center space-x-3">
                         <Upload className="h-5 w-5 text-blue-600" />
                         <div>
-                          <div className="font-medium">{task.fileName}</div>
+                          <div className="font-normal">{task.fileName}</div>
                           <div className="text-sm text-muted-foreground">
                             {formatFileSize(task.fileSize)} • {task.uploadedBy} • {task.category}
                           </div>
@@ -515,24 +515,24 @@ export function DocumentManagement() {
                 <CardContent>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                     <div>
-                      <span className="text-sm font-medium">Files:</span>
-                      <p className="text-lg font-bold">{category.fileCount}</p>
+                      <span className="text-sm font-normal">Files:</span>
+                      <p className="text-lg font-medium">{category.fileCount}</p>
                     </div>
                     <div>
-                      <span className="text-sm font-medium">Total Size:</span>
-                      <p className="text-lg font-bold">{formatFileSize(category.totalSize)}</p>
+                      <span className="text-sm font-normal">Total Size:</span>
+                      <p className="text-lg font-medium">{formatFileSize(category.totalSize)}</p>
                     </div>
                     <div>
-                      <span className="text-sm font-medium">Max File Size:</span>
+                      <span className="text-sm font-normal">Max File Size:</span>
                       <p className="text-sm">{formatFileSize(category.maxFileSize)}</p>
                     </div>
                     <div>
-                      <span className="text-sm font-medium">Retention:</span>
+                      <span className="text-sm font-normal">Retention:</span>
                       <p className="text-sm">{category.retentionPeriod} years</p>
                     </div>
                   </div>
                   <div>
-                    <span className="text-sm font-medium">Allowed Types:</span>
+                    <span className="text-sm font-normal">Allowed Types:</span>
                     <div className="flex flex-wrap gap-1 mt-1">
                       {category.allowedTypes.map((type) => (
                         <Badge key={type} variant="outline" className="text-xs">
@@ -580,23 +580,23 @@ export function DocumentManagement() {
                 <div className="space-y-4">
                   <div className="flex justify-between">
                     <span className="text-sm">PDF Documents</span>
-                    <span className="font-medium">45%</span>
+                    <span className="font-normal">45%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">Word Documents</span>
-                    <span className="font-medium">25%</span>
+                    <span className="font-normal">25%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">Images</span>
-                    <span className="font-medium">20%</span>
+                    <span className="font-normal">20%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">Videos</span>
-                    <span className="font-medium">8%</span>
+                    <span className="font-normal">8%</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">Others</span>
-                    <span className="font-medium">2%</span>
+                    <span className="font-normal">2%</span>
                   </div>
                 </div>
               </CardContent>

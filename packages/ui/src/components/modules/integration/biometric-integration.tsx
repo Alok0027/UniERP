@@ -289,7 +289,7 @@ export function BiometricIntegration() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Biometric Integration</h2>
+          <h2 className="text-3xl font-medium tracking-tight">Biometric Integration</h2>
           <p className="text-muted-foreground">
             Hardware interface components for biometric devices and attendance systems
           </p>
@@ -310,11 +310,11 @@ export function BiometricIntegration() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Online Devices</CardTitle>
+            <CardTitle className="text-sm font-normal">Online Devices</CardTitle>
             <Wifi className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{onlineDevices}</div>
+            <div className="text-2xl font-medium">{onlineDevices}</div>
             <p className="text-xs text-muted-foreground">
               Out of {biometricDevices.length} total devices
             </p>
@@ -323,11 +323,11 @@ export function BiometricIntegration() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Enrolled Users</CardTitle>
+            <CardTitle className="text-sm font-normal">Enrolled Users</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalEnrolled.toLocaleString()}</div>
+            <div className="text-2xl font-medium">{totalEnrolled.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground">
               Across all devices
             </p>
@@ -336,11 +336,11 @@ export function BiometricIntegration() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Today's Verifications</CardTitle>
+            <CardTitle className="text-sm font-normal">Today's Verifications</CardTitle>
             <Shield className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{todayVerifications}</div>
+            <div className="text-2xl font-medium">{todayVerifications}</div>
             <p className="text-xs text-muted-foreground">
               Successful authentications
             </p>
@@ -349,11 +349,11 @@ export function BiometricIntegration() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">System Health</CardTitle>
+            <CardTitle className="text-sm font-normal">System Health</CardTitle>
             <Activity className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">98.5%</div>
+            <div className="text-2xl font-medium">98.5%</div>
             <p className="text-xs text-muted-foreground">
               Average uptime
             </p>
@@ -403,19 +403,19 @@ export function BiometricIntegration() {
                   <CardContent>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                       <div>
-                        <span className="text-sm font-medium">IP Address:</span>
+                        <span className="text-sm font-normal">IP Address:</span>
                         <p className="text-sm font-mono">{device.ipAddress}</p>
                       </div>
                       <div>
-                        <span className="text-sm font-medium">Firmware:</span>
+                        <span className="text-sm font-normal">Firmware:</span>
                         <p className="text-sm">{device.firmwareVersion}</p>
                       </div>
                       <div>
-                        <span className="text-sm font-medium">Last Seen:</span>
+                        <span className="text-sm font-normal">Last Seen:</span>
                         <p className="text-sm">{new Date(device.lastSeen).toLocaleString()}</p>
                       </div>
                       <div>
-                        <span className="text-sm font-medium">Temperature:</span>
+                        <span className="text-sm font-normal">Temperature:</span>
                         <p className="text-sm">{device.temperature}°C</p>
                       </div>
                     </div>
@@ -494,7 +494,7 @@ export function BiometricIntegration() {
                         <TableRow key={record.id}>
                           <TableCell>
                             <div>
-                              <div className="font-medium">{record.userName}</div>
+                              <div className="font-normal">{record.userName}</div>
                               <div className="text-sm text-muted-foreground">{record.userId}</div>
                             </div>
                           </TableCell>
@@ -559,7 +559,7 @@ export function BiometricIntegration() {
                         <TableRow key={log.id}>
                           <TableCell>
                             <div>
-                              <div className="font-medium">{log.userName}</div>
+                              <div className="font-normal">{log.userName}</div>
                               <div className="text-sm text-muted-foreground">
                                 {log.userId} • {log.userType}
                               </div>
@@ -671,15 +671,15 @@ export function BiometricIntegration() {
 
                       <div className="grid grid-cols-3 gap-4 pt-4 border-t">
                         <div className="text-center">
-                          <div className="text-2xl font-bold text-blue-600">{health.networkLatency}ms</div>
+                          <div className="text-2xl font-medium text-blue-600">{health.networkLatency}ms</div>
                           <div className="text-xs text-muted-foreground">Network Latency</div>
                         </div>
                         <div className="text-center">
-                          <div className="text-2xl font-bold text-red-600">{health.errorCount}</div>
+                          <div className="text-2xl font-medium text-red-600">{health.errorCount}</div>
                           <div className="text-xs text-muted-foreground">Errors Today</div>
                         </div>
                         <div className="text-center">
-                          <div className="text-sm font-medium">{health.lastMaintenance}</div>
+                          <div className="text-sm font-normal">{health.lastMaintenance}</div>
                           <div className="text-xs text-muted-foreground">Last Maintenance</div>
                         </div>
                       </div>

@@ -125,7 +125,7 @@ export function BookCatalog({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Book Catalog</h2>
+          <h2 className="text-2xl font-medium">Book Catalog</h2>
           <p className="text-gray-600">Manage library book collection and inventory</p>
         </div>
         <div className="flex gap-2">
@@ -151,7 +151,7 @@ export function BookCatalog({
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium">ISBN</label>
+                    <label className="text-sm font-normal">ISBN</label>
                     <Input
                       value={newBook.isbn}
                       onChange={(e) => setNewBook(prev => ({ ...prev, isbn: e.target.value }))}
@@ -159,7 +159,7 @@ export function BookCatalog({
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Language</label>
+                    <label className="text-sm font-normal">Language</label>
                     <Select value={newBook.language} onValueChange={(value) => 
                       setNewBook(prev => ({ ...prev, language: value }))}>
                       <SelectTrigger>
@@ -175,7 +175,7 @@ export function BookCatalog({
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium">Title *</label>
+                  <label className="text-sm font-normal">Title *</label>
                   <Input
                     value={newBook.title}
                     onChange={(e) => setNewBook(prev => ({ ...prev, title: e.target.value }))}
@@ -185,7 +185,7 @@ export function BookCatalog({
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Author *</label>
+                    <label className="text-sm font-normal">Author *</label>
                     <Input
                       value={newBook.author}
                       onChange={(e) => setNewBook(prev => ({ ...prev, author: e.target.value }))}
@@ -193,7 +193,7 @@ export function BookCatalog({
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Publisher</label>
+                    <label className="text-sm font-normal">Publisher</label>
                     <Input
                       value={newBook.publisher}
                       onChange={(e) => setNewBook(prev => ({ ...prev, publisher: e.target.value }))}
@@ -204,7 +204,7 @@ export function BookCatalog({
 
                 <div className="grid grid-cols-3 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Category</label>
+                    <label className="text-sm font-normal">Category</label>
                     <Input
                       value={newBook.category}
                       onChange={(e) => setNewBook(prev => ({ ...prev, category: e.target.value }))}
@@ -212,7 +212,7 @@ export function BookCatalog({
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Edition</label>
+                    <label className="text-sm font-normal">Edition</label>
                     <Input
                       value={newBook.edition}
                       onChange={(e) => setNewBook(prev => ({ ...prev, edition: e.target.value }))}
@@ -220,7 +220,7 @@ export function BookCatalog({
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Publication Year</label>
+                    <label className="text-sm font-normal">Publication Year</label>
                     <Input
                       type="number"
                       value={newBook.publicationYear}
@@ -231,7 +231,7 @@ export function BookCatalog({
 
                 <div className="grid grid-cols-3 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Total Copies</label>
+                    <label className="text-sm font-normal">Total Copies</label>
                     <Input
                       type="number"
                       value={newBook.totalCopies}
@@ -247,7 +247,7 @@ export function BookCatalog({
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Available Copies</label>
+                    <label className="text-sm font-normal">Available Copies</label>
                     <Input
                       type="number"
                       value={newBook.availableCopies}
@@ -260,7 +260,7 @@ export function BookCatalog({
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Price (₹)</label>
+                    <label className="text-sm font-normal">Price (₹)</label>
                     <Input
                       type="number"
                       value={newBook.price}
@@ -272,7 +272,7 @@ export function BookCatalog({
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium">Location</label>
+                  <label className="text-sm font-normal">Location</label>
                   <Input
                     value={newBook.location}
                     onChange={(e) => setNewBook(prev => ({ ...prev, location: e.target.value }))}
@@ -281,7 +281,7 @@ export function BookCatalog({
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium">Description</label>
+                  <label className="text-sm font-normal">Description</label>
                   <Textarea
                     value={newBook.description}
                     onChange={(e) => setNewBook(prev => ({ ...prev, description: e.target.value }))}
@@ -310,8 +310,8 @@ export function BookCatalog({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Books</p>
-                <p className="text-2xl font-bold">{books.length}</p>
+                <p className="text-sm font-normal text-gray-600">Total Books</p>
+                <p className="text-2xl font-medium">{books.length}</p>
               </div>
               <BookOpen className="h-8 w-8 text-blue-600" />
             </div>
@@ -321,8 +321,8 @@ export function BookCatalog({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Copies</p>
-                <p className="text-2xl font-bold">{books.reduce((acc, book) => acc + book.totalCopies, 0)}</p>
+                <p className="text-sm font-normal text-gray-600">Total Copies</p>
+                <p className="text-2xl font-medium">{books.reduce((acc, book) => acc + book.totalCopies, 0)}</p>
               </div>
               <BookOpen className="h-8 w-8 text-green-600" />
             </div>
@@ -332,8 +332,8 @@ export function BookCatalog({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Available</p>
-                <p className="text-2xl font-bold text-green-600">{books.reduce((acc, book) => acc + book.availableCopies, 0)}</p>
+                <p className="text-sm font-normal text-gray-600">Available</p>
+                <p className="text-2xl font-medium text-green-600">{books.reduce((acc, book) => acc + book.availableCopies, 0)}</p>
               </div>
               <BookOpen className="h-8 w-8 text-green-600" />
             </div>
@@ -343,8 +343,8 @@ export function BookCatalog({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Issued</p>
-                <p className="text-2xl font-bold text-orange-600">
+                <p className="text-sm font-normal text-gray-600">Issued</p>
+                <p className="text-2xl font-medium text-orange-600">
                   {books.reduce((acc, book) => acc + (book.totalCopies - book.availableCopies), 0)}
                 </p>
               </div>
@@ -459,7 +459,7 @@ export function BookCatalog({
         <Card>
           <CardContent className="text-center py-12">
             <BookOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No books found</h3>
+            <h3 className="text-lg font-normal text-gray-900 mb-2">No books found</h3>
             <p className="text-gray-500">Try adjusting your search or filters, or add a new book to the catalog.</p>
           </CardContent>
         </Card>

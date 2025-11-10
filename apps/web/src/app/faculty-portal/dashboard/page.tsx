@@ -1,7 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { UserCheck, Calendar, Users, BookOpen, ClipboardList, BarChart3, LogOut } from 'lucide-react'
+import { UserCheck, Calendar, Users, BookOpen, ClipboardList, BarChart3, LogOut, TrendingUp, GraduationCap } from 'lucide-react'
+import { Button, Card, CardContent, CardHeader, CardTitle } from '@college-erp/ui'
+import Link from 'next/link'
 
 export default function FacultyDashboardPage() {
   const [user, setUser] = useState<any>(null)
@@ -27,17 +29,17 @@ export default function FacultyDashboardPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-white">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
       </div>
     )
   }
 
   const stats = [
-    { title: 'My Classes', value: '8', icon: BookOpen, color: 'bg-blue-500' },
-    { title: 'Students', value: '245', icon: Users, color: 'bg-green-500' },
-    { title: 'Assignments', value: '12', icon: ClipboardList, color: 'bg-purple-500' },
-    { title: 'Attendance Rate', value: '92%', icon: BarChart3, color: 'bg-yellow-500' },
+    { title: 'My Classes', value: '8', icon: BookOpen, change: '+2 this semester' },
+    { title: 'Students', value: '245', icon: Users, change: '+15 new enrollments' },
+    { title: 'Assignments', value: '12', icon: ClipboardList, change: '3 pending review' },
+    { title: 'Attendance Rate', value: '92%', icon: BarChart3, change: '+3% this month' },
   ]
 
   const todayClasses = [
@@ -53,30 +55,34 @@ export default function FacultyDashboardPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b">
+    <div className="min-h-screen bg-white">
+      {/* Header - PayPal/Razorpay Style */}
+      <header className="bg-white shadow-sm border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <UserCheck className="h-8 w-8 text-blue-600 mr-3" />
+              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                <GraduationCap className="h-6 w-6 text-white" />
+              </div>
               <div>
-                <h1 className="text-xl font-bold text-gray-900">Faculty Portal</h1>
-                <p className="text-sm text-gray-500">UniERP Management System</p>
+                <h1 className="text-xl font-medium text-gray-900">UniERP Faculty</h1>
+                <p className="text-sm text-gray-600">Teaching & Academic Management</p>
               </div>
             </div>
             <div className="flex items-center space-x-4">
               <div className="text-right">
-                <p className="text-sm font-medium text-gray-900">Welcome, {user.name}</p>
-                <p className="text-xs text-gray-500">Faculty Member</p>
+                <p className="text-sm font-normal text-gray-900">{user.name}</p>
+                <p className="text-xs text-gray-600">Faculty Member</p>
               </div>
-              <button
+              <Button
                 onClick={handleLogout}
-                className="flex items-center px-3 py-2 text-sm text-gray-700 hover:text-red-600 transition-colors"
+                variant="outline"
+                size="sm"
+                className="border-gray-300 text-gray-700 hover:bg-gray-50"
               >
-                <LogOut className="h-4 w-4 mr-1" />
+                <LogOut className="h-4 w-4 mr-2" />
                 Logout
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -85,164 +91,177 @@ export default function FacultyDashboardPage() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Section */}
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg p-6 text-white mb-8">
-          <h2 className="text-2xl font-bold mb-2">Welcome to Faculty Dashboard</h2>
-          <p className="text-blue-100">
-            Manage your classes, track student progress, and access teaching resources.
-          </p>
-        </div>
-
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {stats.map((stat, index) => (
-            <div key={index} className="bg-white rounded-lg shadow p-6">
-              <div className="flex items-center">
-                <div className={`p-3 rounded-lg ${stat.color}`}>
-                  <stat.icon className="h-6 w-6 text-white" />
-                </div>
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-500">{stat.title}</p>
-                  <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
-                </div>
-              </div>
+        <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-8 mb-8 text-white">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-medium mb-2">Welcome back, {user.name}!</h2>
+              <p className="text-blue-100 text-lg">Manage your classes, track student progress, and access teaching resources</p>
             </div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Today's Classes */}
-          <div className="bg-white rounded-lg shadow">
-            <div className="p-6 border-b border-gray-200">
-              <h3 className="text-lg font-medium text-gray-900 flex items-center">
-                <Calendar className="h-5 w-5 mr-2 text-blue-600" />
-                Today's Classes
-              </h3>
-            </div>
-            <div className="p-6">
-              <div className="space-y-4">
-                {todayClasses.map((cls, index) => (
-                  <div key={index} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
-                    <div>
-                      <h4 className="font-medium text-gray-900">{cls.subject}</h4>
-                      <p className="text-sm text-gray-500">{cls.room} • {cls.students} students</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-sm font-medium text-blue-600">{cls.time}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <div className="text-right">
+              <div className="text-3xl font-medium">8</div>
+              <div className="text-sm text-blue-100">Active Classes</div>
             </div>
           </div>
+        </div>
 
-          {/* Recent Activities */}
-          <div className="bg-white rounded-lg shadow">
-            <div className="p-6 border-b border-gray-200">
-              <h3 className="text-lg font-medium text-gray-900 flex items-center">
-                <ClipboardList className="h-5 w-5 mr-2 text-green-600" />
-                Recent Activities
-              </h3>
-            </div>
-            <div className="p-6">
+        {/* Stats Grid - PayPal Style */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          {stats.map((stat, index) => {
+            const Icon = stat.icon
+            return (
+              <Card key={index} className="border-gray-200 hover:shadow-md transition-shadow">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-normal text-gray-600 mb-1">{stat.title}</p>
+                      <p className="text-2xl font-medium text-gray-900">{stat.value}</p>
+                      <div className="flex items-center mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-600 mr-1" />
+                        <span className="text-sm text-gray-600">{stat.change}</span>
+                      </div>
+                    </div>
+                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                      <Icon className="h-6 w-6 text-blue-600" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          {/* Today's Classes */}
+          <Card className="border-gray-200">
+            <CardHeader>
+              <CardTitle className="flex items-center text-gray-900">
+                <Calendar className="h-5 w-5 mr-2 text-blue-600" />
+                Today's Classes
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
               <div className="space-y-4">
-                {recentActivities.map((activity, index) => (
-                  <div key={index} className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
-                    <div className="flex-1">
-                      <p className="text-sm font-medium text-gray-900">{activity.action}</p>
-                      <p className="text-sm text-gray-500">{activity.subject}</p>
-                      <p className="text-xs text-gray-400">{activity.time}</p>
+                {todayClasses.map((cls, index) => (
+                  <div key={index} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                    <div>
+                      <h4 className="font-normal text-gray-900">{cls.subject}</h4>
+                      <p className="text-sm text-gray-600">{cls.room} • {cls.students} students</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-sm font-normal text-blue-600">{cls.time}</p>
+                      <Button size="sm" className="mt-1 bg-blue-600 hover:bg-blue-700 text-white">
+                        Join Class
+                      </Button>
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
+            </CardContent>
+          </Card>
+
+          {/* Recent Activities */}
+          <Card className="border-gray-200">
+            <CardHeader>
+              <CardTitle className="flex items-center text-gray-900">
+                <ClipboardList className="h-5 w-5 mr-2 text-blue-600" />
+                Recent Activities
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {recentActivities.map((activity, index) => (
+                  <div key={index} className="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg transition-colors">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                    <div className="flex-1">
+                      <p className="text-sm font-normal text-gray-900">{activity.action}</p>
+                      <p className="text-sm text-gray-600">{activity.subject}</p>
+                      <p className="text-xs text-gray-500">{activity.time}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Quick Actions */}
+        <div className="mb-8">
+          <h3 className="text-lg font-normal text-gray-900 mb-4">Quick Actions</h3>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <Link href="/faculty-portal/attendance" className="h-16 bg-blue-600 hover:bg-blue-700 text-white justify-start px-6 rounded-lg flex items-center transition-colors">
+              <ClipboardList className="h-5 w-5 mr-3" />
+              <div className="text-left">
+                <div className="font-normal">Mark Attendance</div>
+                <div className="text-sm opacity-90">Today's classes</div>
+              </div>
+            </Link>
+            <Link href="/faculty-portal/assignments" className="h-16 border border-gray-300 justify-start px-6 hover:bg-gray-50 rounded-lg flex items-center transition-colors">
+              <BookOpen className="h-5 w-5 mr-3 text-gray-600" />
+              <div className="text-left">
+                <div className="font-normal text-gray-900">Create Assignment</div>
+                <div className="text-sm text-gray-600">New task</div>
+              </div>
+            </Link>
+            <Link href="/faculty-portal/grades" className="h-16 border border-gray-300 justify-start px-6 hover:bg-gray-50 rounded-lg flex items-center transition-colors">
+              <BarChart3 className="h-5 w-5 mr-3 text-gray-600" />
+              <div className="text-left">
+                <div className="font-normal text-gray-900">Grade Students</div>
+                <div className="text-sm text-gray-600">Review work</div>
+              </div>
+            </Link>
+            <Link href="/faculty-portal/classes" className="h-16 border border-gray-300 justify-start px-6 hover:bg-gray-50 rounded-lg flex items-center transition-colors">
+              <Users className="h-5 w-5 mr-3 text-gray-600" />
+              <div className="text-left">
+                <div className="font-normal text-gray-900">View Classes</div>
+                <div className="text-sm text-gray-600">Manage courses</div>
+              </div>
+            </Link>
           </div>
         </div>
 
         {/* Faculty Modules */}
-        <div className="mt-8 bg-white rounded-lg shadow">
-          <div className="p-6 border-b border-gray-200">
-            <h3 className="text-lg font-medium text-gray-900">Faculty ERP Modules</h3>
-            <p className="text-sm text-gray-500">Access teaching and academic management tools</p>
-          </div>
-          <div className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer hover:border-blue-300">
-                <div className="flex items-center mb-3">
-                  <div className="p-2 bg-blue-100 rounded-lg">
-                    <BarChart3 className="h-5 w-5 text-blue-600" />
+        <div>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Teaching Modules</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="border-gray-200 hover:shadow-md hover:border-blue-200 transition-all cursor-pointer group">
+              <CardContent className="p-6">
+                <div className="flex items-start">
+                  <div className="w-12 h-12 bg-gray-100 group-hover:bg-blue-100 rounded-lg flex items-center justify-center mr-4 transition-colors">
+                    <BarChart3 className="h-6 w-6 text-gray-600 group-hover:text-blue-600 transition-colors" />
                   </div>
-                  <h4 className="ml-3 font-medium text-gray-900">Examination Management</h4>
-                </div>
-                <p className="text-sm text-gray-500 mb-3">Create exams, manage questions, and process results</p>
-                <div className="space-y-1 text-xs text-gray-600">
-                  <div>• Question Bank Management</div>
-                  <div>• Online Exam Creation</div>
-                  <div>• Auto Grading System</div>
-                  <div>• Result Processing</div>
-                </div>
-              </div>
-              
-              <div className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer hover:border-purple-300">
-                <div className="flex items-center mb-3">
-                  <div className="p-2 bg-purple-100 rounded-lg">
-                    <BookOpen className="h-5 w-5 text-purple-600" />
+                  <div className="flex-1">
+                    <h4 className="text-lg font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">Examination Management</h4>
+                    <p className="text-sm text-gray-600 leading-relaxed mb-3">Create exams, manage questions, and process results</p>
+                    <div className="space-y-1 text-xs text-gray-600">
+                      <div>• Question Bank Management</div>
+                      <div>• Online Exam Creation</div>
+                      <div>• Auto Grading System</div>
+                      <div>• Result Processing</div>
+                    </div>
                   </div>
-                  <h4 className="ml-3 font-medium text-gray-900">Library Resources</h4>
                 </div>
-                <p className="text-sm text-gray-500 mb-3">Access digital library and research materials</p>
-                <div className="space-y-1 text-xs text-gray-600">
-                  <div>• Digital Book Catalog</div>
-                  <div>• Research Resources</div>
-                  <div>• E-book Access</div>
-                  <div>• Academic Journals</div>
+              </CardContent>
+            </Card>
+            
+            <Card className="border-gray-200 hover:shadow-md hover:border-blue-200 transition-all cursor-pointer group">
+              <CardContent className="p-6">
+                <div className="flex items-start">
+                  <div className="w-12 h-12 bg-gray-100 group-hover:bg-blue-100 rounded-lg flex items-center justify-center mr-4 transition-colors">
+                    <BookOpen className="h-6 w-6 text-gray-600 group-hover:text-blue-600 transition-colors" />
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="text-lg font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">Library Resources</h4>
+                    <p className="text-sm text-gray-600 leading-relaxed mb-3">Access digital library and research materials</p>
+                    <div className="space-y-1 text-xs text-gray-600">
+                      <div>• Digital Book Catalog</div>
+                      <div>• Research Resources</div>
+                      <div>• E-book Access</div>
+                      <div>• Academic Journals</div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Quick Actions */}
-        <div className="mt-8 bg-white rounded-lg shadow">
-          <div className="p-6 border-b border-gray-200">
-            <h3 className="text-lg font-medium text-gray-900">Quick Actions</h3>
-          </div>
-          <div className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <button className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
-                <ClipboardList className="h-5 w-5 text-gray-400 mr-2" />
-                <span className="text-sm font-medium text-gray-700">Mark Attendance</span>
-              </button>
-              <button className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
-                <BookOpen className="h-5 w-5 text-gray-400 mr-2" />
-                <span className="text-sm font-medium text-gray-700">Create Assignment</span>
-              </button>
-              <button className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
-                <BarChart3 className="h-5 w-5 text-gray-400 mr-2" />
-                <span className="text-sm font-medium text-gray-700">Grade Students</span>
-              </button>
-              <button className="flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
-                <Users className="h-5 w-5 text-gray-400 mr-2" />
-                <span className="text-sm font-medium text-gray-700">View Students</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Portal Navigation */}
-        <div className="mt-8 text-center">
-          <p className="text-sm text-gray-600 mb-4">Switch to other portals:</p>
-          <div className="flex justify-center space-x-4">
-            <a href="/admin-portal/auth/signin" className="px-4 py-2 bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200 transition-colors">
-              Admin Portal
-            </a>
-            <a href="/student-portal/auth/signin" className="px-4 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors">
-              Student Portal
-            </a>
-            <a href="/parent-portal/auth/signin" className="px-4 py-2 bg-orange-100 text-orange-700 rounded-lg hover:bg-orange-200 transition-colors">
-              Parent Portal
-            </a>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </main>

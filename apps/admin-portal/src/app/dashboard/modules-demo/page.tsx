@@ -70,7 +70,7 @@ export default function ModulesDemoPage() {
         return (
           <div className="bg-white p-6 rounded-lg border">
             <div className="mb-6">
-              <h3 className="text-xl font-bold mb-2">Online Proctoring System</h3>
+              <h3 className="text-xl font-medium mb-2">Online Proctoring System</h3>
               <p className="text-gray-600">AI-powered exam monitoring with real-time integrity checking</p>
             </div>
             
@@ -110,7 +110,7 @@ export default function ModulesDemoPage() {
         return (
           <div className="bg-white p-6 rounded-lg border">
             <div className="mb-6">
-              <h3 className="text-xl font-bold mb-2">Payroll Calculation System</h3>
+              <h3 className="text-xl font-medium mb-2">Payroll Calculation System</h3>
               <p className="text-gray-600">Automated salary processing with statutory compliance</p>
             </div>
             
@@ -120,17 +120,17 @@ export default function ModulesDemoPage() {
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span>Basic Salary:</span>
-                    <span className="font-medium">₹50,000</span>
+                    <span className="font-normal">₹50,000</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Allowances:</span>
-                    <span className="font-medium">₹15,000</span>
+                    <span className="font-normal">₹15,000</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Deductions:</span>
-                    <span className="font-medium text-red-600">₹8,500</span>
+                    <span className="font-normal text-red-600">₹8,500</span>
                   </div>
-                  <div className="border-t pt-2 flex justify-between font-bold">
+                  <div className="border-t pt-2 flex justify-between font-medium">
                     <span>Net Salary:</span>
                     <span className="text-green-600">₹56,500</span>
                   </div>
@@ -162,10 +162,10 @@ export default function ModulesDemoPage() {
               <div className="bg-purple-50 p-4 rounded-lg">
                 <h4 className="font-semibold text-purple-800 mb-2">📊 Analytics</h4>
                 <div className="space-y-2 text-sm">
-                  <div>Total Employees: <span className="font-bold">142</span></div>
-                  <div>Processed: <span className="font-bold text-green-600">138</span></div>
-                  <div>Pending: <span className="font-bold text-orange-600">4</span></div>
-                  <div>Total Payout: <span className="font-bold">₹85.2L</span></div>
+                  <div>Total Employees: <span className="font-medium">142</span></div>
+                  <div>Processed: <span className="font-medium text-green-600">138</span></div>
+                  <div>Pending: <span className="font-medium text-orange-600">4</span></div>
+                  <div>Total Payout: <span className="font-medium">₹85.2L</span></div>
                 </div>
               </div>
             </div>
@@ -176,11 +176,11 @@ export default function ModulesDemoPage() {
         return (
           <div className="bg-white p-6 rounded-lg border">
             <div className="text-center py-12">
-              <h3 className="text-xl font-bold mb-2">{modules.find(m => m.id === moduleId)?.name}</h3>
+              <h3 className="text-xl font-medium mb-2">{modules.find(m => m.id === moduleId)?.name}</h3>
               <p className="text-gray-600 mb-4">{modules.find(m => m.id === moduleId)?.description}</p>
               <div className="grid grid-cols-2 gap-4 max-w-md mx-auto">
                 {modules.find(m => m.id === moduleId)?.features.map((feature, index) => (
-                  <div key={index} className="bg-gray-50 p-3 rounded text-sm font-medium">
+                  <div key={index} className="bg-gray-50 p-3 rounded text-sm font-normal">
                     {feature}
                   </div>
                 ))}
@@ -195,7 +195,7 @@ export default function ModulesDemoPage() {
     <div className="space-y-6 p-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold mb-2">UniERP Module Showcase</h1>
+        <h1 className="text-3xl font-medium mb-2">UniERP Module Showcase</h1>
         <p className="text-gray-600">
           Interactive demonstration of all 24 production-ready ERP modules
         </p>
@@ -204,7 +204,7 @@ export default function ModulesDemoPage() {
       {/* Module Categories */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-blue-50 p-4 rounded-lg">
-          <h3 className="font-bold text-blue-800 mb-2">📚 Examination Management</h3>
+          <h3 className="font-medium text-blue-800 mb-2">📚 Examination Management</h3>
           <p className="text-sm text-blue-700 mb-3">AI-powered examination system with proctoring and auto-grading</p>
           <div className="grid grid-cols-2 gap-2">
             {modules.filter(m => m.category === 'Examination').map(module => (
@@ -224,7 +224,7 @@ export default function ModulesDemoPage() {
         </div>
 
         <div className="bg-green-50 p-4 rounded-lg">
-          <h3 className="font-bold text-green-800 mb-2">👥 HR & Payroll Management</h3>
+          <h3 className="font-medium text-green-800 mb-2">👥 HR & Payroll Management</h3>
           <p className="text-sm text-green-700 mb-3">Complete HR solution with biometric integration and payroll</p>
           <div className="grid grid-cols-2 gap-2">
             {modules.filter(m => m.category === 'HR & Payroll').map(module => (
@@ -246,30 +246,30 @@ export default function ModulesDemoPage() {
 
       {/* Additional Modules Info */}
       <div className="bg-gradient-to-r from-purple-500 to-blue-600 text-white p-6 rounded-lg">
-        <h3 className="text-xl font-bold mb-2">🎉 Complete ERP System Ready!</h3>
+        <h3 className="text-xl font-medium mb-2">🎉 Complete ERP System Ready!</h3>
         <div className="grid grid-cols-2 md:grid-cols-6 gap-4 text-sm">
           <div className="text-center">
-            <div className="text-2xl font-bold">24</div>
+            <div className="text-2xl font-medium">24</div>
             <div>Components</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold">6</div>
+            <div className="text-2xl font-medium">6</div>
             <div>Modules</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold">12K+</div>
+            <div className="text-2xl font-medium">12K+</div>
             <div>Lines of Code</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold">100+</div>
+            <div className="text-2xl font-medium">100+</div>
             <div>Features</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold">15+</div>
+            <div className="text-2xl font-medium">15+</div>
             <div>UI Components</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold">100%</div>
+            <div className="text-2xl font-medium">100%</div>
             <div>Complete</div>
           </div>
         </div>
@@ -277,7 +277,7 @@ export default function ModulesDemoPage() {
 
       {/* Active Module Demo */}
       <div>
-        <h2 className="text-2xl font-bold mb-4">
+        <h2 className="text-2xl font-medium mb-4">
           Live Demo: {modules.find(m => m.id === activeModule)?.name}
         </h2>
         {getModuleDemo(activeModule)}
@@ -285,7 +285,7 @@ export default function ModulesDemoPage() {
 
       {/* All Modules List */}
       <div className="bg-white p-6 rounded-lg border">
-        <h3 className="text-xl font-bold mb-4">📋 All Available Modules</h3>
+        <h3 className="text-xl font-medium mb-4">📋 All Available Modules</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
             'Examination Management', 'Library Management', 'Hostel Management',

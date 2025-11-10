@@ -38,7 +38,7 @@ export function StatsCard({
             <Icon className="h-6 w-6 text-white" />
           </div>
           <div className="ml-4">
-            <p className="text-sm font-medium text-muted-foreground">{title}</p>
+            <p className="text-sm font-normal text-muted-foreground">{title}</p>
             <p className="text-2xl font-semibold">{value}</p>
           </div>
         </div>

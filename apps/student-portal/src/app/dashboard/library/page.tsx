@@ -164,7 +164,7 @@ export default function StudentLibraryPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Library Services</h1>
+          <h1 className="text-3xl font-medium">Library Services</h1>
           <p className="text-muted-foreground">
             Search books, manage your issued books, and track reading history
           </p>
@@ -191,10 +191,10 @@ export default function StudentLibraryPage() {
                   <stat.icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-500">
+                  <p className="text-sm font-normal text-gray-500">
                     {stat.title}
                   </p>
-                  <p className="text-2xl font-bold">{stat.value}</p>
+                  <p className="text-2xl font-medium">{stat.value}</p>
                 </div>
               </div>
             </CardContent>
@@ -209,7 +209,7 @@ export default function StudentLibraryPage() {
             <div className="flex items-center">
               <AlertCircle className="h-5 w-5 text-red-600 mr-3" />
               <div>
-                <h3 className="font-medium text-red-800">Overdue Books Alert</h3>
+                <h3 className="font-normal text-red-800">Overdue Books Alert</h3>
                 <p className="text-sm text-red-700">
                   You have {overdueBooks.length} overdue book(s). Please return them to avoid additional fines.
                 </p>
@@ -265,7 +265,7 @@ export default function StudentLibraryPage() {
                           <BookOpen className="w-6 h-6 text-blue-600" />
                         </div>
                         <div>
-                          <h4 className="font-medium">{book.title}</h4>
+                          <h4 className="font-normal">{book.title}</h4>
                           <p className="text-sm text-gray-500">by {book.author}</p>
                           <p className="text-xs text-gray-400">
                             {book.publisher} • {book.category} • {book.location}
@@ -315,7 +315,7 @@ export default function StudentLibraryPage() {
                 myBooks.map((record, index) => (
                   <div key={index} className="p-3 border rounded-lg">
                     <div className="flex items-start justify-between mb-2">
-                      <h4 className="font-medium text-sm">{record.book.title}</h4>
+                      <h4 className="font-normal text-sm">{record.book.title}</h4>
                       <span className={`px-2 py-1 text-xs rounded-full ${
                         record.status === 'ISSUED' ? 'bg-blue-100 text-blue-800' :
                         record.status === 'RETURNED' ? 'bg-green-100 text-green-800' :
@@ -361,25 +361,25 @@ export default function StudentLibraryPage() {
             <table className="w-full border-collapse">
               <thead>
                 <tr className="border-b">
-                  <th className="text-left p-3 font-medium">Book Title</th>
-                  <th className="text-left p-3 font-medium">Author</th>
-                  <th className="text-left p-3 font-medium">Issue Date</th>
-                  <th className="text-left p-3 font-medium">Due Date</th>
-                  <th className="text-left p-3 font-medium">Return Date</th>
-                  <th className="text-left p-3 font-medium">Fine</th>
-                  <th className="text-left p-3 font-medium">Status</th>
+                  <th className="text-left p-3 font-normal">Book Title</th>
+                  <th className="text-left p-3 font-normal">Author</th>
+                  <th className="text-left p-3 font-normal">Issue Date</th>
+                  <th className="text-left p-3 font-normal">Due Date</th>
+                  <th className="text-left p-3 font-normal">Return Date</th>
+                  <th className="text-left p-3 font-normal">Fine</th>
+                  <th className="text-left p-3 font-normal">Status</th>
                 </tr>
               </thead>
               <tbody>
                 {myBooks.map((record, index) => (
                   <tr key={index} className="border-b hover:bg-gray-50">
-                    <td className="p-3 font-medium">{record.book.title}</td>
+                    <td className="p-3 font-normal">{record.book.title}</td>
                     <td className="p-3">{record.book.author}</td>
                     <td className="p-3">{new Date(record.issuedAt).toLocaleDateString()}</td>
                     <td className="p-3">
                       <span className={
                         record.status === 'ISSUED' && new Date(record.dueDate) < new Date() 
-                          ? 'text-red-600 font-medium' 
+                          ? 'text-red-600 font-normal' 
                           : ''
                       }>
                         {new Date(record.dueDate).toLocaleDateString()}
@@ -390,7 +390,7 @@ export default function StudentLibraryPage() {
                     </td>
                     <td className="p-3">
                       {record.fine > 0 ? (
-                        <span className="text-red-600 font-medium">₹{record.fine}</span>
+                        <span className="text-red-600 font-normal">₹{record.fine}</span>
                       ) : (
                         '₹0'
                       )}
@@ -417,7 +417,7 @@ export default function StudentLibraryPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <Search className="w-8 h-8 mx-auto mb-2 text-blue-600" />
-            <h3 className="font-medium">Advanced Search</h3>
+            <h3 className="font-normal">Advanced Search</h3>
             <p className="text-sm text-gray-500 mt-1">Search with filters and categories</p>
             <Button className="mt-3" size="sm">Search</Button>
           </CardContent>
@@ -426,7 +426,7 @@ export default function StudentLibraryPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <Calendar className="w-8 h-8 mx-auto mb-2 text-green-600" />
-            <h3 className="font-medium">Book Reservations</h3>
+            <h3 className="font-normal">Book Reservations</h3>
             <p className="text-sm text-gray-500 mt-1">Reserve books for future issue</p>
             <Button className="mt-3" size="sm" variant="outline">Reserve</Button>
           </CardContent>
@@ -435,7 +435,7 @@ export default function StudentLibraryPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <Star className="w-8 h-8 mx-auto mb-2 text-purple-600" />
-            <h3 className="font-medium">Reading Recommendations</h3>
+            <h3 className="font-normal">Reading Recommendations</h3>
             <p className="text-sm text-gray-500 mt-1">Get personalized book suggestions</p>
             <Button className="mt-3" size="sm" variant="outline">View</Button>
           </CardContent>

@@ -194,7 +194,7 @@ export function RoomAllocation({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Room Allocation</h2>
+          <h2 className="text-2xl font-medium">Room Allocation</h2>
           <p className="text-gray-600">Manage hostel room assignments and occupancy</p>
         </div>
         <Dialog open={isAllocationDialogOpen} onOpenChange={setIsAllocationDialogOpen}>
@@ -210,7 +210,7 @@ export function RoomAllocation({
             </DialogHeader>
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-medium">Select Room</label>
+                <label className="text-sm font-normal">Select Room</label>
                 <Select value={selectedRoom?.id || ''} onValueChange={(value) => {
                   const room = roomData.find(r => r.id === value)
                   setSelectedRoom(room || null)
@@ -229,7 +229,7 @@ export function RoomAllocation({
               </div>
               
               <div>
-                <label className="text-sm font-medium">Select Student</label>
+                <label className="text-sm font-normal">Select Student</label>
                 <Select value={selectedStudent} onValueChange={setSelectedStudent}>
                   <SelectTrigger>
                     <SelectValue placeholder="Choose a student" />
@@ -265,8 +265,8 @@ export function RoomAllocation({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Rooms</p>
-                <p className="text-2xl font-bold">{statistics.totalRooms}</p>
+                <p className="text-sm font-normal text-gray-600">Total Rooms</p>
+                <p className="text-2xl font-medium">{statistics.totalRooms}</p>
               </div>
               <Home className="h-8 w-8 text-blue-600" />
             </div>
@@ -276,8 +276,8 @@ export function RoomAllocation({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Available</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.availableRooms}</p>
+                <p className="text-sm font-normal text-gray-600">Available</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.availableRooms}</p>
               </div>
               <Bed className="h-8 w-8 text-green-600" />
             </div>
@@ -287,8 +287,8 @@ export function RoomAllocation({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Occupancy Rate</p>
-                <p className="text-2xl font-bold">{statistics.occupancyRate.toFixed(1)}%</p>
+                <p className="text-sm font-normal text-gray-600">Occupancy Rate</p>
+                <p className="text-2xl font-medium">{statistics.occupancyRate.toFixed(1)}%</p>
               </div>
               <Users className="h-8 w-8 text-purple-600" />
             </div>
@@ -298,8 +298,8 @@ export function RoomAllocation({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Unallocated</p>
-                <p className="text-2xl font-bold text-orange-600">{unallocatedStudents.length}</p>
+                <p className="text-sm font-normal text-gray-600">Unallocated</p>
+                <p className="text-2xl font-medium text-orange-600">{unallocatedStudents.length}</p>
               </div>
               <Users className="h-8 w-8 text-orange-600" />
             </div>
@@ -390,26 +390,26 @@ export function RoomAllocation({
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span>Type:</span>
-                    <span className="font-medium capitalize">{room.type}</span>
+                    <span className="font-normal capitalize">{room.type}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span>Occupancy:</span>
-                    <span className={`font-medium ${getOccupancyColor(room.occupied, room.capacity)}`}>
+                    <span className={`font-normal ${getOccupancyColor(room.occupied, room.capacity)}`}>
                       {room.occupied}/{room.capacity}
                     </span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span>Gender:</span>
-                    <span className="font-medium capitalize">{room.gender}</span>
+                    <span className="font-normal capitalize">{room.gender}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span>Rent:</span>
-                    <span className="font-medium">₹{room.rent.toLocaleString()}</span>
+                    <span className="font-normal">₹{room.rent.toLocaleString()}</span>
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-sm font-medium mb-2">Amenities:</p>
+                  <p className="text-sm font-normal mb-2">Amenities:</p>
                   <div className="flex flex-wrap gap-1">
                     {room.amenities.map((amenity, index) => (
                       <Badge key={index} variant="outline" className="text-xs">
@@ -422,7 +422,7 @@ export function RoomAllocation({
                 {/* Current Occupants */}
                 {room.occupied > 0 && (
                   <div>
-                    <p className="text-sm font-medium mb-2">Current Occupants:</p>
+                    <p className="text-sm font-normal mb-2">Current Occupants:</p>
                     <div className="space-y-1">
                       {studentData
                         .filter(student => student.roomId === room.id)
@@ -470,7 +470,7 @@ export function RoomAllocation({
         <Card>
           <CardContent className="text-center py-12">
             <Home className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No rooms found</h3>
+            <h3 className="text-lg font-normal text-gray-900 mb-2">No rooms found</h3>
             <p className="text-gray-500">Try adjusting your search or filters.</p>
           </CardContent>
         </Card>
@@ -486,7 +486,7 @@ export function RoomAllocation({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {unallocatedStudents.map((student) => (
                 <div key={student.id} className="p-4 border rounded-lg">
-                  <h4 className="font-medium">{student.name}</h4>
+                  <h4 className="font-normal">{student.name}</h4>
                   <p className="text-sm text-gray-600">{student.rollNumber}</p>
                   <p className="text-sm text-gray-600">{student.course} - Year {student.year}</p>
                   <p className="text-sm text-gray-600">Gender: {student.gender}</p>

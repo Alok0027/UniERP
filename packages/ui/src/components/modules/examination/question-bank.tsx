@@ -124,7 +124,7 @@ export function QuestionBank({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Question Bank</h2>
+          <h2 className="text-2xl font-medium">Question Bank</h2>
           <p className="text-gray-600">Manage and organize exam questions</p>
         </div>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
@@ -141,7 +141,7 @@ export function QuestionBank({
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Subject</label>
+                  <label className="text-sm font-normal">Subject</label>
                   <Input
                     value={newQuestion.subject}
                     onChange={(e) => setNewQuestion(prev => ({ ...prev, subject: e.target.value }))}
@@ -149,7 +149,7 @@ export function QuestionBank({
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Topic</label>
+                  <label className="text-sm font-normal">Topic</label>
                   <Input
                     value={newQuestion.topic}
                     onChange={(e) => setNewQuestion(prev => ({ ...prev, topic: e.target.value }))}
@@ -160,7 +160,7 @@ export function QuestionBank({
 
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Type</label>
+                  <label className="text-sm font-normal">Type</label>
                   <Select value={newQuestion.type} onValueChange={(value: Question['type']) => 
                     setNewQuestion(prev => ({ ...prev, type: value }))}>
                     <SelectTrigger>
@@ -176,7 +176,7 @@ export function QuestionBank({
                   </Select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Difficulty</label>
+                  <label className="text-sm font-normal">Difficulty</label>
                   <Select value={newQuestion.difficulty} onValueChange={(value: Question['difficulty']) => 
                     setNewQuestion(prev => ({ ...prev, difficulty: value }))}>
                     <SelectTrigger>
@@ -190,7 +190,7 @@ export function QuestionBank({
                   </Select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Marks</label>
+                  <label className="text-sm font-normal">Marks</label>
                   <Input
                     type="number"
                     value={newQuestion.marks}
@@ -201,7 +201,7 @@ export function QuestionBank({
               </div>
 
               <div>
-                <label className="text-sm font-medium">Question</label>
+                <label className="text-sm font-normal">Question</label>
                 <Textarea
                   value={newQuestion.question}
                   onChange={(e) => setNewQuestion(prev => ({ ...prev, question: e.target.value }))}
@@ -212,7 +212,7 @@ export function QuestionBank({
 
               {newQuestion.type === 'mcq' && (
                 <div>
-                  <label className="text-sm font-medium">Options</label>
+                  <label className="text-sm font-normal">Options</label>
                   <div className="space-y-2">
                     {newQuestion.options.map((option, index) => (
                       <Input
@@ -231,7 +231,7 @@ export function QuestionBank({
               )}
 
               <div>
-                <label className="text-sm font-medium">Correct Answer</label>
+                <label className="text-sm font-normal">Correct Answer</label>
                 <Input
                   value={newQuestion.correctAnswer}
                   onChange={(e) => setNewQuestion(prev => ({ ...prev, correctAnswer: e.target.value }))}
@@ -240,7 +240,7 @@ export function QuestionBank({
               </div>
 
               <div>
-                <label className="text-sm font-medium">Explanation (Optional)</label>
+                <label className="text-sm font-normal">Explanation (Optional)</label>
                 <Textarea
                   value={newQuestion.explanation}
                   onChange={(e) => setNewQuestion(prev => ({ ...prev, explanation: e.target.value }))}
@@ -370,7 +370,7 @@ export function QuestionBank({
         <Card>
           <CardContent className="text-center py-12">
             <BookOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No questions found</h3>
+            <h3 className="text-lg font-normal text-gray-900 mb-2">No questions found</h3>
             <p className="text-gray-500">Try adjusting your search or filters, or add a new question.</p>
           </CardContent>
         </Card>

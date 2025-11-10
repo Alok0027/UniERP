@@ -202,7 +202,7 @@ export function VehicleManagement({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Vehicle Management</h2>
+          <h2 className="text-2xl font-medium">Vehicle Management</h2>
           <p className="text-gray-600">Manage fleet vehicles, maintenance, and documentation</p>
         </div>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
@@ -219,11 +219,11 @@ export function VehicleManagement({
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Vehicle Number *</label>
+                  <label className="text-sm font-normal">Vehicle Number *</label>
                   <Input placeholder="e.g., KA01AB1234" />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Type *</label>
+                  <label className="text-sm font-normal">Type *</label>
                   <Select>
                     <SelectTrigger>
                       <SelectValue placeholder="Select type" />
@@ -238,21 +238,21 @@ export function VehicleManagement({
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Model *</label>
+                  <label className="text-sm font-normal">Model *</label>
                   <Input placeholder="e.g., Tata LP 909" />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Year *</label>
+                  <label className="text-sm font-normal">Year *</label>
                   <Input type="number" placeholder="2020" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Capacity *</label>
+                  <label className="text-sm font-normal">Capacity *</label>
                   <Input type="number" placeholder="40" />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Fuel Type *</label>
+                  <label className="text-sm font-normal">Fuel Type *</label>
                   <Select>
                     <SelectTrigger>
                       <SelectValue placeholder="Select fuel type" />
@@ -285,8 +285,8 @@ export function VehicleManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Vehicles</p>
-                <p className="text-2xl font-bold">{statistics.totalVehicles}</p>
+                <p className="text-sm font-normal text-gray-600">Total Vehicles</p>
+                <p className="text-2xl font-medium">{statistics.totalVehicles}</p>
               </div>
               <Truck className="h-8 w-8 text-blue-600" />
             </div>
@@ -296,8 +296,8 @@ export function VehicleManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.activeVehicles}</p>
+                <p className="text-sm font-normal text-gray-600">Active</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.activeVehicles}</p>
               </div>
               <CheckCircle className="h-8 w-8 text-green-600" />
             </div>
@@ -307,8 +307,8 @@ export function VehicleManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">In Maintenance</p>
-                <p className="text-2xl font-bold text-yellow-600">{statistics.maintenanceVehicles}</p>
+                <p className="text-sm font-normal text-gray-600">In Maintenance</p>
+                <p className="text-2xl font-medium text-yellow-600">{statistics.maintenanceVehicles}</p>
               </div>
               <Wrench className="h-8 w-8 text-yellow-600" />
             </div>
@@ -318,8 +318,8 @@ export function VehicleManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Expiring Docs</p>
-                <p className="text-2xl font-bold text-red-600">{statistics.expiringDocuments}</p>
+                <p className="text-sm font-normal text-gray-600">Expiring Docs</p>
+                <p className="text-2xl font-medium text-red-600">{statistics.expiringDocuments}</p>
               </div>
               <AlertTriangle className="h-8 w-8 text-red-600" />
             </div>
@@ -384,19 +384,19 @@ export function VehicleManagement({
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
                     <p className="text-gray-600">Type:</p>
-                    <p className="font-medium capitalize">{vehicle.type}</p>
+                    <p className="font-normal capitalize">{vehicle.type}</p>
                   </div>
                   <div>
                     <p className="text-gray-600">Capacity:</p>
-                    <p className="font-medium">{vehicle.capacity} seats</p>
+                    <p className="font-normal">{vehicle.capacity} seats</p>
                   </div>
                   <div>
                     <p className="text-gray-600">Fuel Type:</p>
-                    <p className="font-medium capitalize">{vehicle.fuelType}</p>
+                    <p className="font-normal capitalize">{vehicle.fuelType}</p>
                   </div>
                   <div>
                     <p className="text-gray-600">Mileage:</p>
-                    <p className="font-medium">{vehicle.mileage.toLocaleString()} km</p>
+                    <p className="font-normal">{vehicle.mileage.toLocaleString()} km</p>
                   </div>
                 </div>
 
@@ -404,7 +404,7 @@ export function VehicleManagement({
                   <div className="p-3 bg-gray-50 rounded-lg">
                     <div className="flex items-center gap-2">
                       <User className="h-4 w-4 text-gray-600" />
-                      <span className="text-sm font-medium">{vehicle.driverName}</span>
+                      <span className="text-sm font-normal">{vehicle.driverName}</span>
                     </div>
                     {vehicle.routeName && (
                       <p className="text-sm text-gray-600 mt-1">{vehicle.routeName}</p>
@@ -414,7 +414,7 @@ export function VehicleManagement({
 
                 {/* Document Status */}
                 <div className="space-y-2">
-                  <h4 className="font-medium text-sm">Document Status</h4>
+                  <h4 className="font-normal text-sm">Document Status</h4>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="flex justify-between">
                       <span>Insurance:</span>
@@ -447,11 +447,11 @@ export function VehicleManagement({
                 <div className="flex justify-between items-center text-sm">
                   <div>
                     <p className="text-gray-600">Last Service:</p>
-                    <p className="font-medium">{vehicle.lastService.toLocaleDateString()}</p>
+                    <p className="font-normal">{vehicle.lastService.toLocaleDateString()}</p>
                   </div>
                   <div>
                     <p className="text-gray-600">Next Service:</p>
-                    <p className="font-medium">{vehicle.nextService.toLocaleDateString()}</p>
+                    <p className="font-normal">{vehicle.nextService.toLocaleDateString()}</p>
                   </div>
                 </div>
 
@@ -486,12 +486,12 @@ export function VehicleManagement({
               return (
                 <div key={maintenance.id} className="flex items-center justify-between p-4 border rounded-lg">
                   <div>
-                    <h4 className="font-medium">{vehicle?.number}</h4>
+                    <h4 className="font-normal">{vehicle?.number}</h4>
                     <p className="text-sm text-gray-600">{maintenance.description}</p>
                     <p className="text-sm text-gray-600">Type: {maintenance.type}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-medium">₹{maintenance.cost.toLocaleString()}</p>
+                    <p className="font-normal">₹{maintenance.cost.toLocaleString()}</p>
                     <p className="text-sm text-gray-600">{maintenance.date.toLocaleDateString()}</p>
                   </div>
                 </div>

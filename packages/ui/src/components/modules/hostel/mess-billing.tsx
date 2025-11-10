@@ -191,7 +191,7 @@ export function MessBilling({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Mess Billing</h2>
+          <h2 className="text-2xl font-medium">Mess Billing</h2>
           <p className="text-gray-600">Manage meal plans and billing for hostel mess</p>
         </div>
         <div className="flex gap-2">
@@ -209,7 +209,7 @@ export function MessBilling({
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Month</label>
+                    <label className="text-sm font-normal">Month</label>
                     <Select defaultValue={new Date().getMonth().toString()}>
                       <SelectTrigger>
                         <SelectValue />
@@ -224,7 +224,7 @@ export function MessBilling({
                     </Select>
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Year</label>
+                    <label className="text-sm font-normal">Year</label>
                     <Select defaultValue={new Date().getFullYear().toString()}>
                       <SelectTrigger>
                         <SelectValue />
@@ -269,8 +269,8 @@ export function MessBilling({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Bills</p>
-                <p className="text-2xl font-bold">{statistics.totalBills}</p>
+                <p className="text-sm font-normal text-gray-600">Total Bills</p>
+                <p className="text-2xl font-medium">{statistics.totalBills}</p>
               </div>
               <Utensils className="h-8 w-8 text-blue-600" />
             </div>
@@ -280,8 +280,8 @@ export function MessBilling({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Revenue</p>
-                <p className="text-2xl font-bold text-green-600">₹{statistics.totalRevenue.toLocaleString()}</p>
+                <p className="text-sm font-normal text-gray-600">Revenue</p>
+                <p className="text-2xl font-medium text-green-600">₹{statistics.totalRevenue.toLocaleString()}</p>
               </div>
               <DollarSign className="h-8 w-8 text-green-600" />
             </div>
@@ -291,8 +291,8 @@ export function MessBilling({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Pending</p>
-                <p className="text-2xl font-bold text-orange-600">₹{statistics.pendingAmount.toLocaleString()}</p>
+                <p className="text-sm font-normal text-gray-600">Pending</p>
+                <p className="text-2xl font-medium text-orange-600">₹{statistics.pendingAmount.toLocaleString()}</p>
               </div>
               <Calendar className="h-8 w-8 text-orange-600" />
             </div>
@@ -302,8 +302,8 @@ export function MessBilling({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Collection Rate</p>
-                <p className="text-2xl font-bold">
+                <p className="text-sm font-normal text-gray-600">Collection Rate</p>
+                <p className="text-2xl font-medium">
                   {statistics.totalBills > 0 ? ((statistics.paidBills / statistics.totalBills) * 100).toFixed(1) : 0}%
                 </p>
               </div>
@@ -387,19 +387,19 @@ export function MessBilling({
                       
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600 mb-3">
                         <div>
-                          <p className="font-medium">Period</p>
+                          <p className="font-normal">Period</p>
                           <p>{bill.month} {bill.year}</p>
                         </div>
                         <div>
-                          <p className="font-medium">Meal Plan</p>
+                          <p className="font-normal">Meal Plan</p>
                           <p>{bill.mealPlanName}</p>
                         </div>
                         <div>
-                          <p className="font-medium">Days Present</p>
+                          <p className="font-normal">Days Present</p>
                           <p>{bill.daysPresent}/{bill.totalDays}</p>
                         </div>
                         <div>
-                          <p className="font-medium">Due Date</p>
+                          <p className="font-normal">Due Date</p>
                           <p>{bill.dueDate.toLocaleDateString()}</p>
                         </div>
                       </div>
@@ -407,24 +407,24 @@ export function MessBilling({
                       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-sm">
                         <div>
                           <p className="text-gray-600">Base Amount</p>
-                          <p className="font-medium">₹{bill.baseAmount.toLocaleString()}</p>
+                          <p className="font-normal">₹{bill.baseAmount.toLocaleString()}</p>
                         </div>
                         <div>
                           <p className="text-gray-600">Extra Charges</p>
-                          <p className="font-medium text-red-600">+₹{bill.extraCharges}</p>
+                          <p className="font-normal text-red-600">+₹{bill.extraCharges}</p>
                         </div>
                         <div>
                           <p className="text-gray-600">Discount</p>
-                          <p className="font-medium text-green-600">-₹{bill.discount}</p>
+                          <p className="font-normal text-green-600">-₹{bill.discount}</p>
                         </div>
                         <div>
                           <p className="text-gray-600">Total Amount</p>
-                          <p className="font-bold text-lg">₹{bill.totalAmount.toLocaleString()}</p>
+                          <p className="font-medium text-lg">₹{bill.totalAmount.toLocaleString()}</p>
                         </div>
                         {bill.paidAmount && (
                           <div>
                             <p className="text-gray-600">Paid Amount</p>
-                            <p className="font-medium text-green-600">₹{bill.paidAmount.toLocaleString()}</p>
+                            <p className="font-normal text-green-600">₹{bill.paidAmount.toLocaleString()}</p>
                           </div>
                         )}
                       </div>
@@ -448,7 +448,7 @@ export function MessBilling({
             <Card>
               <CardContent className="text-center py-12">
                 <Utensils className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">No bills found</h3>
+                <h3 className="text-lg font-normal text-gray-900 mb-2">No bills found</h3>
                 <p className="text-gray-500">No bills match your current filters.</p>
               </CardContent>
             </Card>
@@ -482,16 +482,16 @@ export function MessBilling({
                     <div className="space-y-2">
                       <div className="flex justify-between text-sm">
                         <span>Monthly Rate:</span>
-                        <span className="font-medium">₹{plan.monthlyRate.toLocaleString()}</span>
+                        <span className="font-normal">₹{plan.monthlyRate.toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between text-sm">
                         <span>Daily Rate:</span>
-                        <span className="font-medium">₹{plan.dailyRate}</span>
+                        <span className="font-normal">₹{plan.dailyRate}</span>
                       </div>
                     </div>
                     
                     <div>
-                      <p className="text-sm font-medium mb-2">Includes:</p>
+                      <p className="text-sm font-normal mb-2">Includes:</p>
                       <div className="flex flex-wrap gap-1">
                         {plan.meals.map((meal) => (
                           <Badge key={meal} variant="outline" className="text-xs capitalize">

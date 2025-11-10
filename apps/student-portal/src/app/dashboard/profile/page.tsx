@@ -104,7 +104,7 @@ export default function StudentProfilePage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">My Profile</h1>
+          <h1 className="text-3xl font-medium">My Profile</h1>
           <p className="text-muted-foreground">Manage your personal information and academic details</p>
         </div>
         <div className="flex space-x-2">
@@ -140,7 +140,7 @@ export default function StudentProfilePage() {
           </CardHeader>
           <CardContent className="text-center">
             <div className="relative inline-block">
-              <div className="w-32 h-32 bg-green-100 rounded-full flex items-center justify-center text-4xl font-bold text-green-600 mx-auto mb-4">
+              <div className="w-32 h-32 bg-green-100 rounded-full flex items-center justify-center text-4xl font-medium text-green-600 mx-auto mb-4">
                 {studentData.firstName.charAt(0)}{studentData.lastName.charAt(0)}
               </div>
               {isEditing && (
@@ -170,46 +170,46 @@ export default function StudentProfilePage() {
             <div className="grid grid-cols-2 gap-4 text-sm">
               <div>
                 <Label className="text-muted-foreground">Student ID</Label>
-                <p className="font-medium">{studentData.studentId}</p>
+                <p className="font-normal">{studentData.studentId}</p>
               </div>
               <div>
                 <Label className="text-muted-foreground">Admission No.</Label>
-                <p className="font-medium">{studentData.admissionNumber}</p>
+                <p className="font-normal">{studentData.admissionNumber}</p>
               </div>
               <div>
                 <Label className="text-muted-foreground">Course</Label>
-                <p className="font-medium">{studentData.course}</p>
+                <p className="font-normal">{studentData.course}</p>
               </div>
               <div>
                 <Label className="text-muted-foreground">Batch</Label>
-                <p className="font-medium">{studentData.batch}</p>
+                <p className="font-normal">{studentData.batch}</p>
               </div>
               <div>
                 <Label className="text-muted-foreground">Semester</Label>
-                <p className="font-medium">{studentData.semester}</p>
+                <p className="font-normal">{studentData.semester}</p>
               </div>
               <div>
                 <Label className="text-muted-foreground">Section</Label>
-                <p className="font-medium">{studentData.section}</p>
+                <p className="font-normal">{studentData.section}</p>
               </div>
               <div>
                 <Label className="text-muted-foreground">Category</Label>
-                <p className="font-medium">{studentData.category}</p>
+                <p className="font-normal">{studentData.category}</p>
               </div>
               <div>
                 <Label className="text-muted-foreground">Admission Date</Label>
-                <p className="font-medium">{new Date(studentData.admissionDate).toLocaleDateString()}</p>
+                <p className="font-normal">{new Date(studentData.admissionDate).toLocaleDateString()}</p>
               </div>
             </div>
             
             <div className="pt-4 border-t">
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-green-600">{studentData.cgpa}</div>
+                  <div className="text-2xl font-medium text-green-600">{studentData.cgpa}</div>
                   <div className="text-sm text-muted-foreground">Current CGPA</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-blue-600">{studentData.attendancePercentage}%</div>
+                  <div className="text-2xl font-medium text-blue-600">{studentData.attendancePercentage}%</div>
                   <div className="text-sm text-muted-foreground">Attendance</div>
                 </div>
               </div>
@@ -226,19 +226,19 @@ export default function StudentProfilePage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">Credits Completed</span>
-                <span className="font-medium">120/160</span>
+                <span className="font-normal">120/160</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">Current Semester Credits</span>
-                <span className="font-medium">20</span>
+                <span className="font-normal">20</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">Pending Assignments</span>
-                <span className="font-medium text-yellow-600">3</span>
+                <span className="font-normal text-yellow-600">3</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">Library Books</span>
-                <span className="font-medium">2</span>
+                <span className="font-normal">2</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">Fee Status</span>
@@ -327,7 +327,7 @@ export default function StudentProfilePage() {
                   id="bloodGroup"
                   {...register('bloodGroup')}
                   disabled={!isEditing}
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-normal placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <option value="">Select Blood Group</option>
                   {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(group => (
@@ -343,7 +343,7 @@ export default function StudentProfilePage() {
 
             {/* Address */}
             <div className="space-y-4">
-              <h3 className="text-lg font-medium">Address</h3>
+              <h3 className="text-lg font-normal">Address</h3>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="md:col-span-2">
                   <Label htmlFor="street">Street Address</Label>
@@ -398,7 +398,7 @@ export default function StudentProfilePage() {
 
             {/* Emergency Contact */}
             <div className="space-y-4">
-              <h3 className="text-lg font-medium">Emergency Contact</h3>
+              <h3 className="text-lg font-normal">Emergency Contact</h3>
               <div className="grid gap-4 md:grid-cols-3">
                 <div>
                   <Label htmlFor="emergencyName">Name</Label>

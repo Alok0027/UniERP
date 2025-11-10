@@ -124,7 +124,7 @@ export function LoginForm({ portalType, onLogin, className }: LoginFormProps) {
           <div className={cn("inline-flex items-center justify-center w-16 h-16 rounded-full mb-4", config.color)}>
             <Icon className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">UniERP</h1>
+          <h1 className="text-3xl font-medium text-gray-900">UniERP</h1>
           <p className="text-gray-600 mt-1">Educational Management System</p>
         </div>
 
@@ -142,7 +142,7 @@ export function LoginForm({ portalType, onLogin, className }: LoginFormProps) {
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Username Field */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">
+                <label className="text-sm font-normal text-gray-700">
                   Username
                 </label>
                 <div className="relative">
@@ -160,7 +160,7 @@ export function LoginForm({ portalType, onLogin, className }: LoginFormProps) {
 
               {/* Password Field */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">
+                <label className="text-sm font-normal text-gray-700">
                   Password
                 </label>
                 <div className="relative">
@@ -247,7 +247,7 @@ export function LoginForm({ portalType, onLogin, className }: LoginFormProps) {
                           key === 'faculty' ? 'faculty-portal' :
                           key === 'student' ? 'student-portal' : 'parent-portal'}/auth/signin`}
                   className={cn(
-                    "inline-flex items-center px-3 py-2 rounded-lg text-xs font-medium transition-colors",
+                    "inline-flex items-center px-3 py-2 rounded-lg text-xs font-normal transition-colors",
                     "bg-white border hover:bg-gray-50",
                     portal.textColor
                   )}

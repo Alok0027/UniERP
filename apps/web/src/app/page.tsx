@@ -1,556 +1,727 @@
+'use client'
+
 import Link from 'next/link'
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Header } from '@college-erp/ui'
-import { Users, GraduationCap, UserCheck, Heart, BookOpen, Shield, Brain, BarChart3, FileText, Eye, Award, CreditCard, MessageSquare, Fingerprint, FolderOpen, Zap } from 'lucide-react'
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
+import { Users, GraduationCap, UserCheck, Heart, BookOpen, Shield, Brain, BarChart3, FileText, Eye, Award, CreditCard, MessageSquare, Fingerprint, FolderOpen, Zap, CheckCircle, ArrowRight, Star } from 'lucide-react'
+import { DotLottieReact } from '@lottiefiles/dotlottie-react'
+import { ModernNavbar } from '../components/modern-navbar'
+import { FAQAccordion } from '../components/faq-accordion'
 
 export default function Home() {
-  const portals = [
+  const features = [
     {
-      title: 'Admin Portal',
-      description: 'Complete administrative control and management',
-      icon: Shield,
-      href: '/admin-portal/auth/signin',
-      color: 'text-purple-600',
-      bgColor: 'bg-purple-50',
-      features: ['Student Management', 'Faculty Management', 'Academic Planning', 'Financial Oversight']
+      title: 'Digital Admissions',
+      description: 'Collect forms, verify documents, and generate merit lists online.',
+      icon: Users
     },
     {
-      title: 'Faculty Portal',
-      description: 'Teaching tools and academic management',
-      icon: UserCheck,
-      href: '/faculty-portal/auth/signin',
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-50',
-      features: ['Timetable Management', 'Attendance Marking', 'Grade Entry', 'Student Analytics']
+      title: 'Smart Fee Management',
+      description: 'Collect fees via UPI, cards, net banking, with automatic receipts.',
+      icon: CreditCard
     },
     {
-      title: 'Student Portal',
-      description: 'Student services and academic resources',
-      icon: GraduationCap,
-      href: '/student-portal/auth/signin',
-      color: 'text-green-600',
-      bgColor: 'bg-green-50',
-      features: ['Attendance Tracking', 'Fee Payment', 'Results & Grades', 'Library Services']
+      title: 'Attendance Automation',
+      description: 'Biometric, RFID, or mobile app-based attendance with instant parent alerts.',
+      icon: CheckCircle
     },
     {
-      title: 'Parent Portal',
-      description: 'Monitor your child\'s academic progress',
-      icon: Heart,
-      href: '/parent-portal/auth/signin',
-      color: 'text-orange-600',
-      bgColor: 'bg-orange-50',
-      features: ['Academic Progress', 'Attendance Reports', 'Fee Status', 'Communication']
+      title: 'Exam & Report Cards',
+      description: 'Generate marksheets and progress reports instantly.',
+      icon: FileText
+    },
+    {
+      title: 'Parent App',
+      description: 'Real-time updates on homework, notices, and child performance.',
+      icon: Heart
+    },
+    {
+      title: 'Transport & GPS Tracking',
+      description: 'Ensure student safety with real-time GPS bus tracking alerts.',
+      icon: Shield
     }
   ]
 
-  const features = [
+  const benefits = [
+    'Streamline admissions to attendance',
+    'Automate fee collection and reports',
+    'Connect teachers, parents, students',
+    'Real-time analytics dashboard',
+    'Mobile app for all users',
+    'Compliance with Indian regulations'
+  ]
+
+  const faqData = [
     {
-      title: '20 Comprehensive Modules',
-      description: 'Complete ERP solution covering all aspects of educational institution management',
-      icon: BookOpen
+      question: "What makes UniERP® different from other school management systems?",
+      answer: "UniERP® is specifically designed for Indian schools with features like multi-board support (CBSE, ICSE, IB, State Board), integrated WhatsApp communication, mobile apps for all stakeholders, and compliance with Indian educational regulations."
     },
     {
-      title: 'AI-Powered Insights',
-      description: 'Advanced analytics and predictive insights for better decision making',
-      icon: Brain
+      question: "Is there 24/7 support available?",
+      answer: "Yes, we provide 24/7 WhatsApp support for instant help. Our dedicated support team is always available to assist you with any queries or technical issues you might face."
     },
     {
-      title: 'Real-time Analytics',
-      description: 'Live dashboards and reporting for instant visibility into operations',
-      icon: BarChart3
+      question: "Can the system be customized for our school's specific needs?",
+      answer: "Absolutely! UniERP® offers highly customizable modules that can be tailored to your institution's unique requirements. Whether you need specific report formats, custom workflows, or additional features, we can adapt the system accordingly."
     },
     {
-      title: 'Multi-Portal Architecture',
-      description: 'Dedicated interfaces for different user roles and responsibilities',
-      icon: Users
+      question: "How secure is our school data?",
+      answer: "Data security is our top priority. We use bank-grade encryption, regular security audits, automated backups, and comply with data protection regulations. Your school's data is stored securely with guaranteed uptime."
+    },
+    {
+      question: "Do you provide mobile apps for parents and students?",
+      answer: "Yes, we provide dedicated mobile apps for Android and iOS platforms. Parents can track their child's attendance, fees, academic progress, and receive real-time notifications. Students can access assignments, results, and school announcements."
+    },
+    {
+      question: "What is the implementation timeline?",
+      answer: "Implementation typically takes 2-4 weeks depending on your school's size and requirements. This includes data migration, staff training, system configuration, and testing. We provide comprehensive training and ongoing support throughout the process."
     }
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
-      {/* Beautiful Header */}
-      <Header 
-        title="UniERP"
-        showSearch={true}
-        notificationCount={3}
-        userName="Guest User"
-      >
-        <nav className="flex space-x-4">
-          <Link href="#features" className="text-gray-600 hover:text-blue-600 transition-colors">Features</Link>
-          <Link href="#portals" className="text-gray-600 hover:text-blue-600 transition-colors">Portals</Link>
-          <Link href="/about" className="text-gray-600 hover:text-blue-600 transition-colors">About</Link>
-          <Link href="/pwa-demo" className="text-gray-600 hover:text-blue-600 transition-colors">PWA Demo</Link>
-          <Link href="/login">
-            <Button variant="outline" className="ml-2">Login</Button>
-          </Link>
-        </nav>
-      </Header>
+    <div className="min-h-screen bg-white">
+      {/* Modern Navbar */}
+      <ModernNavbar />
 
       {/* Hero Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
-            Complete ERP Solution for
-            <span className="text-blue-600"> Educational Institutions</span>
-          </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-            Streamline your college operations with our comprehensive 20-module ERP system. 
-            Built for Indian educational institutions with AI-powered insights and modern technology.
-          </p>
-          <div className="flex justify-center space-x-4">
-            <Button size="lg" className="px-8">
-              Get Started
-            </Button>
-            <Button size="lg" variant="outline" className="px-8">
-              Watch Demo
-            </Button>
+      <section className="py-16 lg:py-24 bg-gradient-to-br from-blue-50 via-white to-purple-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div className="text-left">
+              <h1 className="text-4xl lg:text-6xl font-medium text-gray-900 mb-6 leading-tight">
+                Best AI School Management
+                <br />
+                Software for Indian Schools
+              </h1>
+              <h2 className="text-2xl lg:text-3xl font-semibold text-blue-600 mb-6">
+                UniERP®
+              </h2>
+              <p className="text-lg text-gray-600 mb-8 max-w-xl">
+                This ERP is designed to simplify school operations, improve communication,
+                and ensure smooth administration—all in one platform.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                <Link href="/demo">
+                  <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg w-full sm:w-auto">
+                    Get Started Free
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </Link>
+                <Link href="/demo/live-demo">
+                  <Button size="lg" variant="outline" className="px-8 py-3 rounded-lg border-gray-300 w-full sm:w-auto">
+                    Watch Demo
+                  </Button>
+                </Link>
+              </div>
+              
+              {/* Trust Indicators */}
+              <div className="flex items-center gap-6 text-sm text-gray-600">
+                <div className="flex items-center gap-2">
+                  <Star className="h-5 w-5 text-yellow-500 fill-current" />
+                  <span className="font-normal">4.9/5 Rating</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle className="h-5 w-5 text-green-500" />
+                  <span>500+ Schools</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Shield className="h-5 w-5 text-blue-500" />
+                  <span>100% Secure</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Content - Lottie Animation */}
+            <div className="relative">
+              <div className="w-full max-w-lg mx-auto">
+                <DotLottieReact
+                  src="https://lottie.host/d4210416-988d-46f5-b846-dd4e4b13590f/trPhDwdn7N.lottie"
+                  loop
+                  autoplay
+                  className="w-full h-auto"
+                />
+              </div>
+              
+              {/* Floating Stats Cards */}
+              <div className="absolute top-4 right-4 bg-white rounded-lg shadow-lg p-3 border border-gray-100">
+                <div className="text-xs text-gray-500 mb-1">Student Engagement</div>
+                <div className="text-lg font-medium text-green-600">19.46%</div>
+                <div className="text-xs text-gray-400">↗ Engagement Rate</div>
+              </div>
+              
+              <div className="absolute bottom-8 left-4 bg-white rounded-lg shadow-lg p-3 border border-gray-100">
+                <div className="text-xs text-gray-500 mb-1">Active Students</div>
+                <div className="text-lg font-medium text-blue-600">26,807</div>
+                <div className="text-xs text-gray-400">Online Now</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What is School Management Software Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-medium text-gray-900 mb-8">What is School Management Software?</h2>
+          
+          <div className="space-y-6 text-gray-700 leading-relaxed">
+            <p className="text-lg">
+              A School Management Software is a complete digital system that helps schools handle all daily tasks — from admissions to attendance, 
+              fees, exams, and reports — in one simple platform.
+            </p>
+            
+            <p>
+              It connects teachers, parents, students, and administrators through a single dashboard, making school operations smooth, transparent, 
+              and paper-free.
+            </p>
+            
+            <div className="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-600">
+              <p className="mb-4">
+                With <span className="font-semibold text-blue-600">UniERP®</span>, schools can:
+              </p>
+              <div className="grid md:grid-cols-2 gap-4">
+                {benefits.map((benefit, index) => (
+                  <div key={index} className="flex items-center gap-3">
+                    <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0" />
+                    <span className="text-gray-700">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-16 bg-white">
+      <section id="features" className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Why Choose UniERP?</h2>
-            <p className="text-lg text-gray-600">
-              Built specifically for Indian educational institutions with modern technology
+          <div className="mb-12">
+            <h2 className="text-3xl font-medium text-gray-900 mb-4">Why Choose UniERP® School Management Software?</h2>
+            <p className="text-lg text-gray-600 max-w-4xl">
+              Our ERP is designed for Indian schools. Whether you are a CBSE, ICSE, IB, or State Board 
+              institution, UniERP® adapts to your needs.
             </p>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {features.map((feature, index) => (
-              <Card key={index} className="text-center hover:shadow-lg transition-shadow">
+              <Card key={index} className="hover:shadow-lg transition-all duration-300 bg-white border border-gray-200">
                 <CardContent className="p-6">
-                  <feature.icon className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
-                  <p className="text-gray-600 text-sm">{feature.description}</p>
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <feature.icon className="h-6 w-6 text-blue-600" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold mb-2 text-gray-900">{feature.title}</h3>
+                      <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ERP Modules Section */}
+      <section className="py-16 bg-gradient-to-br from-purple-600 via-blue-600 to-cyan-500 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-medium mb-4">ERP Modules</h2>
+            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+              A comprehensive ERP Module with user-friendly dashboards, easy navigation, and well-structured reports.
+            </p>
+          </div>
+          
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {/* Assignment & Notices */}
+            <Card className="bg-white text-gray-900 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <CardContent className="p-8">
+                <div className="mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-4">
+                    <FileText className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-medium mb-3">Assignment & Notices</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                    E-learning is basically online learning, which takes place through electronic media over the Internet.
+                  </p>
+                </div>
+                <Link href="#" className="inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                  Read More <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Student Management */}
+            <Card className="bg-white text-gray-900 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <CardContent className="p-8">
+                <div className="mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-4">
+                    <GraduationCap className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-medium mb-3">Student Management</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                    The Student Management is one of the key modules of our ERP that helps you maintain records.
+                  </p>
+                </div>
+                <Link href="#" className="inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                  Read More <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Attendance Management */}
+            <Card className="bg-white text-gray-900 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <CardContent className="p-8">
+                <div className="mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mb-4">
+                    <CheckCircle className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-medium mb-3">Attendance Management</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                    Attendance of any and every member directly associated with the school is of highest importance.
+                  </p>
+                </div>
+                <Link href="#" className="inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                  Read More <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Online Classes */}
+            <Card className="bg-white text-gray-900 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <CardContent className="p-8">
+                <div className="mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-4">
+                    <BookOpen className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-medium mb-3">Online Classes</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                    What has to be taught during the academic session is pivotal to be determined and tracked.
+                  </p>
+                </div>
+                <Link href="#" className="inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                  Read More <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Transport Management */}
+            <Card className="bg-white text-gray-900 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <CardContent className="p-8">
+                <div className="mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center mb-4">
+                    <Shield className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-medium mb-3">Transport Management</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                    Helps students, parents, staff and management with transport tracking and planning.
+                  </p>
+                </div>
+                <Link href="#" className="inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                  Read More <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Library Management */}
+            <Card className="bg-white text-gray-900 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <CardContent className="p-8">
+                <div className="mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-teal-500 to-green-500 rounded-xl flex items-center justify-center mb-4">
+                    <BookOpen className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-medium mb-3">Library Management</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                    Helps in operating the library with an automated system.
+                  </p>
+                </div>
+                <Link href="#" className="inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                  Read More <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Time-table Management */}
+            <Card className="bg-white text-gray-900 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <CardContent className="p-8">
+                <div className="mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl flex items-center justify-center mb-4">
+                    <BarChart3 className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-medium mb-3">Time-table Management</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                    Automated scheduling system for classes, exams, and academic activities.
+                  </p>
+                </div>
+                <Link href="#" className="inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                  Read More <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Fees Management */}
+            <Card className="bg-white text-gray-900 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <CardContent className="p-8">
+                <div className="mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center mb-4">
+                    <CreditCard className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-medium mb-3">Fees Management</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                    Complete fee collection, tracking, and financial reporting system.
+                  </p>
+                </div>
+                <Link href="#" className="inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                  Read More <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Employee Management */}
+            <Card className="bg-white text-gray-900 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <CardContent className="p-8">
+                <div className="mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-violet-500 to-purple-500 rounded-xl flex items-center justify-center mb-4">
+                    <Users className="h-8 w-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-medium mb-3">Employee Management</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                    Comprehensive HR management system for staff and faculty.
+                  </p>
+                </div>
+                <Link href="#" className="inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                  Read More <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
       {/* Portals Section */}
-      <section id="portals" className="py-16">
+      <section id="portals" className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Access Your Portal</h2>
+            <h2 className="text-3xl font-medium text-gray-900 mb-4">Access Your Portal</h2>
             <p className="text-lg text-gray-600">
               Dedicated interfaces designed for different user roles
             </p>
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {portals.map((portal, index) => (
-              <Card key={index} className="hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-                <CardHeader className="text-center">
-                  <div className={`w-16 h-16 ${portal.bgColor} rounded-full flex items-center justify-center mx-auto mb-4`}>
-                    <portal.icon className={`h-8 w-8 ${portal.color}`} />
-                  </div>
-                  <CardTitle className="text-xl">{portal.title}</CardTitle>
-                  <CardDescription>{portal.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2 mb-6">
-                    {portal.features.map((feature, idx) => (
-                      <li key={idx} className="text-sm text-gray-600 flex items-center">
-                        <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></div>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href={portal.href} target="_blank">
-                    <Button className="w-full">
-                      Access Portal
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
+            <Card className="hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 bg-purple-50 border-purple-200">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Shield className="h-8 w-8 text-purple-600" />
+                </div>
+                <CardTitle className="text-xl">Admin Portal</CardTitle>
+                <CardDescription>Complete administrative control and management</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 mb-6">
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-purple-600 rounded-full mr-2"></div>
+                    Student Management
+                  </li>
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-purple-600 rounded-full mr-2"></div>
+                    Faculty Management
+                  </li>
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-purple-600 rounded-full mr-2"></div>
+                    Academic Planning
+                  </li>
+                </ul>
+                <Link href="/admin-portal/auth/signin">
+                  <Button className="w-full bg-purple-600 hover:bg-purple-700">
+                    Access Portal
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 bg-blue-50 border-blue-200">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <UserCheck className="h-8 w-8 text-blue-600" />
+                </div>
+                <CardTitle className="text-xl">Faculty Portal</CardTitle>
+                <CardDescription>Teaching tools and academic management</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 mb-6">
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></div>
+                    Timetable Management
+                  </li>
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></div>
+                    Attendance Marking
+                  </li>
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></div>
+                    Grade Entry
+                  </li>
+                </ul>
+                <Link href="/faculty-portal/auth/signin">
+                  <Button className="w-full bg-blue-600 hover:bg-blue-700">
+                    Access Portal
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 bg-green-50 border-green-200">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <GraduationCap className="h-8 w-8 text-green-600" />
+                </div>
+                <CardTitle className="text-xl">Student Portal</CardTitle>
+                <CardDescription>Student services and academic resources</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 mb-6">
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-2"></div>
+                    Attendance Tracking
+                  </li>
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-2"></div>
+                    Fee Payment
+                  </li>
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mr-2"></div>
+                    Results & Grades
+                  </li>
+                </ul>
+                <Link href="/student-portal/auth/signin">
+                  <Button className="w-full bg-green-600 hover:bg-green-700">
+                    Access Portal
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 bg-orange-50 border-orange-200">
+              <CardHeader className="text-center">
+                <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Heart className="h-8 w-8 text-orange-600" />
+                </div>
+                <CardTitle className="text-xl">Parent Portal</CardTitle>
+                <CardDescription>Monitor your child's academic progress</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 mb-6">
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-orange-600 rounded-full mr-2"></div>
+                    Academic Progress
+                  </li>
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-orange-600 rounded-full mr-2"></div>
+                    Attendance Reports
+                  </li>
+                  <li className="text-sm text-gray-600 flex items-center">
+                    <div className="w-1.5 h-1.5 bg-orange-600 rounded-full mr-2"></div>
+                    Fee Status
+                  </li>
+                </ul>
+                <Link href="/parent-portal/auth/signin">
+                  <Button className="w-full bg-orange-600 hover:bg-orange-700">
+                    Access Portal
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
-      {/* Compliance & Regulatory Section */}
-      <section className="py-20 bg-gradient-to-br from-purple-50 to-indigo-100">
+      {/* Smart ERP Section */}
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Compliance & Regulatory Excellence
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Comprehensive regulatory compliance management with automated reporting, 
-              audit trails, data privacy controls, and accreditation tracking for Indian educational institutions.
-            </p>
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 mb-12">
-            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                <FileText className="h-6 w-6 text-purple-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">NAAC/UGC Reports</h3>
-              <p className="text-gray-600 text-sm mb-4">
-                Automated compliance reporting with progress tracking and regulatory submissions
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div>
+              <h2 className="text-3xl font-medium text-gray-900 mb-6">Smart ERP for Modern Schools</h2>
+              <p className="text-lg text-gray-600 mb-8">
+                Our ERP is designed to simplify school operations, improve communication, and 
+                ensure smooth administration—all in one platform.
               </p>
-              <div className="flex items-center text-green-600 text-sm font-medium">
-                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                Production Ready
+              
+              <div className="space-y-4 mb-8">
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                  </div>
+                  <span className="text-gray-700">24/7 WhatsApp support for instant help</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                  </div>
+                  <span className="text-gray-700">Highly customizable modules for unique needs</span>
+                </div>
               </div>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <Eye className="h-6 w-6 text-blue-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Audit Trail System</h3>
-              <p className="text-gray-600 text-sm mb-4">
-                Comprehensive logging and security monitoring with real-time alerts
+              
+              <p className="text-gray-600 mb-8">
+                Trusted by reputed schools with 50,000+ daily users and 20,000+ app downloads.
               </p>
-              <div className="flex items-center text-green-600 text-sm font-medium">
-                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                Production Ready
-              </div>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                <Shield className="h-6 w-6 text-green-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Data Privacy Controls</h3>
-              <p className="text-gray-600 text-sm mb-4">
-                GDPR-compliant data protection with consent management and privacy requests
-              </p>
-              <div className="flex items-center text-green-600 text-sm font-medium">
-                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                Production Ready
-              </div>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
-                <Award className="h-6 w-6 text-orange-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Accreditation Tracking</h3>
-              <p className="text-gray-600 text-sm mb-4">
-                Monitor accreditation status with metrics, benchmarking, and timeline management
-              </p>
-              <div className="flex items-center text-green-600 text-sm font-medium">
-                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                Production Ready
-              </div>
-            </div>
-          </div>
-
-          {/* Compliance Features Grid */}
-          <div className="grid gap-8 md:grid-cols-2 mb-12">
-            <div className="bg-white rounded-xl shadow-lg p-8">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Regulatory Compliance</h3>
-              <div className="space-y-4">
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
+              
+              {/* Stats Grid */}
+              <div className="grid grid-cols-2 gap-6">
+                <div className="bg-blue-50 rounded-lg p-4">
+                  <div className="flex items-center gap-3 mb-2">
+                    <BookOpen className="h-6 w-6 text-blue-600" />
+                    <span className="font-medium text-gray-900">100+ Schools</span>
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">NAAC Grade A++ Ready</h4>
-                    <p className="text-gray-600 text-sm">Complete Self Study Report automation with 7 criteria tracking</p>
-                  </div>
+                  <p className="text-sm text-gray-600">Reputed schools across Kolkata and beyond</p>
                 </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                
+                <div className="bg-purple-50 rounded-lg p-4">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Users className="h-6 w-6 text-purple-600" />
+                    <span className="font-medium text-gray-900">50000+ Users</span>
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">UGC Compliance</h4>
-                    <p className="text-gray-600 text-sm">Annual reporting and mandatory disclosure automation</p>
-                  </div>
+                  <p className="text-sm text-gray-600">Daily active users</p>
                 </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                
+                <div className="bg-green-50 rounded-lg p-4">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Shield className="h-6 w-6 text-green-600" />
+                    <span className="font-medium text-gray-900">20,000+ Downloads</span>
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">AICTE & NBA</h4>
-                    <p className="text-gray-600 text-sm">Technical education accreditation and outcome-based education</p>
+                  <p className="text-sm text-gray-600">App downloads on Android & iOS</p>
+                </div>
+                
+                <div className="bg-yellow-50 rounded-lg p-4">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Star className="h-6 w-6 text-yellow-600" />
+                    <span className="font-medium text-gray-900">4.5★ Ratings</span>
                   </div>
+                  <p className="text-sm text-gray-600">Rated in Play Store & App Store</p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-lg p-8">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Security & Privacy</h3>
-              <div className="space-y-4">
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-red-600 rounded-full"></div>
+            {/* Right Content */}
+            <div className="space-y-6">
+              <div className="bg-blue-50 rounded-xl p-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <MessageSquare className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Complete Audit Trail</h4>
-                    <p className="text-gray-600 text-sm">Every action logged with user, timestamp, and IP tracking</p>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-yellow-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-yellow-600 rounded-full"></div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">GDPR Compliance</h4>
-                    <p className="text-gray-600 text-sm">Data subject rights, consent management, and privacy controls</p>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-indigo-600 rounded-full"></div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">Security Monitoring</h4>
-                    <p className="text-gray-600 text-sm">Real-time alerts, threat detection, and incident response</p>
+                    <h3 className="font-medium text-gray-900 mb-2">24/7 WhatsApp Support</h3>
+                    <p className="text-gray-600 text-sm">Always available when you need help</p>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* CTA Section */}
-          <div className="text-center bg-white rounded-2xl shadow-xl p-12">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">
-              Experience Complete Compliance Management
-            </h3>
-            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-              Explore our comprehensive compliance and regulatory management system 
-              with real-time dashboards, automated reporting, and industry benchmarking.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/admin-portal/compliance">
-                <Button size="lg" className="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3">
-                  <Shield className="mr-2 h-5 w-5" />
-                  Explore Compliance Suite
-                </Button>
-              </Link>
-              <Link href="/admin-portal/modules">
-                <Button size="lg" variant="outline" className="px-8 py-3">
-                  <Eye className="mr-2 h-5 w-5" />
-                  View All Modules
-                </Button>
-              </Link>
+              
+              <div className="bg-purple-50 rounded-xl p-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                    <Brain className="h-6 w-6 text-purple-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-gray-900 mb-2">Highly Customizable ERP</h3>
+                    <p className="text-gray-600 text-sm">As per institution's unique needs</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-green-50 rounded-xl p-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                    <Shield className="h-6 w-6 text-green-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-gray-900 mb-2">Secure & Reliable</h3>
+                    <p className="text-gray-600 text-sm">Data protection and uptime guaranteed</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-gray-900 text-white rounded-xl p-6">
+                <h3 className="font-medium mb-4">Why Schools in India Trust UniERP®</h3>
+                <p className="text-gray-300 text-sm mb-4">
+                  Our ERP helps schools streamline academic and administrative tasks, enhance 
+                  communication between teachers, parents, and students, and save valuable time.
+                </p>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-400" />
+                    <span className="text-sm">Real-time reports and customizable dashboards</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-400" />
+                    <span className="text-sm">Dedicated modules for academics, fees, and attendance</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-400" />
+                    <span className="text-sm">Seamless communication through WhatsApp & mobile app</span>
+                  </div>
+                </div>
+                <p className="text-gray-400 text-xs mt-4">
+                  Trusted by reputed schools across Kolkata and beyond, with 50,000+ daily users 
+                  and 20,000+ app downloads.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Integration Components Section */}
-      <section className="py-20 bg-gradient-to-br from-green-50 to-blue-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Integration Components
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Advanced technical integrations for payment processing, messaging, biometric authentication, 
-              document management, and automated report generation.
+      {/* FAQ Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-medium text-gray-900 mb-4">Frequently Asked Questions</h2>
+            <p className="text-lg text-gray-600">
+              Get answers to common questions about UniERP® School Management Software
             </p>
           </div>
+          
+          <FAQAccordion items={faqData} />
+        </div>
+      </section>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mb-12">
-            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                <CreditCard className="h-6 w-6 text-green-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Payment Gateway</h3>
-              <p className="text-gray-600 text-sm mb-4">
-                Multi-provider payment integration with Razorpay, PayU, PhonePe support and transaction management
-              </p>
-              <div className="flex items-center text-green-600 text-sm font-medium">
-                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                Production Ready
-              </div>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <MessageSquare className="h-6 w-6 text-blue-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">SMS/Email Service</h3>
-              <p className="text-gray-600 text-sm mb-4">
-                Bulk messaging system with templates, campaigns, and multi-provider support
-              </p>
-              <div className="flex items-center text-green-600 text-sm font-medium">
-                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                Production Ready
-              </div>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                <Fingerprint className="h-6 w-6 text-purple-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Biometric Integration</h3>
-              <p className="text-gray-600 text-sm mb-4">
-                Hardware interface for fingerprint, face, iris scanners with attendance tracking
-              </p>
-              <div className="flex items-center text-green-600 text-sm font-medium">
-                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                Production Ready
-              </div>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
-                <FolderOpen className="h-6 w-6 text-orange-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Document Management</h3>
-              <p className="text-gray-600 text-sm mb-4">
-                File upload, processing system with version control and permission management
-              </p>
-              <div className="flex items-center text-green-600 text-sm font-medium">
-                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                Production Ready
-              </div>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
-                <BarChart3 className="h-6 w-6 text-red-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Report Generation</h3>
-              <p className="text-gray-600 text-sm mb-4">
-                PDF/Excel export functionality with templates and automated scheduling
-              </p>
-              <div className="flex items-center text-green-600 text-sm font-medium">
-                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-                Production Ready
-              </div>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow border-2 border-dashed border-gray-200">
-              <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-4">
-                <Zap className="h-6 w-6 text-gray-400" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">More Integrations</h3>
-              <p className="text-gray-600 text-sm mb-4">
-                Additional integrations available in the full system
-              </p>
-              <div className="flex items-center text-gray-500 text-sm font-medium">
-                <div className="w-2 h-2 bg-gray-400 rounded-full mr-2"></div>
-                Coming Soon
-              </div>
-            </div>
-          </div>
-
-          {/* Integration Features Grid */}
-          <div className="grid gap-8 md:grid-cols-2 mb-12">
-            <div className="bg-white rounded-xl shadow-lg p-8">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Payment & Financial</h3>
-              <div className="space-y-4">
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">Multi-Gateway Support</h4>
-                    <p className="text-gray-600 text-sm">Razorpay, PayU, PhonePe with automatic failover</p>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">Real-time Tracking</h4>
-                    <p className="text-gray-600 text-sm">Transaction monitoring with instant notifications</p>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">Analytics Dashboard</h4>
-                    <p className="text-gray-600 text-sm">Success rates, volume tracking, settlement monitoring</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-8">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Communication & Security</h3>
-              <div className="space-y-4">
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-orange-600 rounded-full"></div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">Bulk Messaging</h4>
-                    <p className="text-gray-600 text-sm">SMS/Email campaigns with template management</p>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-red-600 rounded-full"></div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">Biometric Security</h4>
-                    <p className="text-gray-600 text-sm">Multi-modal authentication with device management</p>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
-                    <div className="w-2 h-2 bg-indigo-600 rounded-full"></div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">Document Security</h4>
-                    <p className="text-gray-600 text-sm">Version control, permissions, and audit trails</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* CTA Section */}
-          <div className="text-center bg-white rounded-2xl shadow-xl p-12">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">
-              Explore Integration Components
-            </h3>
-            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-              Experience our comprehensive integration suite with payment processing, 
-              messaging services, biometric authentication, and automated reporting.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/admin-portal/modules">
-                <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white px-8 py-3">
-                  <Zap className="mr-2 h-5 w-5" />
-                  View Integration Suite
-                </Button>
-              </Link>
-              <Link href="/admin-portal/compliance">
-                <Button size="lg" variant="outline" className="px-8 py-3">
-                  <Shield className="mr-2 h-5 w-5" />
-                  Compliance Dashboard
-                </Button>
-              </Link>
-            </div>
+      {/* CTA Section */}
+      <section className="py-16 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-medium mb-4">Ready to Transform Your School Management?</h2>
+          <p className="text-xl mb-8 text-blue-100">
+            Join 500+ schools already using UniERP to streamline their operations and improve student outcomes.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold">
+              Start Free Trial
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 px-8 py-3 rounded-lg font-semibold">
+              Schedule Demo
+            </Button>
           </div>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-blue-600 text-white">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-4 text-center">
-            <div>
-              <div className="text-4xl font-bold mb-2">33+</div>
-              <div className="text-blue-100">Production Components</div>
+            <div className="bg-white rounded-lg p-6 shadow-sm">
+              <div className="text-3xl font-medium text-blue-600 mb-2">500+</div>
+              <div className="text-gray-600 font-normal">Schools Trust Us</div>
             </div>
-            <div>
-              <div className="text-4xl font-bold mb-2">8</div>
-              <div className="text-blue-100">Major Modules</div>
+            <div className="bg-white rounded-lg p-6 shadow-sm">
+              <div className="text-3xl font-medium text-green-600 mb-2">24</div>
+              <div className="text-gray-600 font-normal">Complete Modules</div>
             </div>
-            <div>
-              <div className="text-4xl font-bold mb-2">100%</div>
-              <div className="text-blue-100">Integration Ready</div>
+            <div className="bg-white rounded-lg p-6 shadow-sm">
+              <div className="text-3xl font-medium text-purple-600 mb-2">99.9%</div>
+              <div className="text-gray-600 font-normal">Uptime Guarantee</div>
             </div>
-            <div>
-              <div className="text-4xl font-bold mb-2">24/7</div>
-              <div className="text-blue-100">Support Available</div>
+            <div className="bg-white rounded-lg p-6 shadow-sm">
+              <div className="text-3xl font-medium text-orange-600 mb-2">24/7</div>
+              <div className="text-gray-600 font-normal">Expert Support</div>
             </div>
           </div>
         </div>
@@ -562,43 +733,53 @@ export default function Home() {
           <div className="grid gap-8 md:grid-cols-4">
             <div>
               <div className="flex items-center mb-4">
-                <GraduationCap className="h-6 w-6 text-blue-400 mr-2" />
-                <span className="text-lg font-bold">UniERP</span>
+                <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center mr-3">
+                  <GraduationCap className="h-5 w-5 text-white" />
+                </div>
+                <span className="text-xl font-medium">UniERP</span>
+                <span className="text-sm text-blue-400 ml-1">®</span>
               </div>
-              <p className="text-gray-400 text-sm">
-                Complete ERP solution for educational institutions in India.
+              <p className="text-gray-400 text-sm leading-relaxed">
+                Complete AI-powered school management software designed specifically for Indian educational institutions.
               </p>
             </div>
             <div>
-              <h3 className="font-semibold mb-4">Portals</h3>
+              <h3 className="font-semibold mb-4 text-white">Quick Access</h3>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li><Link href="/admin-portal/auth/signin" className="hover:text-white">Admin Portal</Link></li>
-                <li><Link href="/student-portal/auth/signin" className="hover:text-white">Student Portal</Link></li>
-                <li><Link href="/faculty-portal/auth/signin" className="hover:text-white">Faculty Portal</Link></li>
-                <li><Link href="/parent-portal/auth/signin" className="hover:text-white">Parent Portal</Link></li>
+                <li><Link href="/admin-portal/auth/signin" className="hover:text-blue-400 transition-colors">Admin Portal</Link></li>
+                <li><Link href="/student-portal/auth/signin" className="hover:text-blue-400 transition-colors">Student Portal</Link></li>
+                <li><Link href="/faculty-portal/auth/signin" className="hover:text-blue-400 transition-colors">Faculty Portal</Link></li>
+                <li><Link href="/parent-portal/auth/signin" className="hover:text-blue-400 transition-colors">Parent Portal</Link></li>
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold mb-4">Features</h3>
+              <h3 className="font-semibold mb-4 text-white">Features</h3>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li>Student Management</li>
-                <li>Academic Planning</li>
+                <li>Student Information System</li>
+                <li>Academic Management</li>
                 <li>Financial Management</li>
-                <li>AI Analytics</li>
+                <li>AI-Powered Analytics</li>
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold mb-4">Support</h3>
+              <h3 className="font-semibold mb-4 text-white">Support</h3>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li>Documentation</li>
-                <li>Help Center</li>
-                <li>Contact Support</li>
-                <li>Training</li>
+                <li>Help Documentation</li>
+                <li>Video Tutorials</li>
+                <li>24/7 Live Support</li>
+                <li>Training Programs</li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
-            <p>&copy; 2024 UniERP. All rights reserved. Built for Indian Educational Institutions.</p>
+          <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p className="text-sm text-gray-400">
+              &copy; 2024 UniERP. All rights reserved. Made in India for Indian Schools.
+            </p>
+            <div className="flex items-center gap-6 mt-4 md:mt-0">
+              <Link href="#" className="text-gray-400 hover:text-blue-400 transition-colors text-sm">Privacy Policy</Link>
+              <Link href="#" className="text-gray-400 hover:text-blue-400 transition-colors text-sm">Terms of Service</Link>
+              <Link href="#" className="text-gray-400 hover:text-blue-400 transition-colors text-sm">Contact</Link>
+            </div>
           </div>
         </div>
       </footer>

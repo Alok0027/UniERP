@@ -240,7 +240,7 @@ export function NotificationCenter({ className }: NotificationCenterProps) {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between">
                             <h4 className={cn(
-                              "text-sm font-medium text-gray-900 truncate",
+                              "text-sm font-normal text-gray-900 truncate",
                               !notification.read && "font-semibold"
                             )}>
                               {notification.title}
@@ -382,7 +382,7 @@ export function NotificationToast({
                     action.action()
                     onClose()
                   }}
-                  className="text-xs font-medium px-2 py-1 rounded bg-white bg-opacity-20 hover:bg-opacity-30 transition-colors"
+                  className="text-xs font-normal px-2 py-1 rounded bg-white bg-opacity-20 hover:bg-opacity-30 transition-colors"
                 >
                   {action.label}
                 </button>

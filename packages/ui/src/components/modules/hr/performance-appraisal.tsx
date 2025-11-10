@@ -216,7 +216,7 @@ export function PerformanceAppraisal({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Performance Appraisal</h2>
+          <h2 className="text-2xl font-medium">Performance Appraisal</h2>
           <p className="text-gray-600">Manage employee performance reviews and goal tracking</p>
         </div>
         <div className="flex gap-2">
@@ -234,7 +234,7 @@ export function PerformanceAppraisal({
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Employee</label>
+                    <label className="text-sm font-normal">Employee</label>
                     <Select>
                       <SelectTrigger>
                         <SelectValue placeholder="Select employee" />
@@ -246,7 +246,7 @@ export function PerformanceAppraisal({
                     </Select>
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Review Cycle</label>
+                    <label className="text-sm font-normal">Review Cycle</label>
                     <Select>
                       <SelectTrigger>
                         <SelectValue placeholder="Select cycle" />
@@ -283,8 +283,8 @@ export function PerformanceAppraisal({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Reviews</p>
-                <p className="text-2xl font-bold">{statistics.totalReviews}</p>
+                <p className="text-sm font-normal text-gray-600">Total Reviews</p>
+                <p className="text-2xl font-medium">{statistics.totalReviews}</p>
               </div>
               <FileText className="h-8 w-8 text-blue-600" />
             </div>
@@ -294,8 +294,8 @@ export function PerformanceAppraisal({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Completed</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.completedReviews}</p>
+                <p className="text-sm font-normal text-gray-600">Completed</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.completedReviews}</p>
               </div>
               <Award className="h-8 w-8 text-green-600" />
             </div>
@@ -305,8 +305,8 @@ export function PerformanceAppraisal({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Pending</p>
-                <p className="text-2xl font-bold text-yellow-600">{statistics.pendingReviews}</p>
+                <p className="text-sm font-normal text-gray-600">Pending</p>
+                <p className="text-2xl font-medium text-yellow-600">{statistics.pendingReviews}</p>
               </div>
               <Calendar className="h-8 w-8 text-yellow-600" />
             </div>
@@ -316,8 +316,8 @@ export function PerformanceAppraisal({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Rating</p>
-                <p className={`text-2xl font-bold ${getRatingColor(statistics.avgRating)}`}>
+                <p className="text-sm font-normal text-gray-600">Avg Rating</p>
+                <p className={`text-2xl font-medium ${getRatingColor(statistics.avgRating)}`}>
                   {statistics.avgRating.toFixed(1)}
                 </p>
               </div>
@@ -382,21 +382,21 @@ export function PerformanceAppraisal({
                       <p className="text-sm text-gray-600">Self Rating</p>
                       <div className="flex items-center gap-2">
                         <div className="flex">{renderStars(review.selfRating)}</div>
-                        <span className="text-sm font-medium">{review.selfRating.toFixed(1)}</span>
+                        <span className="text-sm font-normal">{review.selfRating.toFixed(1)}</span>
                       </div>
                     </div>
                     <div>
                       <p className="text-sm text-gray-600">Supervisor Rating</p>
                       <div className="flex items-center gap-2">
                         <div className="flex">{renderStars(review.supervisorRating)}</div>
-                        <span className="text-sm font-medium">{review.supervisorRating.toFixed(1)}</span>
+                        <span className="text-sm font-normal">{review.supervisorRating.toFixed(1)}</span>
                       </div>
                     </div>
                     <div>
                       <p className="text-sm text-gray-600">Final Rating</p>
                       <div className="flex items-center gap-2">
                         <div className="flex">{renderStars(review.finalRating)}</div>
-                        <span className={`text-sm font-bold ${getRatingColor(review.finalRating)}`}>
+                        <span className={`text-sm font-medium ${getRatingColor(review.finalRating)}`}>
                           {review.finalRating.toFixed(1)}
                         </span>
                       </div>
@@ -405,14 +405,14 @@ export function PerformanceAppraisal({
 
                   {/* Goals Progress */}
                   <div className="mb-4">
-                    <h4 className="font-medium text-sm mb-2">Goals Progress</h4>
+                    <h4 className="font-normal text-sm mb-2">Goals Progress</h4>
                     <div className="space-y-2">
                       {review.goals.slice(0, 3).map((goal) => (
                         <div key={goal.id} className="flex items-center gap-3">
                           <span className="text-lg">{getCategoryIcon(goal.category)}</span>
                           <div className="flex-1">
                             <div className="flex justify-between items-center mb-1">
-                              <span className="text-sm font-medium">{goal.title}</span>
+                              <span className="text-sm font-normal">{goal.title}</span>
                               <div className="flex items-center gap-2">
                                 <Badge className={getGoalStatusColor(goal.status)} variant="outline">
                                   {goal.status.replace('_', ' ')}
@@ -430,7 +430,7 @@ export function PerformanceAppraisal({
                   {/* Key Highlights */}
                   {review.strengths.length > 0 && (
                     <div className="mb-3">
-                      <h4 className="font-medium text-sm mb-1 text-green-700">Strengths</h4>
+                      <h4 className="font-normal text-sm mb-1 text-green-700">Strengths</h4>
                       <div className="flex flex-wrap gap-1">
                         {review.strengths.slice(0, 3).map((strength, index) => (
                           <Badge key={index} className="bg-green-100 text-green-800" variant="outline">
@@ -468,7 +468,7 @@ export function PerformanceAppraisal({
             {cycleData.map((cycle) => (
               <div key={cycle.id} className="flex items-center justify-between p-4 border rounded-lg">
                 <div>
-                  <h4 className="font-medium">{cycle.name}</h4>
+                  <h4 className="font-normal">{cycle.name}</h4>
                   <p className="text-sm text-gray-600">
                     {cycle.startDate.toLocaleDateString()} - {cycle.endDate.toLocaleDateString()}
                   </p>
@@ -507,7 +507,7 @@ export function PerformanceAppraisal({
                       <div className="flex items-start justify-between mb-2">
                         <div className="flex items-center gap-2">
                           <span className="text-lg">{getCategoryIcon(goal.category)}</span>
-                          <h4 className="font-medium">{goal.title}</h4>
+                          <h4 className="font-normal">{goal.title}</h4>
                         </div>
                         <Badge className={getGoalStatusColor(goal.status)}>
                           {goal.status.replace('_', ' ')}

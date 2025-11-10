@@ -123,7 +123,7 @@ export default function StudentFeesPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Fee Management</h1>
+          <h1 className="text-3xl font-medium">Fee Management</h1>
           <p className="text-muted-foreground">
             View and manage your fee payments and dues
           </p>
@@ -147,8 +147,8 @@ export default function StudentFeesPage() {
             <div className="flex items-center">
               <DollarSign className="h-8 w-8 text-blue-600" />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Total Paid</p>
-                <p className="text-2xl font-bold">₹{totalPaid.toLocaleString()}</p>
+                <p className="text-sm font-normal text-gray-500">Total Paid</p>
+                <p className="text-2xl font-medium">₹{totalPaid.toLocaleString()}</p>
               </div>
             </div>
           </CardContent>
@@ -159,8 +159,8 @@ export default function StudentFeesPage() {
             <div className="flex items-center">
               <AlertCircle className={`h-8 w-8 ${totalDue > 0 ? 'text-red-600' : 'text-green-600'}`} />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Total Due</p>
-                <p className="text-2xl font-bold">₹{totalDue.toLocaleString()}</p>
+                <p className="text-sm font-normal text-gray-500">Total Due</p>
+                <p className="text-2xl font-medium">₹{totalDue.toLocaleString()}</p>
               </div>
             </div>
           </CardContent>
@@ -171,8 +171,8 @@ export default function StudentFeesPage() {
             <div className="flex items-center">
               <Clock className={`h-8 w-8 ${overdueFees.length > 0 ? 'text-orange-600' : 'text-green-600'}`} />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Overdue</p>
-                <p className="text-2xl font-bold">{overdueFees.length}</p>
+                <p className="text-sm font-normal text-gray-500">Overdue</p>
+                <p className="text-2xl font-medium">{overdueFees.length}</p>
               </div>
             </div>
           </CardContent>
@@ -183,8 +183,8 @@ export default function StudentFeesPage() {
             <div className="flex items-center">
               <CheckCircle className="h-8 w-8 text-green-600" />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Paid Records</p>
-                <p className="text-2xl font-bold">{feeRecords.filter(r => r.status === 'PAID').length}</p>
+                <p className="text-sm font-normal text-gray-500">Paid Records</p>
+                <p className="text-2xl font-medium">{feeRecords.filter(r => r.status === 'PAID').length}</p>
               </div>
             </div>
           </CardContent>
@@ -198,7 +198,7 @@ export default function StudentFeesPage() {
             <div className="flex items-center">
               <AlertCircle className="h-5 w-5 text-red-600 mr-3" />
               <div>
-                <h3 className="font-medium text-red-800">Overdue Payment Alert</h3>
+                <h3 className="font-normal text-red-800">Overdue Payment Alert</h3>
                 <p className="text-sm text-red-700">
                   You have {overdueFees.length} overdue payment(s). Please pay immediately to avoid late fees and academic holds.
                 </p>
@@ -221,15 +221,15 @@ export default function StudentFeesPage() {
             <div className="space-y-3">
               {Object.entries(feeBreakdown).map(([key, amount]) => (
                 <div key={key} className="flex justify-between items-center p-3 border rounded-lg">
-                  <span className="font-medium text-sm capitalize">
+                  <span className="font-normal text-sm capitalize">
                     {key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}
                   </span>
-                  <span className="font-bold">₹{amount.toLocaleString()}</span>
+                  <span className="font-medium">₹{amount.toLocaleString()}</span>
                 </div>
               ))}
               <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border-2">
-                <span className="font-bold">Total Amount</span>
-                <span className="font-bold text-lg">
+                <span className="font-medium">Total Amount</span>
+                <span className="font-medium text-lg">
                   ₹{Object.values(feeBreakdown).reduce((sum, amount) => sum + amount, 0).toLocaleString()}
                 </span>
               </div>
@@ -255,7 +255,7 @@ export default function StudentFeesPage() {
                 <div key={record.id} className="p-4 border rounded-lg">
                   <div className="flex justify-between items-start mb-2">
                     <div>
-                      <h4 className="font-medium">Semester {record.semester}</h4>
+                      <h4 className="font-normal">Semester {record.semester}</h4>
                       <p className="text-sm text-gray-500">{record.academicYear}</p>
                     </div>
                     <span className={`px-2 py-1 text-xs rounded-full ${
@@ -269,21 +269,21 @@ export default function StudentFeesPage() {
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span>Total Amount:</span>
-                      <span className="font-medium">₹{record.totalAmount.toLocaleString()}</span>
+                      <span className="font-normal">₹{record.totalAmount.toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>Paid Amount:</span>
-                      <span className="font-medium text-green-600">₹{record.paidAmount.toLocaleString()}</span>
+                      <span className="font-normal text-green-600">₹{record.paidAmount.toLocaleString()}</span>
                     </div>
                     {record.dueAmount > 0 && (
                       <div className="flex justify-between">
                         <span>Due Amount:</span>
-                        <span className="font-medium text-red-600">₹{record.dueAmount.toLocaleString()}</span>
+                        <span className="font-normal text-red-600">₹{record.dueAmount.toLocaleString()}</span>
                       </div>
                     )}
                     <div className="flex justify-between">
                       <span>Due Date:</span>
-                      <span className={`font-medium ${
+                      <span className={`font-normal ${
                         new Date(record.dueDate) < new Date() && record.status !== 'PAID' ? 'text-red-600' : ''
                       }`}>
                         {new Date(record.dueDate).toLocaleDateString()}
@@ -335,7 +335,7 @@ export default function StudentFeesPage() {
                     <CheckCircle className="w-5 h-5 text-green-600" />
                   </div>
                   <div>
-                    <h4 className="font-medium text-sm">{payment.semester}</h4>
+                    <h4 className="font-normal text-sm">{payment.semester}</h4>
                     <p className="text-xs text-gray-500">
                       {payment.method} • {payment.transactionId}
                     </p>
@@ -345,7 +345,7 @@ export default function StudentFeesPage() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold">₹{payment.amount.toLocaleString()}</p>
+                  <p className="font-medium">₹{payment.amount.toLocaleString()}</p>
                   <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
                     {payment.status}
                   </span>
@@ -361,7 +361,7 @@ export default function StudentFeesPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <CreditCard className="w-8 h-8 mx-auto mb-2 text-blue-600" />
-            <h3 className="font-medium">Make Payment</h3>
+            <h3 className="font-normal">Make Payment</h3>
             <p className="text-sm text-gray-500 mt-1">Pay your pending fees online</p>
             <Button className="mt-3" size="sm">Pay Now</Button>
           </CardContent>
@@ -370,7 +370,7 @@ export default function StudentFeesPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <Download className="w-8 h-8 mx-auto mb-2 text-green-600" />
-            <h3 className="font-medium">Download Receipt</h3>
+            <h3 className="font-normal">Download Receipt</h3>
             <p className="text-sm text-gray-500 mt-1">Get payment receipts and invoices</p>
             <Button className="mt-3" size="sm" variant="outline">Download</Button>
           </CardContent>
@@ -379,7 +379,7 @@ export default function StudentFeesPage() {
         <Card className="hover:shadow-md transition-shadow cursor-pointer">
           <CardContent className="p-6 text-center">
             <Receipt className="w-8 h-8 mx-auto mb-2 text-purple-600" />
-            <h3 className="font-medium">Fee Structure</h3>
+            <h3 className="font-normal">Fee Structure</h3>
             <p className="text-sm text-gray-500 mt-1">View detailed fee breakdown</p>
             <Button className="mt-3" size="sm" variant="outline">View Details</Button>
           </CardContent>

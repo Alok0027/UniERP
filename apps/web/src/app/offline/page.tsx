@@ -9,7 +9,7 @@ export default function OfflinePage() {
         {/* Logo */}
         <div className="flex items-center justify-center mb-8">
           <GraduationCap className="h-12 w-12 text-blue-600 mr-3" />
-          <span className="text-2xl font-bold text-gray-900">UniERP</span>
+          <span className="text-2xl font-medium text-gray-900">UniERP</span>
         </div>
 
         {/* Offline Icon */}
@@ -18,7 +18,7 @@ export default function OfflinePage() {
         </div>
 
         {/* Title */}
-        <h1 className="text-3xl font-bold text-gray-900 mb-4">
+        <h1 className="text-3xl font-medium text-gray-900 mb-4">
           You're Offline
         </h1>
 
@@ -73,7 +73,7 @@ export default function OfflinePage() {
         {/* Connection Status */}
         <div className="mt-8 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
           <p className="text-sm text-yellow-800">
-            <span className="font-medium">Connection Status:</span> Offline
+            <span className="font-normal">Connection Status:</span> Offline
           </p>
           <p className="text-xs text-yellow-600 mt-1">
             We'll automatically reconnect when your internet is back

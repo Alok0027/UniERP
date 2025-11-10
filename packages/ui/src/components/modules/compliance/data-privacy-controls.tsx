@@ -318,7 +318,7 @@ export function DataPrivacyControls() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Data Privacy Controls</h2>
+          <h2 className="text-3xl font-medium tracking-tight">Data Privacy Controls</h2>
           <p className="text-muted-foreground">
             GDPR-compliant data protection and privacy management
           </p>
@@ -339,11 +339,11 @@ export function DataPrivacyControls() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Data Subjects</CardTitle>
+            <CardTitle className="text-sm font-normal">Data Subjects</CardTitle>
             <Database className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{dataSubjects.length}</div>
+            <div className="text-2xl font-medium">{dataSubjects.length}</div>
             <p className="text-xs text-muted-foreground">
               Active records in system
             </p>
@@ -352,11 +352,11 @@ export function DataPrivacyControls() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Pending Requests</CardTitle>
+            <CardTitle className="text-sm font-normal">Pending Requests</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-medium">
               {dataRequests.filter(r => r.status === 'pending').length}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -367,11 +367,11 @@ export function DataPrivacyControls() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Consent Rate</CardTitle>
+            <CardTitle className="text-sm font-normal">Consent Rate</CardTitle>
             <UserCheck className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-medium">
               {Math.round((dataSubjects.filter(s => s.consentStatus === 'granted').length / dataSubjects.length) * 100)}%
             </div>
             <p className="text-xs text-muted-foreground">
@@ -382,11 +382,11 @@ export function DataPrivacyControls() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Data Categories</CardTitle>
+            <CardTitle className="text-sm font-normal">Data Categories</CardTitle>
             <Shield className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{dataCategories.length}</div>
+            <div className="text-2xl font-medium">{dataCategories.length}</div>
             <p className="text-xs text-muted-foreground">
               Classified data types
             </p>
@@ -515,7 +515,7 @@ export function DataPrivacyControls() {
                         </TableCell>
                         <TableCell>
                           <div>
-                            <div className="font-medium">{subject.name}</div>
+                            <div className="font-normal">{subject.name}</div>
                             <div className="text-sm text-muted-foreground">{subject.email}</div>
                             <div className="text-xs text-muted-foreground">{subject.phone}</div>
                           </div>
@@ -596,7 +596,7 @@ export function DataPrivacyControls() {
                     {consentRecords.map((record) => (
                       <TableRow key={record.id}>
                         <TableCell>
-                          <div className="font-medium">{record.subjectName}</div>
+                          <div className="font-normal">{record.subjectName}</div>
                         </TableCell>
                         <TableCell>{record.purpose}</TableCell>
                         <TableCell>
@@ -678,7 +678,7 @@ export function DataPrivacyControls() {
                         </TableCell>
                         <TableCell>
                           <div>
-                            <div className="font-medium">{request.subjectName}</div>
+                            <div className="font-normal">{request.subjectName}</div>
                             <div className="text-sm text-muted-foreground">{request.subjectEmail}</div>
                           </div>
                         </TableCell>
@@ -747,16 +747,16 @@ export function DataPrivacyControls() {
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div>
-                      <span className="text-sm font-medium">Retention Period:</span>
+                      <span className="text-sm font-normal">Retention Period:</span>
                       <p className="text-sm text-muted-foreground">{category.retentionPeriod}</p>
                     </div>
                     <div>
-                      <span className="text-sm font-medium">Legal Basis:</span>
+                      <span className="text-sm font-normal">Legal Basis:</span>
                       <p className="text-sm text-muted-foreground">{category.legalBasis}</p>
                     </div>
                   </div>
                   <div className="mb-4">
-                    <span className="text-sm font-medium">Data Fields:</span>
+                    <span className="text-sm font-normal">Data Fields:</span>
                     <div className="flex flex-wrap gap-1 mt-1">
                       {category.dataFields.map((field) => (
                         <Badge key={field} variant="outline" className="text-xs">

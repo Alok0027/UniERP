@@ -166,14 +166,14 @@ export default function FacultyDashboardLayout({
         >
           <div className="flex items-center space-x-4">
             <div className="text-right">
-              <p className="text-sm font-medium">
+              <p className="text-sm font-normal">
                 {session.user?.name}
               </p>
               <p className="text-xs text-blue-100">
                 {faculty?.employeeId} • {faculty?.designation}
               </p>
             </div>
-            <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm font-medium">
+            <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm font-normal">
               {session.user?.name?.charAt(0)}
             </div>
             <button

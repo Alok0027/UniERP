@@ -113,7 +113,7 @@ export default function AIDashboardPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">AI Dashboard</h1>
+          <h1 className="text-3xl font-medium">AI Dashboard</h1>
           <p className="text-muted-foreground">
             Artificial Intelligence insights and model management
           </p>
@@ -139,17 +139,17 @@ export default function AIDashboardPage() {
                 <div className={`p-2 rounded-lg ${insight.bgColor}`}>
                   <insight.icon className={`h-6 w-6 ${insight.color}`} />
                 </div>
-                <span className={`text-sm font-medium ${
+                <span className={`text-sm font-normal ${
                   insight.change.startsWith('+') ? 'text-green-600' : 'text-red-600'
                 }`}>
                   {insight.change}
                 </span>
               </div>
               <div className="mt-4">
-                <p className="text-sm font-medium text-gray-500">
+                <p className="text-sm font-normal text-gray-500">
                   {insight.title}
                 </p>
-                <p className="text-2xl font-bold">{insight.value}</p>
+                <p className="text-2xl font-medium">{insight.value}</p>
                 <p className="text-xs text-gray-400 mt-1">
                   {insight.description}
                 </p>
@@ -176,7 +176,7 @@ export default function AIDashboardPage() {
               {activeModels.map((model, index) => (
                 <div key={index} className="flex items-center justify-between p-4 border rounded-lg">
                   <div className="flex-1">
-                    <h4 className="font-medium text-sm">{model.name}</h4>
+                    <h4 className="font-normal text-sm">{model.name}</h4>
                     <div className="flex items-center space-x-4 mt-1">
                       <span className="text-xs text-gray-500">Type: {model.type}</span>
                       <span className="text-xs text-gray-500">Accuracy: {model.accuracy}%</span>
@@ -219,7 +219,7 @@ export default function AIDashboardPage() {
               <div className="p-4 border rounded-lg">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h4 className="font-medium text-sm">Student Performance Alert</h4>
+                    <h4 className="font-normal text-sm">Student Performance Alert</h4>
                     <p className="text-xs text-gray-500 mt-1">
                       15 students predicted to need academic support
                     </p>
@@ -237,7 +237,7 @@ export default function AIDashboardPage() {
               <div className="p-4 border rounded-lg">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h4 className="font-medium text-sm">Enrollment Forecast</h4>
+                    <h4 className="font-normal text-sm">Enrollment Forecast</h4>
                     <p className="text-xs text-gray-500 mt-1">
                       Next semester enrollment: 2,450 students
                     </p>
@@ -255,7 +255,7 @@ export default function AIDashboardPage() {
               <div className="p-4 border rounded-lg">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h4 className="font-medium text-sm">Resource Optimization</h4>
+                    <h4 className="font-normal text-sm">Resource Optimization</h4>
                     <p className="text-xs text-gray-500 mt-1">
                       Suggested classroom reallocation for efficiency
                     </p>
@@ -286,7 +286,7 @@ export default function AIDashboardPage() {
           <div className="grid gap-4 md:grid-cols-3">
             <div className="p-4 border rounded-lg">
               <div className="flex items-center justify-between mb-2">
-                <h4 className="font-medium text-sm">Grade Prediction Model</h4>
+                <h4 className="font-normal text-sm">Grade Prediction Model</h4>
                 <span className="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">
                   Training
                 </span>
@@ -305,7 +305,7 @@ export default function AIDashboardPage() {
 
             <div className="p-4 border rounded-lg">
               <div className="flex items-center justify-between mb-2">
-                <h4 className="font-medium text-sm">Attendance Predictor</h4>
+                <h4 className="font-normal text-sm">Attendance Predictor</h4>
                 <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">
                   Completed
                 </span>
@@ -324,7 +324,7 @@ export default function AIDashboardPage() {
 
             <div className="p-4 border rounded-lg">
               <div className="flex items-center justify-between mb-2">
-                <h4 className="font-medium text-sm">Fee Default Predictor</h4>
+                <h4 className="font-normal text-sm">Fee Default Predictor</h4>
                 <span className="text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded">
                   Queued
                 </span>

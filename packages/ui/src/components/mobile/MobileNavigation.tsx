@@ -223,7 +223,7 @@ export function MobileTabs({
             key={tab.id}
             onClick={() => onTabChange(tab.id)}
             className={cn(
-              "flex-shrink-0 px-4 py-3 text-sm font-medium border-b-2 transition-colors touch-manipulation relative",
+              "flex-shrink-0 px-4 py-3 text-sm font-normal border-b-2 transition-colors touch-manipulation relative",
               "whitespace-nowrap",
               activeTab === tab.id
                 ? "text-blue-600 border-blue-600"

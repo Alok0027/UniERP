@@ -50,7 +50,7 @@ export function Header({
             <GraduationCap className="h-5 w-5 text-white" />
           </div>
           <div className="flex flex-col">
-            <h1 className="text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            <h1 className="text-lg font-medium bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
               {title}
             </h1>
             <span className="text-xs text-muted-foreground">Education Management</span>
@@ -115,7 +115,7 @@ export function Header({
                   <User className="h-3 w-3 text-white" />
                 </div>
               )}
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-200 hidden sm:block">
+              <span className="text-sm font-normal text-gray-700 dark:text-gray-200 hidden sm:block">
                 {userName}
               </span>
             </div>

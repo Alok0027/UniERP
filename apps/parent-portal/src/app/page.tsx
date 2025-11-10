@@ -119,7 +119,7 @@ export default function ParentDashboard() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center">
-              <h1 className="text-2xl font-bold text-gray-900">Parent Portal</h1>
+              <h1 className="text-2xl font-medium text-gray-900">Parent Portal</h1>
             </div>
             <div className="flex items-center space-x-4">
               <Button variant="outline" size="sm">
@@ -128,7 +128,7 @@ export default function ParentDashboard() {
               </Button>
               <div className="flex items-center space-x-2">
                 <div className="w-8 h-8 bg-gray-300 rounded-full"></div>
-                <span className="text-sm font-medium">Mr. Rajesh Mehta</span>
+                <span className="text-sm font-normal">Mr. Rajesh Mehta</span>
               </div>
             </div>
           </div>
@@ -154,7 +154,7 @@ export default function ParentDashboard() {
                       <User className="w-6 h-6 text-gray-600" />
                     </div>
                     <div>
-                      <h3 className="font-medium">{child.name}</h3>
+                      <h3 className="font-normal">{child.name}</h3>
                       <p className="text-sm text-gray-500">{child.studentId}</p>
                       <p className="text-xs text-gray-400">{child.class}</p>
                     </div>
@@ -175,10 +175,10 @@ export default function ParentDashboard() {
                     <stat.icon className={`h-6 w-6 ${stat.color}`} />
                   </div>
                   <div className="ml-4">
-                    <p className="text-sm font-medium text-gray-500">
+                    <p className="text-sm font-normal text-gray-500">
                       {stat.title}
                     </p>
-                    <p className="text-2xl font-bold">{stat.value}</p>
+                    <p className="text-2xl font-medium">{stat.value}</p>
                   </div>
                 </div>
               </CardContent>
@@ -202,7 +202,7 @@ export default function ParentDashboard() {
                     <div key={index} className="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50">
                       <activity.icon className={`w-5 h-5 mt-0.5 ${activity.color}`} />
                       <div className="flex-1">
-                        <p className="text-sm font-medium">{activity.message}</p>
+                        <p className="text-sm font-normal">{activity.message}</p>
                         <p className="text-xs text-gray-500">{activity.time}</p>
                       </div>
                     </div>
@@ -225,7 +225,7 @@ export default function ParentDashboard() {
                 <div className="space-y-4">
                   {upcomingEvents.map((event, index) => (
                     <div key={index} className="border-l-4 border-blue-500 pl-4">
-                      <h4 className="font-medium text-sm">{event.title}</h4>
+                      <h4 className="font-normal text-sm">{event.title}</h4>
                       <p className="text-xs text-gray-500">
                         {new Date(event.date).toLocaleDateString()} at {event.time}
                       </p>
@@ -244,28 +244,28 @@ export default function ParentDashboard() {
             <Card className="hover:shadow-md transition-shadow cursor-pointer">
               <CardContent className="p-4 text-center">
                 <Eye className="w-8 h-8 mx-auto mb-2 text-blue-600" />
-                <h3 className="font-medium">View Attendance</h3>
+                <h3 className="font-normal">View Attendance</h3>
                 <p className="text-sm text-gray-500">Check daily attendance</p>
               </CardContent>
             </Card>
             <Card className="hover:shadow-md transition-shadow cursor-pointer">
               <CardContent className="p-4 text-center">
                 <BookOpen className="w-8 h-8 mx-auto mb-2 text-green-600" />
-                <h3 className="font-medium">Academic Reports</h3>
+                <h3 className="font-normal">Academic Reports</h3>
                 <p className="text-sm text-gray-500">View grades and progress</p>
               </CardContent>
             </Card>
             <Card className="hover:shadow-md transition-shadow cursor-pointer">
               <CardContent className="p-4 text-center">
                 <DollarSign className="w-8 h-8 mx-auto mb-2 text-purple-600" />
-                <h3 className="font-medium">Fee Management</h3>
+                <h3 className="font-normal">Fee Management</h3>
                 <p className="text-sm text-gray-500">Pay fees and view history</p>
               </CardContent>
             </Card>
             <Card className="hover:shadow-md transition-shadow cursor-pointer">
               <CardContent className="p-4 text-center">
                 <Download className="w-8 h-8 mx-auto mb-2 text-orange-600" />
-                <h3 className="font-medium">Download Reports</h3>
+                <h3 className="font-normal">Download Reports</h3>
                 <p className="text-sm text-gray-500">Get progress reports</p>
               </CardContent>
             </Card>

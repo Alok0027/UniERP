@@ -46,14 +46,14 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({
                 {item.href && !item.current ? (
                   <a
                     href={item.href}
-                    className="text-muted-foreground hover:text-foreground text-sm font-medium"
+                    className="text-muted-foreground hover:text-foreground text-sm font-normal"
                   >
                     {item.label}
                   </a>
                 ) : (
                   <span
                     className={cn(
-                      'text-sm font-medium',
+                      'text-sm font-normal',
                       item.current ? 'text-foreground' : 'text-muted-foreground'
                     )}
                   >

@@ -206,7 +206,7 @@ export function VisitorManagement({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Visitor Management</h2>
+          <h2 className="text-2xl font-medium">Visitor Management</h2>
           <p className="text-gray-600">Track and manage hostel visitors and entry requests</p>
         </div>
         <Dialog open={isCheckInDialogOpen} onOpenChange={setIsCheckInDialogOpen}>
@@ -223,7 +223,7 @@ export function VisitorManagement({
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Visitor Name *</label>
+                  <label className="text-sm font-normal">Visitor Name *</label>
                   <Input
                     value={newVisitor.name}
                     onChange={(e) => setNewVisitor(prev => ({ ...prev, name: e.target.value }))}
@@ -231,7 +231,7 @@ export function VisitorManagement({
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Phone Number *</label>
+                  <label className="text-sm font-normal">Phone Number *</label>
                   <Input
                     value={newVisitor.phone}
                     onChange={(e) => setNewVisitor(prev => ({ ...prev, phone: e.target.value }))}
@@ -242,7 +242,7 @@ export function VisitorManagement({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium">ID Type *</label>
+                  <label className="text-sm font-normal">ID Type *</label>
                   <Select value={newVisitor.idType} onValueChange={(value: any) => 
                     setNewVisitor(prev => ({ ...prev, idType: value }))}>
                     <SelectTrigger>
@@ -257,7 +257,7 @@ export function VisitorManagement({
                   </Select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium">ID Number *</label>
+                  <label className="text-sm font-normal">ID Number *</label>
                   <Input
                     value={newVisitor.idNumber}
                     onChange={(e) => setNewVisitor(prev => ({ ...prev, idNumber: e.target.value }))}
@@ -268,7 +268,7 @@ export function VisitorManagement({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Student to Meet</label>
+                  <label className="text-sm font-normal">Student to Meet</label>
                   <Input
                     value={newVisitor.studentToMeet}
                     onChange={(e) => setNewVisitor(prev => ({ ...prev, studentToMeet: e.target.value }))}
@@ -276,7 +276,7 @@ export function VisitorManagement({
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Room Number</label>
+                  <label className="text-sm font-normal">Room Number</label>
                   <Input
                     value={newVisitor.studentRoom}
                     onChange={(e) => setNewVisitor(prev => ({ ...prev, studentRoom: e.target.value }))}
@@ -286,7 +286,7 @@ export function VisitorManagement({
               </div>
 
               <div>
-                <label className="text-sm font-medium">Purpose of Visit</label>
+                <label className="text-sm font-normal">Purpose of Visit</label>
                 <Textarea
                   value={newVisitor.purpose}
                   onChange={(e) => setNewVisitor(prev => ({ ...prev, purpose: e.target.value }))}
@@ -297,7 +297,7 @@ export function VisitorManagement({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Vehicle Number (Optional)</label>
+                  <label className="text-sm font-normal">Vehicle Number (Optional)</label>
                   <Input
                     value={newVisitor.vehicleNumber}
                     onChange={(e) => setNewVisitor(prev => ({ ...prev, vehicleNumber: e.target.value }))}
@@ -305,7 +305,7 @@ export function VisitorManagement({
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Emergency Contact (Optional)</label>
+                  <label className="text-sm font-normal">Emergency Contact (Optional)</label>
                   <Input
                     value={newVisitor.emergencyContact}
                     onChange={(e) => setNewVisitor(prev => ({ ...prev, emergencyContact: e.target.value }))}
@@ -333,8 +333,8 @@ export function VisitorManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Current Visitors</p>
-                <p className="text-2xl font-bold text-blue-600">{statistics.currentVisitors}</p>
+                <p className="text-sm font-normal text-gray-600">Current Visitors</p>
+                <p className="text-2xl font-medium text-blue-600">{statistics.currentVisitors}</p>
               </div>
               <UserCheck className="h-8 w-8 text-blue-600" />
             </div>
@@ -344,8 +344,8 @@ export function VisitorManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Today's Visitors</p>
-                <p className="text-2xl font-bold">{statistics.todayVisitors}</p>
+                <p className="text-sm font-normal text-gray-600">Today's Visitors</p>
+                <p className="text-2xl font-medium">{statistics.todayVisitors}</p>
               </div>
               <Clock className="h-8 w-8 text-green-600" />
             </div>
@@ -355,8 +355,8 @@ export function VisitorManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Pending Requests</p>
-                <p className="text-2xl font-bold text-yellow-600">{statistics.pendingRequests}</p>
+                <p className="text-sm font-normal text-gray-600">Pending Requests</p>
+                <p className="text-2xl font-medium text-yellow-600">{statistics.pendingRequests}</p>
               </div>
               <AlertTriangle className="h-8 w-8 text-yellow-600" />
             </div>
@@ -366,8 +366,8 @@ export function VisitorManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Visitors</p>
-                <p className="text-2xl font-bold">{statistics.totalVisitors}</p>
+                <p className="text-sm font-normal text-gray-600">Total Visitors</p>
+                <p className="text-2xl font-medium">{statistics.totalVisitors}</p>
               </div>
               <Shield className="h-8 w-8 text-purple-600" />
             </div>
@@ -422,37 +422,37 @@ export function VisitorManagement({
                   
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600 mb-3">
                     <div>
-                      <p className="font-medium">Contact</p>
+                      <p className="font-normal">Contact</p>
                       <p>{visitor.phone}</p>
                     </div>
                     <div>
-                      <p className="font-medium">ID</p>
+                      <p className="font-normal">ID</p>
                       <p>{visitor.idType.toUpperCase()}: {visitor.idNumber}</p>
                     </div>
                     <div>
-                      <p className="font-medium">Meeting</p>
+                      <p className="font-normal">Meeting</p>
                       <p>{visitor.studentToMeet} ({visitor.studentRoom})</p>
                     </div>
                     <div>
-                      <p className="font-medium">Entry Time</p>
+                      <p className="font-normal">Entry Time</p>
                       <p>{visitor.entryTime.toLocaleString()}</p>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                     <div>
-                      <p className="font-medium text-gray-700">Purpose</p>
+                      <p className="font-normal text-gray-700">Purpose</p>
                       <p className="text-gray-600">{visitor.purpose}</p>
                     </div>
                     {visitor.vehicleNumber && (
                       <div>
-                        <p className="font-medium text-gray-700">Vehicle</p>
+                        <p className="font-normal text-gray-700">Vehicle</p>
                         <p className="text-gray-600">{visitor.vehicleNumber}</p>
                       </div>
                     )}
                     {visitor.exitTime && (
                       <div>
-                        <p className="font-medium text-gray-700">Exit Time</p>
+                        <p className="font-normal text-gray-700">Exit Time</p>
                         <p className="text-gray-600">{visitor.exitTime.toLocaleString()}</p>
                       </div>
                     )}
@@ -479,7 +479,7 @@ export function VisitorManagement({
         <Card>
           <CardContent className="text-center py-12">
             <UserCheck className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No visitors found</h3>
+            <h3 className="text-lg font-normal text-gray-900 mb-2">No visitors found</h3>
             <p className="text-gray-500">No visitors match your current filters.</p>
           </CardContent>
         </Card>
@@ -496,7 +496,7 @@ export function VisitorManagement({
               {requestData.filter(r => r.status === 'pending').map((request) => (
                 <div key={request.id} className="flex items-center justify-between p-4 border rounded-lg">
                   <div className="flex-1">
-                    <h4 className="font-medium">{request.visitorName}</h4>
+                    <h4 className="font-normal">{request.visitorName}</h4>
                     <p className="text-sm text-gray-600">
                       Wants to visit {request.studentName} ({request.studentRoom})
                     </p>

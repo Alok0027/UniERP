@@ -179,7 +179,7 @@ export function ParentTracking({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Track Your Child</h2>
+          <h2 className="text-2xl font-medium">Track Your Child</h2>
           <p className="text-gray-600">Real-time location and transport updates</p>
         </div>
         <div className="flex items-center gap-2">
@@ -213,16 +213,16 @@ export function ParentTracking({
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Route:</span>
-                    <span className="font-medium">{student.routeName}</span>
+                    <span className="font-normal">{student.routeName}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Pickup Stop:</span>
-                    <span className="font-medium">{student.pickupStop}</span>
+                    <span className="font-normal">{student.pickupStop}</span>
                   </div>
                   {student.boardingStatus === 'boarded' && student.currentLocation && (
                     <div className="flex justify-between">
                       <span className="text-gray-600">Current Location:</span>
-                      <span className="font-medium">{student.currentLocation.address}</span>
+                      <span className="font-normal">{student.currentLocation.address}</span>
                     </div>
                   )}
                 </div>
@@ -232,7 +232,7 @@ export function ParentTracking({
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <MapPin className="h-4 w-4 text-blue-600" />
-                        <span className="text-sm font-medium text-blue-800">En Route</span>
+                        <span className="text-sm font-normal text-blue-800">En Route</span>
                       </div>
                       <span className="text-sm text-blue-600">
                         ETA: {estimatedArrival(student).toLocaleTimeString('en-US', { 
@@ -253,7 +253,7 @@ export function ParentTracking({
                   <div className="p-3 bg-gray-50 rounded-lg">
                     <div className="flex items-center gap-2">
                       <Clock className="h-4 w-4 text-gray-600" />
-                      <span className="text-sm font-medium text-gray-700">Waiting for pickup</span>
+                      <span className="text-sm font-normal text-gray-700">Waiting for pickup</span>
                     </div>
                     <p className="text-xs text-gray-600 mt-1">
                       Expected pickup: {estimatedArrival(student).toLocaleTimeString('en-US', { 
@@ -268,7 +268,7 @@ export function ParentTracking({
                   <div className="p-3 bg-green-50 rounded-lg">
                     <div className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span className="text-sm font-medium text-green-800">Safely dropped</span>
+                      <span className="text-sm font-normal text-green-800">Safely dropped</span>
                     </div>
                     <p className="text-xs text-green-600 mt-1">
                       Dropped at: {student.dropStop}
@@ -332,22 +332,22 @@ export function ParentTracking({
             <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
               <div>
                 <p className="text-gray-600">Current Speed:</p>
-                <p className="font-medium">35 km/h</p>
+                <p className="font-normal">35 km/h</p>
               </div>
               <div>
                 <p className="text-gray-600">Next Stop:</p>
-                <p className="font-medium">BTM Layout</p>
+                <p className="font-normal">BTM Layout</p>
               </div>
               <div>
                 <p className="text-gray-600">ETA:</p>
-                <p className="font-medium">{estimatedArrival(selectedStudent).toLocaleTimeString('en-US', { 
+                <p className="font-normal">{estimatedArrival(selectedStudent).toLocaleTimeString('en-US', { 
                   hour: '2-digit', 
                   minute: '2-digit' 
                 })}</p>
               </div>
               <div>
                 <p className="text-gray-600">Distance:</p>
-                <p className="font-medium">2.5 km</p>
+                <p className="font-normal">2.5 km</p>
               </div>
             </div>
           </CardContent>
@@ -373,7 +373,7 @@ export function ParentTracking({
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <p className="text-sm font-medium">{student?.name}</p>
+                      <p className="text-sm font-normal">{student?.name}</p>
                       <span className="text-xs text-gray-500">
                         {notification.timestamp.toLocaleTimeString('en-US', { 
                           hour: '2-digit', 
@@ -402,7 +402,7 @@ export function ParentTracking({
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-3">
-                <h4 className="font-medium">Alert Types</h4>
+                <h4 className="font-normal">Alert Types</h4>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <label className="text-sm">Pickup Alerts</label>
@@ -444,7 +444,7 @@ export function ParentTracking({
               </div>
               
               <div className="space-y-3">
-                <h4 className="font-medium">Delivery Method</h4>
+                <h4 className="font-normal">Delivery Method</h4>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <label className="text-sm">SMS Notifications</label>

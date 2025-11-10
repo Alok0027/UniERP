@@ -160,7 +160,7 @@ export function OnlineProctoring({
               <Badge variant={isRecording ? "default" : "destructive"}>
                 {isRecording ? "Recording" : "Not Recording"}
               </Badge>
-              <div className="text-lg font-mono font-bold">
+              <div className="text-lg font-mono font-medium">
                 {formatTime(timeRemaining)}
               </div>
             </div>
@@ -206,11 +206,11 @@ export function OnlineProctoring({
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center p-3 bg-gray-50 rounded-lg">
-                  <div className="text-2xl font-bold text-blue-600">{violations.length}</div>
+                  <div className="text-2xl font-medium text-blue-600">{violations.length}</div>
                   <div className="text-sm text-gray-600">Total Violations</div>
                 </div>
                 <div className="text-center p-3 bg-gray-50 rounded-lg">
-                  <div className="text-2xl font-bold text-orange-600">{tabSwitches}</div>
+                  <div className="text-2xl font-medium text-orange-600">{tabSwitches}</div>
                   <div className="text-sm text-gray-600">Tab Switches</div>
                 </div>
               </div>

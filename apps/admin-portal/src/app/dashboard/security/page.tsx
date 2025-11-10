@@ -186,7 +186,7 @@ export default function SecurityManagementPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Security Management</h1>
+          <h1 className="text-3xl font-medium">Security Management</h1>
           <p className="text-muted-foreground">
             Monitor security incidents, audit logs, and system access
           </p>
@@ -213,10 +213,10 @@ export default function SecurityManagementPage() {
                   <stat.icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-500">
+                  <p className="text-sm font-normal text-gray-500">
                     {stat.title}
                   </p>
-                  <p className="text-2xl font-bold">{stat.value}</p>
+                  <p className="text-2xl font-medium">{stat.value}</p>
                 </div>
               </div>
             </CardContent>
@@ -231,7 +231,7 @@ export default function SecurityManagementPage() {
             <div className="flex items-center">
               <AlertTriangle className="h-5 w-5 text-red-600 mr-3" />
               <div>
-                <h3 className="font-medium text-red-800">Critical Security Alert</h3>
+                <h3 className="font-normal text-red-800">Critical Security Alert</h3>
                 <p className="text-sm text-red-700">
                   {incidents.filter(i => i.severity === 'CRITICAL' && i.status !== 'RESOLVED').length} critical security incident(s) require immediate attention.
                 </p>
@@ -268,7 +268,7 @@ export default function SecurityManagementPage() {
                         'bg-green-500'
                       }`}></div>
                       <div>
-                        <h4 className="font-medium text-sm">{incident.type.replace('_', ' ')}</h4>
+                        <h4 className="font-normal text-sm">{incident.type.replace('_', ' ')}</h4>
                         <p className="text-xs text-gray-500">{incident.description}</p>
                         <p className="text-xs text-gray-400">
                           {new Date(incident.createdAt).toLocaleDateString()}
@@ -314,7 +314,7 @@ export default function SecurityManagementPage() {
                         <Activity className="w-4 h-4 text-blue-600" />
                       </div>
                       <div>
-                        <h4 className="font-medium text-sm">{log.action}</h4>
+                        <h4 className="font-normal text-sm">{log.action}</h4>
                         <p className="text-xs text-gray-500">
                           {log.resource} • User: {log.userId}
                         </p>
@@ -345,7 +345,7 @@ export default function SecurityManagementPage() {
           </CardHeader>
           <CardContent>
             <div className="text-center">
-              <div className="text-4xl font-bold text-green-600 mb-2">87%</div>
+              <div className="text-4xl font-medium text-green-600 mb-2">87%</div>
               <p className="text-sm text-gray-500 mb-4">Security Score</p>
               <div className="w-full bg-gray-200 rounded-full h-3">
                 <div className="bg-green-500 h-3 rounded-full" style={{ width: '87%' }}></div>
@@ -382,21 +382,21 @@ export default function SecurityManagementPage() {
             <div className="space-y-3">
               <div className="flex justify-between items-center p-2 border-b">
                 <span className="text-sm">Admin Users</span>
-                <span className="font-medium">12</span>
+                <span className="font-normal">12</span>
               </div>
               <div className="flex justify-between items-center p-2 border-b">
                 <span className="text-sm">Faculty</span>
-                <span className="font-medium">45</span>
+                <span className="font-normal">45</span>
               </div>
               <div className="flex justify-between items-center p-2 border-b">
                 <span className="text-sm">Students</span>
-                <span className="font-medium">234</span>
+                <span className="font-normal">234</span>
               </div>
               <div className="flex justify-between items-center p-2 border-b">
                 <span className="text-sm">Parents</span>
-                <span className="font-medium">67</span>
+                <span className="font-normal">67</span>
               </div>
-              <div className="flex justify-between items-center p-2 font-medium">
+              <div className="flex justify-between items-center p-2 font-normal">
                 <span className="text-sm">Total Active</span>
                 <span>358</span>
               </div>
@@ -424,7 +424,7 @@ export default function SecurityManagementPage() {
               ].map((item, index) => (
                 <div key={index} className="flex items-center justify-between p-2">
                   <div>
-                    <span className="text-sm font-medium">{item.policy}</span>
+                    <span className="text-sm font-normal">{item.policy}</span>
                     <p className="text-xs text-gray-500">{item.compliance}% compliance</p>
                   </div>
                   <span className={`px-2 py-1 text-xs rounded-full ${
@@ -454,7 +454,7 @@ export default function SecurityManagementPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`py-2 px-1 border-b-2 font-medium text-sm ${
+              className={`py-2 px-1 border-b-2 font-normal text-sm ${
                 activeTab === tab.id
                   ? 'border-primary text-primary'
                   : 'border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground'
@@ -527,21 +527,21 @@ export default function SecurityManagementPage() {
                     <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
                     <span className="text-sm">System Status</span>
                   </div>
-                  <span className="text-sm font-medium text-green-600">Secure</span>
+                  <span className="text-sm font-normal text-green-600">Secure</span>
                 </div>
                 <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
                   <div className="flex items-center space-x-2">
                     <div className="w-2 h-2 bg-yellow-500 rounded-full animate-pulse"></div>
                     <span className="text-sm">Failed Login Attempts</span>
                   </div>
-                  <span className="text-sm font-medium text-yellow-600">3 in last hour</span>
+                  <span className="text-sm font-normal text-yellow-600">3 in last hour</span>
                 </div>
                 <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
                   <div className="flex items-center space-x-2">
                     <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
                     <span className="text-sm">Active Monitoring</span>
                   </div>
-                  <span className="text-sm font-medium text-blue-600">24/7</span>
+                  <span className="text-sm font-normal text-blue-600">24/7</span>
                 </div>
               </div>
             </CardContent>

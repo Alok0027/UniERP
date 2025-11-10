@@ -157,7 +157,7 @@ export function EBookIntegration({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">E-Book Library</h2>
+          <h2 className="text-2xl font-medium">E-Book Library</h2>
           <p className="text-gray-600">Digital collection and online resources</p>
         </div>
         <div className="flex gap-2">
@@ -178,8 +178,8 @@ export function EBookIntegration({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total E-Books</p>
-                <p className="text-2xl font-bold">{books.length}</p>
+                <p className="text-sm font-normal text-gray-600">Total E-Books</p>
+                <p className="text-2xl font-medium">{books.length}</p>
               </div>
               <BookOpen className="h-8 w-8 text-blue-600" />
             </div>
@@ -189,8 +189,8 @@ export function EBookIntegration({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Size</p>
-                <p className="text-2xl font-bold">{totalSize.toFixed(1)} GB</p>
+                <p className="text-sm font-normal text-gray-600">Total Size</p>
+                <p className="text-2xl font-medium">{totalSize.toFixed(1)} GB</p>
               </div>
               <Download className="h-8 w-8 text-green-600" />
             </div>
@@ -200,8 +200,8 @@ export function EBookIntegration({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Downloads</p>
-                <p className="text-2xl font-bold">{totalDownloads.toLocaleString()}</p>
+                <p className="text-sm font-normal text-gray-600">Downloads</p>
+                <p className="text-2xl font-medium">{totalDownloads.toLocaleString()}</p>
               </div>
               <Users className="h-8 w-8 text-purple-600" />
             </div>
@@ -211,8 +211,8 @@ export function EBookIntegration({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Rating</p>
-                <p className="text-2xl font-bold">
+                <p className="text-sm font-normal text-gray-600">Avg Rating</p>
+                <p className="text-2xl font-medium">
                   {books.length > 0 ? (books.reduce((acc, book) => acc + book.rating, 0) / books.length).toFixed(1) : '0.0'}
                 </p>
               </div>
@@ -406,7 +406,7 @@ export function EBookIntegration({
         <Card>
           <CardContent className="text-center py-12">
             <BookOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No e-books found</h3>
+            <h3 className="text-lg font-normal text-gray-900 mb-2">No e-books found</h3>
             <p className="text-gray-500">Try adjusting your search or filters.</p>
           </CardContent>
         </Card>

@@ -129,7 +129,7 @@ export default function PWATestPage() {
       <div className="pt-16 pb-20 px-4 space-y-6">
         {/* PWA Status Section */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-bold mb-4">PWA Status</h2>
+          <h2 className="text-xl font-medium mb-4">PWA Status</h2>
           <PWAStatusIndicator className="mb-4" />
           
           <div className="grid grid-cols-2 gap-4 text-sm">
@@ -164,7 +164,7 @@ export default function PWATestPage() {
 
         {/* Action Buttons */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-bold mb-4">Test PWA Features</h2>
+          <h2 className="text-xl font-medium mb-4">Test PWA Features</h2>
           <div className="space-y-3">
             {pwa.isInstallable && (
               <TouchButton
@@ -205,7 +205,7 @@ export default function PWATestPage() {
 
         {/* Mobile Components Demo */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-bold mb-4">Mobile Components</h2>
+          <h2 className="text-xl font-medium mb-4">Mobile Components</h2>
           
           <div className="space-y-4">
             <TouchInput
@@ -255,7 +255,7 @@ export default function PWATestPage() {
 
         {/* Notification Center */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-bold mb-4">Notification Center</h2>
+          <h2 className="text-xl font-medium mb-4">Notification Center</h2>
           <NotificationCenter />
         </div>
       </div>

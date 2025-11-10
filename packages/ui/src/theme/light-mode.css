@@ -1,0 +1,186 @@
+/* Light Mode Theme Configuration for ERP System */
+/* Accent: #2563EB (blue-600), Background: #FFFFFF (white), Text: #4B5563 (gray-600) */
+
+:root {
+  /* Core Light Mode Colors */
+  --color-primary: #2563EB;        /* Blue-600 - Main accent color */
+  --color-background: #FFFFFF;     /* Pure white background */
+  --color-text: #4B5563;          /* Gray-600 - Main text color */
+  
+  /* Extended Color Palette */
+  --color-primary-50: #EFF6FF;    /* Very light blue */
+  --color-primary-100: #DBEAFE;   /* Light blue */
+  --color-primary-200: #BFDBFE;   /* Medium light blue */
+  --color-primary-300: #93C5FD;   /* Medium blue */
+  --color-primary-400: #60A5FA;   /* Medium dark blue */
+  --color-primary-500: #3B82F6;   /* Standard blue */
+  --color-primary-600: #2563EB;   /* Main accent blue */
+  --color-primary-700: #1D4ED8;   /* Dark blue */
+  --color-primary-800: #1E40AF;   /* Darker blue */
+  --color-primary-900: #1E3A8A;   /* Very dark blue */
+  
+  /* Neutral Colors */
+  --color-white: #FFFFFF;          /* Pure white */
+  --color-gray-50: #F9FAFB;       /* Surface color */
+  --color-gray-100: #F3F4F6;      /* Very light gray */
+  --color-gray-200: #E5E7EB;      /* Border color */
+  --color-gray-300: #D1D5DB;      /* Light border */
+  --color-gray-400: #9CA3AF;      /* Medium gray */
+  --color-gray-500: #6B7280;      /* Light text */
+  --color-gray-600: #4B5563;      /* Main text color */
+  --color-gray-700: #374151;      /* Dark text */
+  --color-gray-800: #1F2937;      /* Very dark text */
+  --color-gray-900: #111827;      /* Near black */
+  
+  /* Status Colors */
+  --color-success: #22C55E;       /* Green-500 */
+  --color-success-light: #F0FDF4; /* Green-50 */
+  --color-warning: #F59E0B;       /* Yellow-500 */
+  --color-warning-light: #FFFBEB; /* Yellow-50 */
+  --color-error: #EF4444;         /* Red-500 */
+  --color-error-light: #FEF2F2;   /* Red-50 */
+  --color-info: #3B82F6;          /* Blue-500 */
+  --color-info-light: #EFF6FF;    /* Blue-50 */
+  
+  /* UI Component Colors */
+  --color-surface: #F9FAFB;       /* Card/surface background */
+  --color-border: #E5E7EB;        /* Default borders */
+  --color-border-light: #F3F4F6;  /* Light borders */
+  --color-shadow: rgba(0, 0, 0, 0.1); /* Subtle shadows */
+  
+  /* Text Hierarchy */
+  --color-text-primary: #4B5563;  /* Main text - Gray-600 */
+  --color-text-secondary: #6B7280; /* Secondary text - Gray-500 */
+  --color-text-muted: #9CA3AF;    /* Muted text - Gray-400 */
+  --color-text-inverse: #FFFFFF;  /* White text on dark backgrounds */
+  
+  /* Interactive Elements */
+  --color-button-primary: #2563EB;        /* Primary button background */
+  --color-button-primary-hover: #1D4ED8;  /* Primary button hover */
+  --color-button-secondary: #F3F4F6;      /* Secondary button background */
+  --color-button-secondary-hover: #E5E7EB; /* Secondary button hover */
+  
+  /* Focus States */
+  --color-focus-ring: #2563EB;    /* Focus ring color */
+  --color-focus-ring-opacity: 0.5; /* Focus ring opacity */
+  
+  /* Portal-specific Accent Variations */
+  --color-admin-accent: #2563EB;   /* Admin portal - Blue-600 */
+  --color-faculty-accent: #1D4ED8; /* Faculty portal - Blue-700 */
+  --color-student-accent: #3B82F6; /* Student portal - Blue-500 */
+  --color-parent-accent: #1E40AF;  /* Parent portal - Blue-800 */
+}
+
+/* Utility Classes for Light Mode */
+.light-mode {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+
+.bg-primary { background-color: var(--color-primary); }
+.bg-surface { background-color: var(--color-surface); }
+.bg-white { background-color: var(--color-white); }
+
+.border-default { border-color: var(--color-border); }
+.border-light { border-color: var(--color-border-light); }
+
+/* Portal-specific Classes */
+.admin-theme { --accent-color: var(--color-admin-accent); }
+.faculty-theme { --accent-color: var(--color-faculty-accent); }
+.student-theme { --accent-color: var(--color-student-accent); }
+.parent-theme { --accent-color: var(--color-parent-accent); }
+
+/* Button Variants */
+.btn-primary {
+  background-color: var(--color-button-primary);
+  color: var(--color-text-inverse);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-button-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-button-secondary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-button-secondary-hover);
+}
+
+/* Card Component */
+.card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px var(--color-shadow);
+  padding: 1.5rem;
+}
+
+.card-header {
+  border-bottom: 1px solid var(--color-border-light);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Form Elements */
+.input {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-text-primary);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-focus-ring);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, var(--color-focus-ring-opacity));
+}
+
+/* Status Indicators */
+.status-success {
+  background-color: var(--color-success-light);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.status-warning {
+  background-color: var(--color-warning-light);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning);
+}
+
+.status-error {
+  background-color: var(--color-error-light);
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+}
+
+.status-info {
+  background-color: var(--color-info-light);
+  color: var(--color-info);
+  border: 1px solid var(--color-info);
+}

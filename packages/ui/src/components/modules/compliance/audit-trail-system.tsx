@@ -275,7 +275,7 @@ export function AuditTrailSystem() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Audit Trail System</h2>
+          <h2 className="text-3xl font-medium tracking-tight">Audit Trail System</h2>
           <p className="text-muted-foreground">
             Comprehensive logging and security monitoring
           </p>
@@ -419,7 +419,7 @@ export function AuditTrailSystem() {
                           <div className="flex items-center">
                             <User className="mr-2 h-4 w-4" />
                             <div>
-                              <div className="font-medium">{log.userName}</div>
+                              <div className="font-normal">{log.userName}</div>
                               <div className="text-xs text-muted-foreground">{log.userId}</div>
                             </div>
                           </div>
@@ -434,7 +434,7 @@ export function AuditTrailSystem() {
                           <div className="flex items-center">
                             <Database className="mr-2 h-4 w-4" />
                             <div>
-                              <div className="font-medium">{log.resource}</div>
+                              <div className="font-normal">{log.resource}</div>
                               <div className="text-xs text-muted-foreground">{log.resourceId}</div>
                             </div>
                           </div>
@@ -501,15 +501,15 @@ export function AuditTrailSystem() {
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     {alert.userName && (
                       <div>
-                        <span className="font-medium">User:</span> {alert.userName}
+                        <span className="font-normal">User:</span> {alert.userName}
                       </div>
                     )}
                     <div>
-                      <span className="font-medium">IP Address:</span> {alert.ipAddress}
+                      <span className="font-normal">IP Address:</span> {alert.ipAddress}
                     </div>
                     {alert.assignedTo && (
                       <div>
-                        <span className="font-medium">Assigned To:</span> {alert.assignedTo}
+                        <span className="font-normal">Assigned To:</span> {alert.assignedTo}
                       </div>
                     )}
                   </div>
@@ -550,15 +550,15 @@ export function AuditTrailSystem() {
                 <CardContent>
                   <div className="grid grid-cols-3 gap-4 text-sm">
                     <div>
-                      <span className="font-medium">Generated:</span><br />
+                      <span className="font-normal">Generated:</span><br />
                       {new Date(report.generatedDate).toLocaleString()}
                     </div>
                     <div>
-                      <span className="font-medium">Records:</span><br />
+                      <span className="font-normal">Records:</span><br />
                       {report.recordsCount.toLocaleString()}
                     </div>
                     <div>
-                      <span className="font-medium">File Size:</span><br />
+                      <span className="font-normal">File Size:</span><br />
                       {report.fileSize}
                     </div>
                   </div>
@@ -585,11 +585,11 @@ export function AuditTrailSystem() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Logs Today</CardTitle>
+                <CardTitle className="text-sm font-normal">Total Logs Today</CardTitle>
                 <Activity className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">1,234</div>
+                <div className="text-2xl font-medium">1,234</div>
                 <p className="text-xs text-muted-foreground">
                   +15% from yesterday
                 </p>
@@ -598,11 +598,11 @@ export function AuditTrailSystem() {
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Security Alerts</CardTitle>
+                <CardTitle className="text-sm font-normal">Security Alerts</CardTitle>
                 <AlertTriangle className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">23</div>
+                <div className="text-2xl font-medium">23</div>
                 <p className="text-xs text-muted-foreground">
                   3 critical, 8 high priority
                 </p>
@@ -611,11 +611,11 @@ export function AuditTrailSystem() {
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Failed Logins</CardTitle>
+                <CardTitle className="text-sm font-normal">Failed Logins</CardTitle>
                 <Lock className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">45</div>
+                <div className="text-2xl font-medium">45</div>
                 <p className="text-xs text-muted-foreground">
                   -12% from last week
                 </p>
@@ -624,11 +624,11 @@ export function AuditTrailSystem() {
 
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Data Access Events</CardTitle>
+                <CardTitle className="text-sm font-normal">Data Access Events</CardTitle>
                 <Database className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">892</div>
+                <div className="text-2xl font-medium">892</div>
                 <p className="text-xs text-muted-foreground">
                   Normal activity levels
                 </p>

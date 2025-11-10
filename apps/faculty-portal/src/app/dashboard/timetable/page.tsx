@@ -124,7 +124,7 @@ export default function FacultyTimetablePage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">My Timetable</h1>
+          <h1 className="text-3xl font-medium">My Timetable</h1>
           <p className="text-muted-foreground">
             Manage your class schedule and teaching assignments
           </p>
@@ -148,8 +148,8 @@ export default function FacultyTimetablePage() {
             <div className="flex items-center">
               <Calendar className="h-8 w-8 text-blue-600" />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Total Classes</p>
-                <p className="text-2xl font-bold">{weeklyStats.totalClasses}</p>
+                <p className="text-sm font-normal text-gray-500">Total Classes</p>
+                <p className="text-2xl font-medium">{weeklyStats.totalClasses}</p>
               </div>
             </div>
           </CardContent>
@@ -160,8 +160,8 @@ export default function FacultyTimetablePage() {
             <div className="flex items-center">
               <Users className="h-8 w-8 text-green-600" />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Sections</p>
-                <p className="text-2xl font-bold">{weeklyStats.sections}</p>
+                <p className="text-sm font-normal text-gray-500">Sections</p>
+                <p className="text-2xl font-medium">{weeklyStats.sections}</p>
               </div>
             </div>
           </CardContent>
@@ -172,8 +172,8 @@ export default function FacultyTimetablePage() {
             <div className="flex items-center">
               <Clock className="h-8 w-8 text-purple-600" />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Weekly Hours</p>
-                <p className="text-2xl font-bold">{weeklyStats.totalHours}</p>
+                <p className="text-sm font-normal text-gray-500">Weekly Hours</p>
+                <p className="text-2xl font-medium">{weeklyStats.totalHours}</p>
               </div>
             </div>
           </CardContent>
@@ -184,8 +184,8 @@ export default function FacultyTimetablePage() {
             <div className="flex items-center">
               <MapPin className="h-8 w-8 text-orange-600" />
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Subjects</p>
-                <p className="text-2xl font-bold">{weeklyStats.uniqueSubjects}</p>
+                <p className="text-sm font-normal text-gray-500">Subjects</p>
+                <p className="text-2xl font-medium">{weeklyStats.uniqueSubjects}</p>
               </div>
             </div>
           </CardContent>
@@ -199,7 +199,7 @@ export default function FacultyTimetablePage() {
             <div className="flex items-center">
               <Clock className="h-5 w-5 text-blue-600 mr-3" />
               <div>
-                <h3 className="font-medium text-blue-800">Next Class</h3>
+                <h3 className="font-normal text-blue-800">Next Class</h3>
                 <p className="text-sm text-blue-700">
                   {upcomingClass.subject.name} ({upcomingClass.subject.code}) - 
                   Semester {upcomingClass.semester} Section {upcomingClass.section} - 
@@ -252,9 +252,9 @@ export default function FacultyTimetablePage() {
             <table className="w-full border-collapse">
               <thead>
                 <tr>
-                  <th className="border p-2 bg-gray-50 text-left font-medium">Time</th>
+                  <th className="border p-2 bg-gray-50 text-left font-normal">Time</th>
                   {days.slice(1, 6).map(day => (
-                    <th key={day} className="border p-2 bg-gray-50 text-center font-medium min-w-[150px]">
+                    <th key={day} className="border p-2 bg-gray-50 text-center font-normal min-w-[150px]">
                       {day}
                     </th>
                   ))}
@@ -263,7 +263,7 @@ export default function FacultyTimetablePage() {
               <tbody>
                 {timeSlots.map(time => (
                   <tr key={time}>
-                    <td className="border p-2 font-medium bg-gray-50">{time}</td>
+                    <td className="border p-2 font-normal bg-gray-50">{time}</td>
                     {days.slice(1, 6).map((day, dayIndex) => {
                       const dayOfWeek = dayIndex + 1
                       const slot = timetableSlots.find(s => 
@@ -274,7 +274,7 @@ export default function FacultyTimetablePage() {
                         <td key={day} className="border p-1 h-20 align-top">
                           {slot && (
                             <div className="bg-blue-100 border border-blue-200 rounded p-2 h-full hover:bg-blue-200 transition-colors cursor-pointer">
-                              <div className="text-xs font-medium text-blue-800">
+                              <div className="text-xs font-normal text-blue-800">
                                 {slot.subject.code}
                               </div>
                               <div className="text-xs text-blue-600 mt-1">
@@ -319,7 +319,7 @@ export default function FacultyTimetablePage() {
                       <Clock className="w-6 h-6 text-blue-600" />
                     </div>
                     <div>
-                      <h4 className="font-medium">{slot.subject.name}</h4>
+                      <h4 className="font-normal">{slot.subject.name}</h4>
                       <p className="text-sm text-gray-500">
                         {slot.subject.code} • Semester {slot.semester} Section {slot.section}
                       </p>
@@ -362,7 +362,7 @@ export default function FacultyTimetablePage() {
               return (
                 <Card key={subjectCode} className="hover:shadow-md transition-shadow">
                   <CardContent className="p-4">
-                    <h4 className="font-medium">{subject.name}</h4>
+                    <h4 className="font-normal">{subject.name}</h4>
                     <p className="text-sm text-gray-500">{subject.code}</p>
                     <div className="mt-3 space-y-1 text-xs text-gray-400">
                       <p>Classes per week: {subjectSlots.length}</p>

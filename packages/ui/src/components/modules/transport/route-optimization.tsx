@@ -230,7 +230,7 @@ export function RouteOptimization({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Route Optimization</h2>
+          <h2 className="text-2xl font-medium">Route Optimization</h2>
           <p className="text-gray-600">AI-powered route planning and optimization</p>
         </div>
         <div className="flex gap-2">
@@ -247,7 +247,7 @@ export function RouteOptimization({
               </DialogHeader>
               <div className="space-y-6">
                 <div className="space-y-4">
-                  <h4 className="font-medium">Optimization Priorities</h4>
+                  <h4 className="font-normal">Optimization Priorities</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <label className="text-sm">Minimize Travel Time</label>
@@ -280,7 +280,7 @@ export function RouteOptimization({
                 </div>
 
                 <div className="space-y-4">
-                  <h4 className="font-medium">Constraints</h4>
+                  <h4 className="font-normal">Constraints</h4>
                   <div className="space-y-3">
                     <div>
                       <label className="text-sm">Max Detour Time (minutes)</label>
@@ -303,7 +303,7 @@ export function RouteOptimization({
                 </div>
 
                 <div className="space-y-4">
-                  <h4 className="font-medium">External Factors</h4>
+                  <h4 className="font-normal">External Factors</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <label className="text-sm">Consider Traffic Conditions</label>
@@ -345,8 +345,8 @@ export function RouteOptimization({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Routes</p>
-                <p className="text-2xl font-bold">{statistics.totalRoutes}</p>
+                <p className="text-sm font-normal text-gray-600">Total Routes</p>
+                <p className="text-2xl font-medium">{statistics.totalRoutes}</p>
               </div>
               <Route className="h-8 w-8 text-blue-600" />
             </div>
@@ -356,8 +356,8 @@ export function RouteOptimization({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Routes</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.activeRoutes}</p>
+                <p className="text-sm font-normal text-gray-600">Active Routes</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.activeRoutes}</p>
               </div>
               <Play className="h-8 w-8 text-green-600" />
             </div>
@@ -367,8 +367,8 @@ export function RouteOptimization({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Efficiency</p>
-                <p className={`text-2xl font-bold ${getEfficiencyColor(statistics.avgEfficiency)}`}>
+                <p className="text-sm font-normal text-gray-600">Avg Efficiency</p>
+                <p className={`text-2xl font-medium ${getEfficiencyColor(statistics.avgEfficiency)}`}>
                   {statistics.avgEfficiency.toFixed(0)}%
                 </p>
               </div>
@@ -380,8 +380,8 @@ export function RouteOptimization({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Monthly Savings</p>
-                <p className="text-2xl font-bold text-green-600">₹{statistics.totalSavings.toFixed(0)}</p>
+                <p className="text-sm font-normal text-gray-600">Monthly Savings</p>
+                <p className="text-2xl font-medium text-green-600">₹{statistics.totalSavings.toFixed(0)}</p>
               </div>
               <Fuel className="h-8 w-8 text-green-600" />
             </div>
@@ -395,7 +395,7 @@ export function RouteOptimization({
           <CardContent className="pt-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Optimizing Route...</span>
+                <span className="text-sm font-normal">Optimizing Route...</span>
                 <span className="text-sm text-gray-500">{optimizationProgress}%</span>
               </div>
               <div className="w-full bg-gray-200 rounded-full h-2">
@@ -434,21 +434,21 @@ export function RouteOptimization({
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span className="text-gray-600">Distance:</span>
-                      <span className="font-medium">{route.totalDistance} km</span>
+                      <span className="font-normal">{route.totalDistance} km</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600">Time:</span>
-                      <span className="font-medium">{route.totalTime} min</span>
+                      <span className="font-normal">{route.totalTime} min</span>
                     </div>
                   </div>
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span className="text-gray-600">Fuel:</span>
-                      <span className="font-medium">{route.fuelConsumption}L</span>
+                      <span className="font-normal">{route.fuelConsumption}L</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600">Efficiency:</span>
-                      <span className={`font-medium ${getEfficiencyColor(route.efficiency)}`}>
+                      <span className={`font-normal ${getEfficiencyColor(route.efficiency)}`}>
                         {route.efficiency}%
                       </span>
                     </div>
@@ -457,12 +457,12 @@ export function RouteOptimization({
 
                 {/* Stops Preview */}
                 <div>
-                  <h4 className="font-medium mb-2">Stops ({route.stops.length})</h4>
+                  <h4 className="font-normal mb-2">Stops ({route.stops.length})</h4>
                   <div className="space-y-2 max-h-32 overflow-y-auto">
                     {route.stops.map((stop, index) => (
                       <div key={stop.id} className="flex items-center justify-between text-sm">
                         <div className="flex items-center gap-2">
-                          <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xs font-medium">
+                          <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xs font-normal">
                             {index + 1}
                           </span>
                           <span>{stop.name}</span>
@@ -522,45 +522,45 @@ export function RouteOptimization({
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="space-y-4">
-                <h4 className="font-medium">Performance Improvements</h4>
+                <h4 className="font-normal">Performance Improvements</h4>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-600">Distance Reduction</span>
-                    <span className="font-medium text-green-600">-15%</span>
+                    <span className="font-normal text-green-600">-15%</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-600">Time Savings</span>
-                    <span className="font-medium text-green-600">-10%</span>
+                    <span className="font-normal text-green-600">-10%</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-600">Fuel Savings</span>
-                    <span className="font-medium text-green-600">-20%</span>
+                    <span className="font-normal text-green-600">-20%</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-600">Cost Reduction</span>
-                    <span className="font-medium text-green-600">-15%</span>
+                    <span className="font-normal text-green-600">-15%</span>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <h4 className="font-medium">Optimized Metrics</h4>
+                <h4 className="font-normal">Optimized Metrics</h4>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-600">Total Distance</span>
-                    <span className="font-medium">{selectedRoute.totalDistance.toFixed(1)} km</span>
+                    <span className="font-normal">{selectedRoute.totalDistance.toFixed(1)} km</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-600">Total Time</span>
-                    <span className="font-medium">{selectedRoute.totalTime} min</span>
+                    <span className="font-normal">{selectedRoute.totalTime} min</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-600">Fuel Consumption</span>
-                    <span className="font-medium">{selectedRoute.fuelConsumption.toFixed(1)}L</span>
+                    <span className="font-normal">{selectedRoute.fuelConsumption.toFixed(1)}L</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-600">Efficiency Score</span>
-                    <span className={`font-medium ${getEfficiencyColor(selectedRoute.efficiency)}`}>
+                    <span className={`font-normal ${getEfficiencyColor(selectedRoute.efficiency)}`}>
                       {selectedRoute.efficiency}%
                     </span>
                   </div>
@@ -568,7 +568,7 @@ export function RouteOptimization({
               </div>
 
               <div className="space-y-4">
-                <h4 className="font-medium">Recommendations</h4>
+                <h4 className="font-normal">Recommendations</h4>
                 <div className="space-y-2 text-sm text-gray-600">
                   <p>• Combine stops at BTM Layout for better efficiency</p>
                   <p>• Adjust pickup time by 5 minutes to avoid traffic</p>

@@ -1,0 +1,883 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// AUTHENTICATION & USER MANAGEMENT
+// ============================================================================
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  username      String?   @unique
+  password      String
+  firstName     String
+  lastName      String
+  phone         String?
+  dateOfBirth   DateTime?
+  role          UserRole
+  status        UserStatus @default(ACTIVE)
+  lastLogin     DateTime?
+  loginAttempts Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Profile images
+  avatar        String?
+  
+  // Role-specific profiles
+  student       Student?
+  faculty       Faculty?
+  parent        Parent?
+  admin         Admin?
+  
+  // Relationships
+  auditLogs     AuditLog[]
+  sessions      Session[]
+  
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("sessions")
+}
+
+model AuditLog {
+  id          String      @id @default(cuid())
+  userId      String?
+  action      String
+  module      String
+  description String
+  ipAddress   String?
+  userAgent   String?
+  severity    LogSeverity @default(LOW)
+  metadata    Json?
+  createdAt   DateTime    @default(now())
+  
+  user        User?       @relation(fields: [userId], references: [id])
+  
+  @@map("audit_logs")
+}
+
+// ============================================================================
+// STUDENT MANAGEMENT
+// ============================================================================
+
+model Student {
+  id              String         @id @default(cuid())
+  userId          String         @unique
+  studentId       String         @unique
+  admissionNumber String?        @unique
+  admissionDate   DateTime
+  course          String
+  semester        String
+  section         String?
+  rollNumber      String?
+  category        StudentCategory
+  status          StudentStatus  @default(ACTIVE)
+  
+  // Academic Info
+  currentCGPA     Float?
+  totalCredits    Int            @default(0)
+  attendance      Float?
+  
+  // Address
+  address         Json?
+  
+  // Emergency Contact
+  emergencyContact Json?
+  
+  // Previous Education
+  previousEducation Json?
+  
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Relationships
+  enrollments     Enrollment[]
+  grades          Grade[]
+  attendanceRecords AttendanceRecord[]
+  feeRecords      FeeRecord[]
+  libraryIssues   LibraryIssue[]
+  examResults     ExamResult[]
+  applications    Application[]
+  
+  @@map("students")
+}
+
+model Faculty {
+  id            String        @id @default(cuid())
+  userId        String        @unique
+  facultyId     String        @unique
+  employeeId    String?       @unique
+  department    String
+  designation   String
+  qualification String
+  experience    Int
+  joiningDate   DateTime
+  salary        Float?
+  subjects      String[]
+  status        FacultyStatus @default(ACTIVE)
+  
+  // Additional Info
+  specialization String?
+  researchAreas  String[]
+  
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Relationships
+  courses       Course[]
+  assignments   Assignment[]
+  examinations  Examination[]
+  attendanceRecords AttendanceRecord[]
+  
+  @@map("faculty")
+}
+
+model Parent {
+  id         String      @id @default(cuid())
+  userId     String      @unique
+  occupation String?
+  income     Float?
+  
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Relationships - Parents can have multiple children
+  children   StudentParent[]
+  
+  @@map("parents")
+}
+
+model StudentParent {
+  id        String   @id @default(cuid())
+  studentId String
+  parentId  String
+  relationship String // Father, Mother, Guardian
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+  
+  student   Student  @relation(fields: [studentId], references: [id])
+  parent    Parent   @relation(fields: [parentId], references: [id])
+  
+  @@unique([studentId, parentId])
+  @@map("student_parents")
+}
+
+model Admin {
+  id          String    @id @default(cuid())
+  userId      String    @unique
+  adminId     String    @unique
+  department  String?
+  permissions String[]
+  
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("admins")
+}
+
+// ============================================================================
+// ACADEMIC MANAGEMENT
+// ============================================================================
+
+model Course {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  name          String
+  description   String?
+  credits       Int
+  semester      String
+  department    String
+  prerequisites String[]
+  maxStudents   Int
+  facultyId     String?
+  status        CourseStatus @default(ACTIVE)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  faculty       Faculty? @relation(fields: [facultyId], references: [id])
+  
+  // Relationships
+  enrollments   Enrollment[]
+  assignments   Assignment[]
+  examinations  Examination[]
+  
+  @@map("courses")
+}
+
+model Enrollment {
+  id          String           @id @default(cuid())
+  studentId   String
+  courseId    String
+  semester    String
+  academicYear String
+  status      EnrollmentStatus @default(ENROLLED)
+  enrolledAt  DateTime         @default(now())
+  
+  student     Student          @relation(fields: [studentId], references: [id])
+  course      Course           @relation(fields: [courseId], references: [id])
+  
+  @@unique([studentId, courseId, semester])
+  @@map("enrollments")
+}
+
+model Assignment {
+  id            String           @id @default(cuid())
+  title         String
+  description   String
+  courseId      String
+  facultyId     String
+  maxMarks      Int
+  dueDate       DateTime
+  status        AssignmentStatus @default(DRAFT)
+  attachments   String[]
+  instructions  String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  
+  course        Course           @relation(fields: [courseId], references: [id])
+  faculty       Faculty          @relation(fields: [facultyId], references: [id])
+  
+  // Relationships
+  submissions   AssignmentSubmission[]
+  
+  @@map("assignments")
+}
+
+model AssignmentSubmission {
+  id           String    @id @default(cuid())
+  assignmentId String
+  studentId    String
+  content      String?
+  attachments  String[]
+  submittedAt  DateTime  @default(now())
+  grade        Float?
+  feedback     String?
+  status       SubmissionStatus @default(SUBMITTED)
+  
+  assignment   Assignment @relation(fields: [assignmentId], references: [id])
+  student      Student    @relation(fields: [studentId], references: [id])
+  
+  @@unique([assignmentId, studentId])
+  @@map("assignment_submissions")
+}
+
+// ============================================================================
+// EXAMINATION MANAGEMENT
+// ============================================================================
+
+model Examination {
+  id            String      @id @default(cuid())
+  title         String
+  courseId      String
+  facultyId     String
+  examType      ExamType
+  date          DateTime
+  startTime     String
+  duration      Int         // in minutes
+  maxMarks      Int
+  totalQuestions Int
+  passingMarks  Int
+  venue         String?
+  instructions  String?
+  status        ExamStatus  @default(DRAFT)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  
+  course        Course      @relation(fields: [courseId], references: [id])
+  faculty       Faculty     @relation(fields: [facultyId], references: [id])
+  
+  // Relationships
+  results       ExamResult[]
+  
+  @@map("examinations")
+}
+
+model ExamResult {
+  id            String      @id @default(cuid())
+  examinationId String
+  studentId     String
+  marksObtained Float
+  grade         String?
+  percentage    Float?
+  status        ResultStatus @default(PUBLISHED)
+  feedback      String?
+  createdAt     DateTime    @default(now())
+  
+  examination   Examination @relation(fields: [examinationId], references: [id])
+  student       Student     @relation(fields: [studentId], references: [id])
+  
+  @@unique([examinationId, studentId])
+  @@map("exam_results")
+}
+
+model Grade {
+  id            String      @id @default(cuid())
+  studentId     String
+  courseId      String?
+  subject       String
+  assessmentType AssessmentType
+  title         String
+  maxMarks      Int
+  obtainedMarks Float
+  percentage    Float
+  grade         String
+  semester      String
+  academicYear  String
+  date          DateTime
+  feedback      String?
+  
+  student       Student     @relation(fields: [studentId], references: [id])
+  
+  @@map("grades")
+}
+
+// ============================================================================
+// ATTENDANCE MANAGEMENT
+// ============================================================================
+
+model AttendanceRecord {
+  id        String           @id @default(cuid())
+  studentId String
+  facultyId String?
+  courseId  String?
+  date      DateTime
+  status    AttendanceStatus
+  remarks   String?
+  createdAt DateTime         @default(now())
+  
+  student   Student          @relation(fields: [studentId], references: [id])
+  faculty   Faculty?         @relation(fields: [facultyId], references: [id])
+  
+  @@unique([studentId, date, courseId])
+  @@map("attendance_records")
+}
+
+// ============================================================================
+// FINANCE MANAGEMENT
+// ============================================================================
+
+model FeeStructure {
+  id           String    @id @default(cuid())
+  course       String
+  semester     String
+  academicYear String
+  feeType      String
+  amount       Float
+  dueDate      DateTime?
+  description  String?
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  
+  @@unique([course, semester, feeType, academicYear])
+  @@map("fee_structures")
+}
+
+model FeeRecord {
+  id            String        @id @default(cuid())
+  studentId     String
+  feeType       String
+  amount        Float
+  paidAmount    Float         @default(0)
+  dueDate       DateTime
+  status        FeeStatus     @default(PENDING)
+  academicYear  String
+  semester      String
+  lateFee       Float?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  
+  student       Student       @relation(fields: [studentId], references: [id])
+  
+  // Relationships
+  payments      FeePayment[]
+  
+  @@map("fee_records")
+}
+
+model FeePayment {
+  id            String        @id @default(cuid())
+  feeRecordId   String
+  amount        Float
+  paymentMethod String
+  transactionId String?       @unique
+  paymentDate   DateTime      @default(now())
+  status        PaymentStatus @default(COMPLETED)
+  reference     String?
+  
+  feeRecord     FeeRecord     @relation(fields: [feeRecordId], references: [id])
+  
+  @@map("fee_payments")
+}
+
+model Transaction {
+  id            String            @id @default(cuid())
+  type          TransactionType
+  category      String
+  description   String
+  amount        Float
+  date          DateTime
+  paymentMethod String?
+  reference     String?
+  status        TransactionStatus @default(COMPLETED)
+  approvedBy    String?
+  metadata      Json?
+  createdAt     DateTime          @default(now())
+  
+  @@map("transactions")
+}
+
+model Budget {
+  id              String       @id @default(cuid())
+  department      String
+  category        String
+  allocatedAmount Float
+  spentAmount     Float        @default(0)
+  fiscalYear      String
+  status          BudgetStatus @default(ACTIVE)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  
+  @@unique([department, category, fiscalYear])
+  @@map("budgets")
+}
+
+// ============================================================================
+// INVENTORY MANAGEMENT
+// ============================================================================
+
+model InventoryItem {
+  id              String        @id @default(cuid())
+  name            String
+  category        String
+  quantity        Int
+  minStockLevel   Int
+  unitPrice       Float
+  supplier        String?
+  location        String?
+  lastPurchaseDate DateTime?
+  status          InventoryStatus @default(IN_STOCK)
+  description     String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  
+  @@map("inventory_items")
+}
+
+// ============================================================================
+// LIBRARY MANAGEMENT
+// ============================================================================
+
+model Book {
+  id              String      @id @default(cuid())
+  isbn            String?     @unique
+  title           String
+  author          String
+  publisher       String?
+  publishYear     Int?
+  category        String
+  totalCopies     Int
+  availableCopies Int
+  location        String?
+  description     String?
+  status          BookStatus  @default(AVAILABLE)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  
+  // Relationships
+  issues          LibraryIssue[]
+  
+  @@map("books")
+}
+
+model LibraryIssue {
+  id          String      @id @default(cuid())
+  bookId      String
+  studentId   String
+  issueDate   DateTime    @default(now())
+  dueDate     DateTime
+  returnDate  DateTime?
+  status      IssueStatus @default(ISSUED)
+  fineAmount  Float?
+  remarks     String?
+  
+  book        Book        @relation(fields: [bookId], references: [id])
+  student     Student     @relation(fields: [studentId], references: [id])
+  
+  @@map("library_issues")
+}
+
+// ============================================================================
+// ADMISSION MANAGEMENT
+// ============================================================================
+
+model Application {
+  id              String            @id @default(cuid())
+  applicationNumber String          @unique
+  studentId       String?
+  firstName       String
+  lastName        String
+  email           String
+  phone           String
+  dateOfBirth     DateTime
+  course          String
+  category        StudentCategory
+  entranceExam    String?
+  rank            Int?
+  marks           Float?
+  status          ApplicationStatus @default(SUBMITTED)
+  submissionDate  DateTime          @default(now())
+  reviewDate      DateTime?
+  approvalDate    DateTime?
+  documents       Json?
+  feesPaid        Boolean           @default(false)
+  interviewDate   DateTime?
+  remarks         String?
+  
+  student         Student?          @relation(fields: [studentId], references: [id])
+  
+  @@map("applications")
+}
+
+// ============================================================================
+// ALUMNI MANAGEMENT
+// ============================================================================
+
+model Alumni {
+  id              String    @id @default(cuid())
+  studentId       String    @unique
+  graduationYear  Int
+  currentCompany  String?
+  designation     String?
+  location        String?
+  industry        String?
+  experience      Int?
+  salary          Float?
+  linkedinUrl     String?
+  achievements    String[]
+  mentorshipAvailable Boolean @default(false)
+  status          AlumniStatus @default(ACTIVE)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  student         Student   @relation(fields: [studentId], references: [id])
+  
+  // Relationships
+  donations       Donation[]
+  
+  @@map("alumni")
+}
+
+model Donation {
+  id          String        @id @default(cuid())
+  alumniId    String
+  amount      Float
+  purpose     String
+  date        DateTime      @default(now())
+  method      String?
+  status      DonationStatus @default(COMPLETED)
+  receipt     String?
+  
+  alumni      Alumni        @relation(fields: [alumniId], references: [id])
+  
+  @@map("donations")
+}
+
+// ============================================================================
+// COMPLIANCE & ACCREDITATION
+// ============================================================================
+
+model ComplianceReport {
+  id              String        @id @default(cuid())
+  title           String
+  type            ReportType
+  status          ReportStatus  @default(DRAFT)
+  dueDate         DateTime
+  submissionDate  DateTime?
+  approvalDate    DateTime?
+  assignedTo      String
+  description     String?
+  documents       String[]
+  score           Float?
+  feedback        String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  
+  @@map("compliance_reports")
+}
+
+model Accreditation {
+  id          String              @id @default(cuid())
+  body        AccreditationBody
+  grade       String
+  validFrom   DateTime
+  validUntil  DateTime
+  status      AccreditationStatus @default(ACTIVE)
+  nextReview  DateTime
+  criteria    Json?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  
+  @@map("accreditations")
+}
+
+// ============================================================================
+// CUSTOM MODULES
+// ============================================================================
+
+model CustomModule {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  description String?
+  category    String
+  version     String       @default("1.0.0")
+  status      ModuleStatus @default(DRAFT)
+  createdBy   String
+  fields      Json?
+  permissions String[]
+  workflows   Json?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  
+  @@map("custom_modules")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum UserRole {
+  ADMIN
+  FACULTY
+  STUDENT
+  PARENT
+  STAFF
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  LOCKED
+}
+
+enum LogSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum StudentCategory {
+  GENERAL
+  OBC
+  SC
+  ST
+  EWS
+}
+
+enum StudentStatus {
+  ACTIVE
+  INACTIVE
+  GRADUATED
+  DROPPED
+  SUSPENDED
+}
+
+enum FacultyStatus {
+  ACTIVE
+  INACTIVE
+  ON_LEAVE
+  RETIRED
+}
+
+enum CourseStatus {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum EnrollmentStatus {
+  ENROLLED
+  DROPPED
+  COMPLETED
+  TRANSFERRED
+}
+
+enum AssignmentStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  GRADED
+  LATE
+  MISSING
+}
+
+enum ExamType {
+  QUIZ
+  MIDTERM
+  FINAL
+  ASSIGNMENT
+  PROJECT
+}
+
+enum ExamStatus {
+  DRAFT
+  SCHEDULED
+  ONGOING
+  COMPLETED
+  CANCELLED
+}
+
+enum ResultStatus {
+  DRAFT
+  PUBLISHED
+  WITHHELD
+}
+
+enum AssessmentType {
+  ASSIGNMENT
+  QUIZ
+  MIDTERM
+  FINAL
+  PROJECT
+  LAB
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
+}
+
+enum FeeStatus {
+  PENDING
+  PARTIAL
+  PAID
+  OVERDUE
+  WAIVED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum BudgetStatus {
+  ACTIVE
+  EXCEEDED
+  COMPLETED
+  FROZEN
+}
+
+enum InventoryStatus {
+  IN_STOCK
+  LOW_STOCK
+  OUT_OF_STOCK
+  DISCONTINUED
+}
+
+enum BookStatus {
+  AVAILABLE
+  ISSUED
+  MAINTENANCE
+  LOST
+}
+
+enum IssueStatus {
+  ISSUED
+  RETURNED
+  OVERDUE
+  LOST
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  WAITLISTED
+  ADMITTED
+}
+
+enum AlumniStatus {
+  ACTIVE
+  INACTIVE
+  LOST_CONTACT
+}
+
+enum DonationStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum ReportType {
+  NAAC
+  UGC
+  AICTE
+  NBA
+  INTERNAL
+}
+
+enum ReportStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+  PENDING_REVIEW
+}
+
+enum AccreditationBody {
+  NAAC
+  NBA
+  UGC
+  AICTE
+}
+
+enum AccreditationStatus {
+  ACTIVE
+  EXPIRED
+  UNDER_REVIEW
+  SUSPENDED
+}
+
+enum ModuleStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}

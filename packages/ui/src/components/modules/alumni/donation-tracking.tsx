@@ -128,7 +128,7 @@ export function DonationTracking({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Donation Tracking</h2>
+          <h2 className="text-2xl font-medium">Donation Tracking</h2>
           <p className="text-gray-600">Manage fundraising campaigns and track donations</p>
         </div>
         <Button>
@@ -143,8 +143,8 @@ export function DonationTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Raised</p>
-                <p className="text-2xl font-bold">₹{statistics.totalRaised.toLocaleString()}</p>
+                <p className="text-sm font-normal text-gray-600">Total Raised</p>
+                <p className="text-2xl font-medium">₹{statistics.totalRaised.toLocaleString()}</p>
               </div>
               <DollarSign className="h-8 w-8 text-green-600" />
             </div>
@@ -154,8 +154,8 @@ export function DonationTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Donors</p>
-                <p className="text-2xl font-bold text-blue-600">{statistics.totalDonors}</p>
+                <p className="text-sm font-normal text-gray-600">Total Donors</p>
+                <p className="text-2xl font-medium text-blue-600">{statistics.totalDonors}</p>
               </div>
               <Users className="h-8 w-8 text-blue-600" />
             </div>
@@ -165,8 +165,8 @@ export function DonationTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Campaigns</p>
-                <p className="text-2xl font-bold text-purple-600">{statistics.activeCampaigns}</p>
+                <p className="text-sm font-normal text-gray-600">Active Campaigns</p>
+                <p className="text-2xl font-medium text-purple-600">{statistics.activeCampaigns}</p>
               </div>
               <Target className="h-8 w-8 text-purple-600" />
             </div>
@@ -176,8 +176,8 @@ export function DonationTracking({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Donation</p>
-                <p className="text-2xl font-bold">₹{statistics.avgDonation.toLocaleString()}</p>
+                <p className="text-sm font-normal text-gray-600">Avg Donation</p>
+                <p className="text-2xl font-medium">₹{statistics.avgDonation.toLocaleString()}</p>
               </div>
               <Heart className="h-8 w-8 text-red-600" />
             </div>
@@ -223,7 +223,7 @@ export function DonationTracking({
                 {campaignData.slice(0, 3).map((campaign) => (
                   <div key={campaign.id} className="space-y-2">
                     <div className="flex justify-between">
-                      <h4 className="font-medium">{campaign.name}</h4>
+                      <h4 className="font-normal">{campaign.name}</h4>
                       <span className="text-sm text-gray-600">
                         {((campaign.raisedAmount / campaign.targetAmount) * 100).toFixed(0)}%
                       </span>
@@ -248,11 +248,11 @@ export function DonationTracking({
                 {donationData.slice(0, 5).map((donation) => (
                   <div key={donation.id} className="flex items-center justify-between">
                     <div>
-                      <p className="font-medium">{donation.donorName}</p>
+                      <p className="font-normal">{donation.donorName}</p>
                       <p className="text-sm text-gray-600">{donation.purpose}</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-medium">₹{donation.amount.toLocaleString()}</p>
+                      <p className="font-normal">₹{donation.amount.toLocaleString()}</p>
                       <p className="text-sm text-gray-600">{donation.donationDate.toLocaleDateString()}</p>
                     </div>
                   </div>
@@ -283,7 +283,7 @@ export function DonationTracking({
 
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <span className="font-medium">Progress</span>
+                      <span className="font-normal">Progress</span>
                       <span className="text-sm text-gray-600">
                         {((campaign.raisedAmount / campaign.targetAmount) * 100).toFixed(1)}%
                       </span>
@@ -298,15 +298,15 @@ export function DonationTracking({
                   <div className="grid grid-cols-3 gap-4 text-sm">
                     <div>
                       <p className="text-gray-600">Donors</p>
-                      <p className="font-medium">{campaign.donorCount}</p>
+                      <p className="font-normal">{campaign.donorCount}</p>
                     </div>
                     <div>
                       <p className="text-gray-600">Start Date</p>
-                      <p className="font-medium">{campaign.startDate.toLocaleDateString()}</p>
+                      <p className="font-normal">{campaign.startDate.toLocaleDateString()}</p>
                     </div>
                     <div>
                       <p className="text-gray-600">End Date</p>
-                      <p className="font-medium">{campaign.endDate.toLocaleDateString()}</p>
+                      <p className="font-normal">{campaign.endDate.toLocaleDateString()}</p>
                     </div>
                   </div>
 
@@ -349,7 +349,7 @@ export function DonationTracking({
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-2xl font-bold text-green-600">
+                    <p className="text-2xl font-medium text-green-600">
                       ₹{donation.amount.toLocaleString()}
                     </p>
                     <p className="text-sm text-gray-600">{donation.currency}</p>

@@ -173,7 +173,7 @@ export function AlumniDatabase({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Alumni Database</h2>
+          <h2 className="text-2xl font-medium">Alumni Database</h2>
           <p className="text-gray-600">Manage and connect with college alumni</p>
         </div>
         <div className="flex gap-2">
@@ -194,27 +194,27 @@ export function AlumniDatabase({
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Student ID *</label>
+                    <label className="text-sm font-normal">Student ID *</label>
                     <Input placeholder="e.g., CS2020001" />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Full Name *</label>
+                    <label className="text-sm font-normal">Full Name *</label>
                     <Input placeholder="Enter full name" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Email *</label>
+                    <label className="text-sm font-normal">Email *</label>
                     <Input type="email" placeholder="alumni@email.com" />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Phone</label>
+                    <label className="text-sm font-normal">Phone</label>
                     <Input placeholder="+91 9876543210" />
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Graduation Year *</label>
+                    <label className="text-sm font-normal">Graduation Year *</label>
                     <Select>
                       <SelectTrigger>
                         <SelectValue placeholder="Year" />
@@ -227,7 +227,7 @@ export function AlumniDatabase({
                     </Select>
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Department *</label>
+                    <label className="text-sm font-normal">Department *</label>
                     <Select>
                       <SelectTrigger>
                         <SelectValue placeholder="Department" />
@@ -241,23 +241,23 @@ export function AlumniDatabase({
                     </Select>
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Degree *</label>
+                    <label className="text-sm font-normal">Degree *</label>
                     <Input placeholder="e.g., B.Tech" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Current Company</label>
+                    <label className="text-sm font-normal">Current Company</label>
                     <Input placeholder="Company name" />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Current Position</label>
+                    <label className="text-sm font-normal">Current Position</label>
                     <Input placeholder="Job title" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Industry</label>
+                    <label className="text-sm font-normal">Industry</label>
                     <Select>
                       <SelectTrigger>
                         <SelectValue placeholder="Select industry" />
@@ -272,12 +272,12 @@ export function AlumniDatabase({
                     </Select>
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Location</label>
+                    <label className="text-sm font-normal">Location</label>
                     <Input placeholder="City, Country" />
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm font-medium">LinkedIn Profile</label>
+                  <label className="text-sm font-normal">LinkedIn Profile</label>
                   <Input placeholder="linkedin.com/in/username" />
                 </div>
                 <div className="flex gap-2">
@@ -300,8 +300,8 @@ export function AlumniDatabase({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Alumni</p>
-                <p className="text-2xl font-bold">{statistics.totalAlumni}</p>
+                <p className="text-sm font-normal text-gray-600">Total Alumni</p>
+                <p className="text-2xl font-medium">{statistics.totalAlumni}</p>
               </div>
               <Users className="h-8 w-8 text-blue-600" />
             </div>
@@ -311,8 +311,8 @@ export function AlumniDatabase({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Alumni</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.activeAlumni}</p>
+                <p className="text-sm font-normal text-gray-600">Active Alumni</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.activeAlumni}</p>
               </div>
               <GraduationCap className="h-8 w-8 text-green-600" />
             </div>
@@ -322,8 +322,8 @@ export function AlumniDatabase({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Top Industry</p>
-                <p className="text-2xl font-bold">
+                <p className="text-sm font-normal text-gray-600">Top Industry</p>
+                <p className="text-2xl font-medium">
                   {Object.entries(statistics.byIndustry).sort(([,a], [,b]) => b - a)[0]?.[0] || 'N/A'}
                 </p>
               </div>
@@ -335,8 +335,8 @@ export function AlumniDatabase({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Top Location</p>
-                <p className="text-2xl font-bold">
+                <p className="text-sm font-normal text-gray-600">Top Location</p>
+                <p className="text-2xl font-medium">
                   {Object.entries(statistics.byLocation).sort(([,a], [,b]) => b - a)[0]?.[0] || 'N/A'}
                 </p>
               </div>
@@ -418,7 +418,7 @@ export function AlumniDatabase({
 
                   {alumni.currentCompany && (
                     <div className="space-y-1">
-                      <p className="font-medium text-sm">{alumni.currentPosition}</p>
+                      <p className="font-normal text-sm">{alumni.currentPosition}</p>
                       <p className="text-sm text-gray-600">{alumni.currentCompany}</p>
                       {alumni.industry && (
                         <Badge className={getIndustryColor(alumni.industry)} variant="outline">
@@ -445,7 +445,7 @@ export function AlumniDatabase({
 
                   {alumni.achievements.length > 0 && (
                     <div>
-                      <p className="font-medium text-sm mb-1">Achievements</p>
+                      <p className="font-normal text-sm mb-1">Achievements</p>
                       <div className="space-y-1">
                         {alumni.achievements.slice(0, 2).map((achievement, index) => (
                           <p key={index} className="text-xs text-gray-600 bg-gray-50 p-1 rounded">
@@ -495,27 +495,27 @@ export function AlumniDatabase({
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                       <div>
                         <p className="text-gray-600">Current Role</p>
-                        <p className="font-medium">{alumni.currentPosition || 'Not specified'}</p>
+                        <p className="font-normal">{alumni.currentPosition || 'Not specified'}</p>
                         <p className="text-gray-600">{alumni.currentCompany || 'Not specified'}</p>
                       </div>
                       <div>
                         <p className="text-gray-600">Location</p>
-                        <p className="font-medium">{alumni.location}</p>
+                        <p className="font-normal">{alumni.location}</p>
                       </div>
                       <div>
                         <p className="text-gray-600">Contact</p>
-                        <p className="font-medium">{alumni.email}</p>
+                        <p className="font-normal">{alumni.email}</p>
                         <p className="text-gray-600">{alumni.phone}</p>
                       </div>
                       <div>
                         <p className="text-gray-600">Last Updated</p>
-                        <p className="font-medium">{alumni.lastUpdated.toLocaleDateString()}</p>
+                        <p className="font-normal">{alumni.lastUpdated.toLocaleDateString()}</p>
                       </div>
                     </div>
 
                     {alumni.achievements.length > 0 && (
                       <div className="mt-3">
-                        <p className="font-medium text-sm mb-1">Key Achievements</p>
+                        <p className="font-normal text-sm mb-1">Key Achievements</p>
                         <div className="flex flex-wrap gap-1">
                           {alumni.achievements.slice(0, 3).map((achievement, index) => (
                             <Badge key={index} variant="outline" className="text-xs">
@@ -548,7 +548,7 @@ export function AlumniDatabase({
         <Card>
           <CardContent className="text-center py-12">
             <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No alumni found</h3>
+            <h3 className="text-lg font-normal text-gray-900 mb-2">No alumni found</h3>
             <p className="text-gray-500">Try adjusting your search or filters.</p>
           </CardContent>
         </Card>
@@ -575,7 +575,7 @@ export function AlumniDatabase({
                         style={{ width: `${(count / statistics.totalAlumni) * 100}%` }}
                       ></div>
                     </div>
-                    <span className="text-sm font-medium w-8">{count}</span>
+                    <span className="text-sm font-normal w-8">{count}</span>
                   </div>
                 </div>
               ))}
@@ -602,7 +602,7 @@ export function AlumniDatabase({
                         style={{ width: `${(count / statistics.totalAlumni) * 100}%` }}
                       ></div>
                     </div>
-                    <span className="text-sm font-medium w-8">{count}</span>
+                    <span className="text-sm font-normal w-8">{count}</span>
                   </div>
                 </div>
               ))}

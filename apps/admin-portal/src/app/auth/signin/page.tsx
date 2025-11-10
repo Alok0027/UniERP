@@ -57,7 +57,7 @@ export default function AdminSignInPage() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 bg-purple-600">
             <Building className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">UniERP</h1>
+          <h1 className="text-3xl font-medium text-gray-900">UniERP</h1>
           <p className="text-gray-600 mt-1">Educational Management System</p>
         </div>
 
@@ -71,7 +71,7 @@ export default function AdminSignInPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Username Field */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Username</label>
+                <label className="text-sm font-normal text-gray-700">Username</label>
                 <div className="relative">
                   <User className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                   <input
@@ -87,7 +87,7 @@ export default function AdminSignInPage() {
 
               {/* Password Field */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700">Password</label>
+                <label className="text-sm font-normal text-gray-700">Password</label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                   <input

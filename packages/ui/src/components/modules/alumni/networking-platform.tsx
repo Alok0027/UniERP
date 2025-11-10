@@ -264,7 +264,7 @@ export function NetworkingPlatform({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Alumni Networking</h2>
+          <h2 className="text-2xl font-medium">Alumni Networking</h2>
           <p className="text-gray-600">Connect, share, and grow with fellow alumni</p>
         </div>
         <Dialog open={isCreatePostOpen} onOpenChange={setIsCreatePostOpen}>
@@ -280,7 +280,7 @@ export function NetworkingPlatform({
             </DialogHeader>
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-medium">Post Type</label>
+                <label className="text-sm font-normal">Post Type</label>
                 <Select value={newPost.type} onValueChange={(value: any) => setNewPost(prev => ({ ...prev, type: value }))}>
                   <SelectTrigger>
                     <SelectValue />
@@ -296,7 +296,7 @@ export function NetworkingPlatform({
                 </Select>
               </div>
               <div>
-                <label className="text-sm font-medium">Content</label>
+                <label className="text-sm font-normal">Content</label>
                 <Textarea
                   value={newPost.content}
                   onChange={(e) => setNewPost(prev => ({ ...prev, content: e.target.value }))}
@@ -305,7 +305,7 @@ export function NetworkingPlatform({
                 />
               </div>
               <div>
-                <label className="text-sm font-medium">Tags (comma separated)</label>
+                <label className="text-sm font-normal">Tags (comma separated)</label>
                 <Input
                   placeholder="e.g., hiring, tech, advice"
                   onChange={(e) => setNewPost(prev => ({ 
@@ -333,8 +333,8 @@ export function NetworkingPlatform({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Posts</p>
-                <p className="text-2xl font-bold">{statistics.totalPosts}</p>
+                <p className="text-sm font-normal text-gray-600">Total Posts</p>
+                <p className="text-2xl font-medium">{statistics.totalPosts}</p>
               </div>
               <MessageCircle className="h-8 w-8 text-blue-600" />
             </div>
@@ -344,8 +344,8 @@ export function NetworkingPlatform({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">My Connections</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.myConnections}</p>
+                <p className="text-sm font-normal text-gray-600">My Connections</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.myConnections}</p>
               </div>
               <Users className="h-8 w-8 text-green-600" />
             </div>
@@ -355,8 +355,8 @@ export function NetworkingPlatform({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Pending Requests</p>
-                <p className="text-2xl font-bold text-yellow-600">{statistics.pendingRequests}</p>
+                <p className="text-sm font-normal text-gray-600">Pending Requests</p>
+                <p className="text-2xl font-medium text-yellow-600">{statistics.pendingRequests}</p>
               </div>
               <Users className="h-8 w-8 text-yellow-600" />
             </div>
@@ -366,8 +366,8 @@ export function NetworkingPlatform({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active Jobs</p>
-                <p className="text-2xl font-bold text-purple-600">{statistics.activeJobs}</p>
+                <p className="text-sm font-normal text-gray-600">Active Jobs</p>
+                <p className="text-2xl font-medium text-purple-600">{statistics.activeJobs}</p>
               </div>
               <Briefcase className="h-8 w-8 text-purple-600" />
             </div>
@@ -577,7 +577,7 @@ export function NetworkingPlatform({
                   <p className="text-gray-700">{job.description}</p>
 
                   <div>
-                    <p className="font-medium text-sm mb-2">Required Skills:</p>
+                    <p className="font-normal text-sm mb-2">Required Skills:</p>
                     <div className="flex flex-wrap gap-1">
                       {job.skills.map((skill, index) => (
                         <Badge key={index} variant="outline" className="text-xs">
@@ -613,7 +613,7 @@ export function NetworkingPlatform({
         <Card>
           <CardContent className="text-center py-12">
             <BookOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">Alumni Directory</h3>
+            <h3 className="text-lg font-normal text-gray-900 mb-2">Alumni Directory</h3>
             <p className="text-gray-500">Browse and search through our comprehensive alumni database.</p>
             <Button className="mt-4">
               Browse Directory

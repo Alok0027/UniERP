@@ -129,7 +129,7 @@ export default function ModulesPage() {
             Back to Modules
           </button>
           <div>
-            <h2 className="text-2xl font-bold">{component.name}</h2>
+            <h2 className="text-2xl font-medium">{component.name}</h2>
             <p className="text-gray-600">{module.name}</p>
           </div>
         </div>
@@ -155,7 +155,7 @@ export default function ModulesPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">ERP Modules</h1>
+          <h1 className="text-3xl font-medium text-gray-900">ERP Modules</h1>
           <p className="text-gray-600 mt-2">
             Complete educational management system with 24 production-ready components across 6 major modules
           </p>
@@ -184,10 +184,10 @@ export default function ModulesPage() {
                         <div className="p-2 bg-gray-100 rounded-lg">
                           <component.icon className="h-5 w-5 text-gray-600" />
                         </div>
-                        <h3 className="font-medium text-gray-900">{component.name}</h3>
+                        <h3 className="font-normal text-gray-900">{component.name}</h3>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs text-green-600 font-medium">✓ Ready</span>
+                        <span className="text-xs text-green-600 font-normal">✓ Ready</span>
                         <span className="text-xs text-blue-600 hover:text-blue-800">View →</span>
                       </div>
                     </div>
@@ -215,14 +215,14 @@ export default function ModulesPage() {
                   { name: 'Alumni Management', components: ['Alumni Database', 'Event Management', 'Networking Platform', 'Donation Tracking'] }
                 ].map((module, index) => (
                   <div key={index} className="border border-gray-200 rounded-lg p-4 bg-gray-50">
-                    <h3 className="font-medium text-gray-700 mb-2">{module.name}</h3>
+                    <h3 className="font-normal text-gray-700 mb-2">{module.name}</h3>
                     <div className="space-y-1">
                       {module.components.map((comp, idx) => (
                         <div key={idx} className="text-xs text-gray-500">• {comp}</div>
                       ))}
                     </div>
                     <div className="mt-3">
-                      <span className="text-xs text-gray-500 font-medium">Available in full system</span>
+                      <span className="text-xs text-gray-500 font-normal">Available in full system</span>
                     </div>
                   </div>
                 ))}
@@ -236,19 +236,19 @@ export default function ModulesPage() {
           <h3 className="text-lg font-semibold text-gray-900 mb-4">System Overview</h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600">8</div>
+              <div className="text-3xl font-medium text-blue-600">8</div>
               <div className="text-sm text-gray-600">Major Modules</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-green-600">33</div>
+              <div className="text-3xl font-medium text-green-600">33</div>
               <div className="text-sm text-gray-600">Components</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-purple-600">17</div>
+              <div className="text-3xl font-medium text-purple-600">17</div>
               <div className="text-sm text-gray-600">Active Components</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600">100%</div>
+              <div className="text-3xl font-medium text-orange-600">100%</div>
               <div className="text-sm text-gray-600">Production Ready</div>
             </div>
           </div>

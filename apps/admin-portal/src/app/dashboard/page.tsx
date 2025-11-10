@@ -95,13 +95,13 @@ export default function AdminDashboardPage() {
       <div className="bg-gradient-to-r from-purple-600 to-violet-600 rounded-lg p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold">Admin Control Center</h1>
+            <h1 className="text-2xl font-medium">Admin Control Center</h1>
             <p className="text-purple-100 mt-1">
               Complete oversight of College ERP System • {session?.user?.role}
             </p>
           </div>
           <div className="text-right">
-            <div className="text-3xl font-bold">{overview?.systemUptime}%</div>
+            <div className="text-3xl font-medium">{overview?.systemUptime}%</div>
             <div className="text-sm text-purple-100">System Uptime</div>
           </div>
         </div>
@@ -168,7 +168,7 @@ export default function AdminDashboardPage() {
                         'bg-red-500'
                       }`}></div>
                       <div>
-                        <div className="font-medium capitalize">{key}</div>
+                        <div className="font-normal capitalize">{key}</div>
                         <div className="text-sm text-muted-foreground">
                           {health.uptime && `Uptime: ${health.uptime}%`}
                           {health.responseTime && `Response: ${health.responseTime}ms`}
@@ -203,7 +203,7 @@ export default function AdminDashboardPage() {
                 <div key={index} className="p-3 border rounded-lg">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
-                      <div className="font-medium text-sm">{activity.title}</div>
+                      <div className="font-normal text-sm">{activity.title}</div>
                       <div className="text-xs text-muted-foreground mt-1">
                         {activity.time}
                       </div>
@@ -232,7 +232,7 @@ export default function AdminDashboardPage() {
             {moduleStatus?.map((module, index) => (
               <div key={index} className="p-4 border rounded-lg">
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-medium">{module.name}</h3>
+                  <h3 className="font-normal">{module.name}</h3>
                   <div className={`w-3 h-3 rounded-full ${
                     module.status === 'active' ? 'bg-green-500' :
                     module.status === 'maintenance' ? 'bg-yellow-500' :
@@ -242,11 +242,11 @@ export default function AdminDashboardPage() {
                 <div className="space-y-1 text-sm text-muted-foreground">
                   <div className="flex justify-between">
                     <span>Active Users:</span>
-                    <span className="font-medium">{module.users.toLocaleString()}</span>
+                    <span className="font-normal">{module.users.toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Uptime:</span>
-                    <span className={`font-medium ${
+                    <span className={`font-normal ${
                       module.uptime >= 99 ? 'text-green-600' :
                       module.uptime >= 95 ? 'text-yellow-600' :
                       'text-red-600'
@@ -256,7 +256,7 @@ export default function AdminDashboardPage() {
                   </div>
                   <div className="flex justify-between">
                     <span>Status:</span>
-                    <span className={`font-medium capitalize ${
+                    <span className={`font-normal capitalize ${
                       module.status === 'active' ? 'text-green-600' :
                       module.status === 'maintenance' ? 'text-yellow-600' :
                       'text-red-600'
@@ -309,23 +309,23 @@ export default function AdminDashboardPage() {
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">ERP Version:</span>
-                <span className="font-medium">v1.0.0</span>
+                <span className="font-normal">v1.0.0</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Database:</span>
-                <span className="font-medium">PostgreSQL 14.2</span>
+                <span className="font-normal">PostgreSQL 14.2</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Last Update:</span>
-                <span className="font-medium">2024-02-15</span>
+                <span className="font-normal">2024-02-15</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Active Sessions:</span>
-                <span className="font-medium">2,689</span>
+                <span className="font-normal">2,689</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Data Integrity:</span>
-                <span className="font-medium text-green-600">100%</span>
+                <span className="font-normal text-green-600">100%</span>
               </div>
             </div>
           </CardContent>
@@ -339,23 +339,23 @@ export default function AdminDashboardPage() {
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">SSL Certificate:</span>
-                <span className="font-medium text-green-600">Valid</span>
+                <span className="font-normal text-green-600">Valid</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Last Security Scan:</span>
-                <span className="font-medium">2 hours ago</span>
+                <span className="font-normal">2 hours ago</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Threats Detected:</span>
-                <span className="font-medium text-green-600">0</span>
+                <span className="font-normal text-green-600">0</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Failed Login Attempts:</span>
-                <span className="font-medium">3 (24h)</span>
+                <span className="font-normal">3 (24h)</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Security Score:</span>
-                <span className="font-medium text-green-600">A+</span>
+                <span className="font-normal text-green-600">A+</span>
               </div>
             </div>
           </CardContent>

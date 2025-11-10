@@ -99,13 +99,13 @@ export default function FacultyDashboardPage() {
       <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold">Welcome back, {profile?.name}!</h1>
+            <h1 className="text-2xl font-medium">Welcome back, {profile?.name}!</h1>
             <p className="text-blue-100 mt-1">
               {profile?.employeeId} • {profile?.designation} • {profile?.department}
             </p>
           </div>
           <div className="text-right">
-            <div className="text-3xl font-bold">{stats?.studentSatisfaction}</div>
+            <div className="text-3xl font-medium">{stats?.studentSatisfaction}</div>
             <div className="text-sm text-blue-100">Student Rating</div>
           </div>
         </div>
@@ -174,7 +174,7 @@ export default function FacultyDashboardPage() {
               <div className="space-y-4">
                 {todaySchedule?.map((schedule, index) => (
                   <div key={index} className="flex items-center space-x-4 p-3 border rounded-lg">
-                    <div className="w-20 text-sm font-medium text-muted-foreground">
+                    <div className="w-20 text-sm font-normal text-muted-foreground">
                       {schedule.time}
                     </div>
                     <div className={`w-3 h-3 rounded-full ${
@@ -184,7 +184,7 @@ export default function FacultyDashboardPage() {
                       'bg-gray-500'
                     }`}></div>
                     <div className="flex-1">
-                      <div className="font-medium">{schedule.subject}</div>
+                      <div className="font-normal">{schedule.subject}</div>
                       <div className="text-sm text-muted-foreground">
                         {schedule.class} • {schedule.room}
                       </div>
@@ -227,7 +227,7 @@ export default function FacultyDashboardPage() {
                     }`}>
                       <action.icon className="w-4 h-4" />
                     </div>
-                    <span className="font-medium">{action.title}</span>
+                    <span className="font-normal">{action.title}</span>
                   </Button>
                 ))}
               </div>
@@ -245,7 +245,7 @@ export default function FacultyDashboardPage() {
                   <div key={index} className="p-3 border rounded-lg">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <div className="font-medium text-sm">{notification.title}</div>
+                        <div className="font-normal text-sm">{notification.title}</div>
                         <div className="text-xs text-muted-foreground mt-1">
                           {notification.time}
                         </div>
@@ -295,7 +295,7 @@ export default function FacultyDashboardPage() {
                     {activity.status}
                   </div>
                 </div>
-                <div className="font-medium text-sm">{activity.title}</div>
+                <div className="font-normal text-sm">{activity.title}</div>
                 <div className="text-xs text-muted-foreground mt-1">
                   {new Date(activity.date).toLocaleDateString()}
                   {activity.count && ` • ${activity.count} items`}
@@ -318,21 +318,21 @@ export default function FacultyDashboardPage() {
             {profile?.subjects?.map((subject, index) => (
               <div key={index} className="p-4 border rounded-lg">
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-medium">{subject}</h3>
+                  <h3 className="font-normal">{subject}</h3>
                   <BookOpen className="w-5 h-5 text-blue-600" />
                 </div>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div className="flex justify-between">
                     <span>Students:</span>
-                    <span className="font-medium">45</span>
+                    <span className="font-normal">45</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Avg. Attendance:</span>
-                    <span className="font-medium text-green-600">89%</span>
+                    <span className="font-normal text-green-600">89%</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Pending Grading:</span>
-                    <span className="font-medium text-yellow-600">8</span>
+                    <span className="font-normal text-yellow-600">8</span>
                   </div>
                 </div>
                 <Button variant="outline" size="sm" className="w-full mt-3">

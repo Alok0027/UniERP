@@ -166,7 +166,7 @@ export default function HRManagementPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">HR & Payroll Management</h1>
+          <h1 className="text-3xl font-medium">HR & Payroll Management</h1>
           <p className="text-muted-foreground">
             Manage employees, payroll, leaves, and performance
           </p>
@@ -193,10 +193,10 @@ export default function HRManagementPage() {
                   <stat.icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-500">
+                  <p className="text-sm font-normal text-gray-500">
                     {stat.title}
                   </p>
-                  <p className="text-2xl font-bold">{stat.value}</p>
+                  <p className="text-2xl font-medium">{stat.value}</p>
                 </div>
               </div>
             </CardContent>
@@ -224,7 +224,7 @@ export default function HRManagementPage() {
                 pendingLeaves.map((leave, index) => (
                   <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
                     <div>
-                      <h4 className="font-medium text-sm">Employee #{leave.id}</h4>
+                      <h4 className="font-normal text-sm">Employee #{leave.id}</h4>
                       <p className="text-xs text-gray-500">
                         {leave.leaveType} • {leave.days} days
                       </p>
@@ -265,7 +265,7 @@ export default function HRManagementPage() {
                       <Users className="w-5 h-5 text-blue-600" />
                     </div>
                     <div className="flex-1">
-                      <h4 className="font-medium text-sm">
+                      <h4 className="font-normal text-sm">
                         {employee.user.firstName} {employee.user.lastName}
                       </h4>
                       <p className="text-xs text-gray-500">{employee.designation}</p>
@@ -294,16 +294,16 @@ export default function HRManagementPage() {
           <CardContent>
             <div className="space-y-4">
               <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="text-sm font-medium">Total Gross Salary</span>
-                <span className="font-bold">₹{(employees.reduce((sum, emp) => sum + emp.salary, 0)).toLocaleString()}</span>
+                <span className="text-sm font-normal">Total Gross Salary</span>
+                <span className="font-medium">₹{(employees.reduce((sum, emp) => sum + emp.salary, 0)).toLocaleString()}</span>
               </div>
               <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-                <span className="text-sm font-medium">Total Deductions</span>
-                <span className="font-bold text-red-600">₹{(employees.reduce((sum, emp) => sum + emp.salary * 0.12, 0)).toLocaleString()}</span>
+                <span className="text-sm font-normal">Total Deductions</span>
+                <span className="font-medium text-red-600">₹{(employees.reduce((sum, emp) => sum + emp.salary * 0.12, 0)).toLocaleString()}</span>
               </div>
               <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
-                <span className="text-sm font-medium">Net Payroll</span>
-                <span className="font-bold text-green-600">₹{(employees.reduce((sum, emp) => sum + emp.salary * 0.88, 0)).toLocaleString()}</span>
+                <span className="text-sm font-normal">Net Payroll</span>
+                <span className="font-medium text-green-600">₹{(employees.reduce((sum, emp) => sum + emp.salary * 0.88, 0)).toLocaleString()}</span>
               </div>
               <Button className="w-full" size="sm">
                 Process Payroll
@@ -326,7 +326,7 @@ export default function HRManagementPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`py-2 px-1 border-b-2 font-medium text-sm ${
+              className={`py-2 px-1 border-b-2 font-normal text-sm ${
                 activeTab === tab.id
                   ? 'border-primary text-primary'
                   : 'border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground'
@@ -387,7 +387,7 @@ export default function HRManagementPage() {
               <div className="space-y-4">
                 <div className="p-4 border rounded-lg">
                   <div className="flex justify-between items-center mb-2">
-                    <h4 className="font-medium">February 2024 Payroll</h4>
+                    <h4 className="font-normal">February 2024 Payroll</h4>
                     <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Processed</span>
                   </div>
                   <p className="text-sm text-gray-500">Total: ₹45,67,890</p>
@@ -395,7 +395,7 @@ export default function HRManagementPage() {
                 </div>
                 <div className="p-4 border rounded-lg">
                   <div className="flex justify-between items-center mb-2">
-                    <h4 className="font-medium">March 2024 Payroll</h4>
+                    <h4 className="font-normal">March 2024 Payroll</h4>
                     <span className="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Pending</span>
                   </div>
                   <p className="text-sm text-gray-500">Total: ₹46,12,340</p>
@@ -416,21 +416,21 @@ export default function HRManagementPage() {
               <div className="space-y-3">
                 <div className="flex justify-between p-2 border-b">
                   <span className="text-sm">Basic Salary</span>
-                  <span className="text-sm font-medium">60%</span>
+                  <span className="text-sm font-normal">60%</span>
                 </div>
                 <div className="flex justify-between p-2 border-b">
                   <span className="text-sm">HRA</span>
-                  <span className="text-sm font-medium">20%</span>
+                  <span className="text-sm font-normal">20%</span>
                 </div>
                 <div className="flex justify-between p-2 border-b">
                   <span className="text-sm">Special Allowance</span>
-                  <span className="text-sm font-medium">15%</span>
+                  <span className="text-sm font-normal">15%</span>
                 </div>
                 <div className="flex justify-between p-2 border-b">
                   <span className="text-sm">Other Allowances</span>
-                  <span className="text-sm font-medium">5%</span>
+                  <span className="text-sm font-normal">5%</span>
                 </div>
-                <div className="flex justify-between p-2 border-t font-medium">
+                <div className="flex justify-between p-2 border-t font-normal">
                   <span className="text-sm">Total Gross</span>
                   <span className="text-sm">100%</span>
                 </div>
@@ -458,7 +458,7 @@ export default function HRManagementPage() {
                         <Users className="w-5 h-5 text-blue-600" />
                       </div>
                       <div>
-                        <h4 className="font-medium text-sm">
+                        <h4 className="font-normal text-sm">
                           {employee.user.firstName} {employee.user.lastName}
                         </h4>
                         <p className="text-xs text-gray-500">{employee.designation}</p>
@@ -467,7 +467,7 @@ export default function HRManagementPage() {
                     <div className="space-y-2">
                       <div className="flex justify-between text-xs">
                         <span>Performance Rating</span>
-                        <span className="font-medium">
+                        <span className="font-normal">
                           {employee.performanceReviews[0]?.rating || 'N/A'}/5
                         </span>
                       </div>

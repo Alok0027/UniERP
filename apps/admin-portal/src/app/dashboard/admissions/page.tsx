@@ -139,7 +139,7 @@ export default function AdmissionsPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Admission Management</h1>
+          <h1 className="text-3xl font-medium">Admission Management</h1>
           <p className="text-muted-foreground">
             Manage student applications and admission process
           </p>
@@ -166,10 +166,10 @@ export default function AdmissionsPage() {
                   <stat.icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-500">
+                  <p className="text-sm font-normal text-gray-500">
                     {stat.title}
                   </p>
-                  <p className="text-2xl font-bold">{stat.value}</p>
+                  <p className="text-2xl font-medium">{stat.value}</p>
                 </div>
               </div>
             </CardContent>

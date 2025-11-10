@@ -92,13 +92,13 @@ export default function StudentDashboardPage() {
       <div className="bg-gradient-to-r from-green-600 to-emerald-600 rounded-lg p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold">Welcome back, {profile?.name}!</h1>
+            <h1 className="text-2xl font-medium">Welcome back, {profile?.name}!</h1>
             <p className="text-green-100 mt-1">
               {profile?.studentId} • {profile?.course} • Semester {profile?.semester}
             </p>
           </div>
           <div className="text-right">
-            <div className="text-3xl font-bold">{profile?.cgpa}</div>
+            <div className="text-3xl font-medium">{profile?.cgpa}</div>
             <div className="text-sm text-green-100">Current CGPA</div>
           </div>
         </div>
@@ -179,7 +179,7 @@ export default function StudentDashboardPage() {
                       {activity.type === 'fee' && <DollarSign className="w-5 h-5" />}
                     </div>
                     <div className="flex-1">
-                      <div className="font-medium">{activity.title}</div>
+                      <div className="font-normal">{activity.title}</div>
                       <div className="text-sm text-muted-foreground">
                         {new Date(activity.date).toLocaleDateString()}
                         {activity.score && ` • Score: ${activity.score}`}
@@ -222,7 +222,7 @@ export default function StudentDashboardPage() {
                     }`}>
                       <action.icon className="w-4 h-4" />
                     </div>
-                    <span className="font-medium">{action.title}</span>
+                    <span className="font-normal">{action.title}</span>
                   </button>
                 ))}
               </div>
@@ -240,7 +240,7 @@ export default function StudentDashboardPage() {
                   <div key={index} className="p-3 border rounded-lg">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <div className="font-medium text-sm">{announcement.title}</div>
+                        <div className="font-normal text-sm">{announcement.title}</div>
                         <div className="text-xs text-muted-foreground mt-1">
                           {new Date(announcement.date).toLocaleDateString()}
                         </div>
@@ -269,7 +269,7 @@ export default function StudentDashboardPage() {
           <div className="grid gap-2 md:grid-cols-7">
             {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, index) => (
               <div key={day} className="p-3 border rounded-lg">
-                <div className="font-medium text-sm text-center mb-2">{day}</div>
+                <div className="font-normal text-sm text-center mb-2">{day}</div>
                 <div className="space-y-1">
                   {index < 5 && (
                     <>

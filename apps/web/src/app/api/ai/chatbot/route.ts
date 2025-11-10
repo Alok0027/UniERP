@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
-import { authOptions } from '@college-erp/auth'
-import { db } from '@college-erp/database'
+import { authOptions } from '../../../../../lib/auth'
+import { ChatbotService } from '../../../../../lib/ai-services'
+import { createSuccessResponse, createErrorResponse } from '../../../../../lib/api-utils'
 
 export async function POST(request: NextRequest) {
   try {

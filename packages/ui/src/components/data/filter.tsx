@@ -40,7 +40,7 @@ export const Filter: React.FC<FilterProps> = ({
         </PopoverTrigger>
         <PopoverContent className="w-56">
           <div className="space-y-2">
-            <h4 className="font-medium leading-none">Filters</h4>
+            <h4 className="font-normal leading-none">Filters</h4>
             <div className="space-y-2">
               {options.map((option) => (
                 <label key={option.id} className="flex items-center space-x-2">

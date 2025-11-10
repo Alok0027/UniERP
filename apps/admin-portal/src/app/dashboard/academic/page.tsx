@@ -170,7 +170,7 @@ export default function AcademicManagementPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Academic Management</h1>
+          <h1 className="text-3xl font-medium">Academic Management</h1>
           <p className="text-muted-foreground">
             Manage courses, subjects, and academic curriculum
           </p>
@@ -197,10 +197,10 @@ export default function AcademicManagementPage() {
                   <stat.icon className={`h-6 w-6 ${stat.color}`} />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-500">
+                  <p className="text-sm font-normal text-gray-500">
                     {stat.title}
                   </p>
-                  <p className="text-2xl font-bold">{stat.value}</p>
+                  <p className="text-2xl font-medium">{stat.value}</p>
                 </div>
               </div>
             </CardContent>
@@ -220,7 +220,7 @@ export default function AcademicManagementPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`py-2 px-1 border-b-2 font-medium text-sm ${
+              className={`py-2 px-1 border-b-2 font-normal text-sm ${
                 activeTab === tab.id
                   ? 'border-primary text-primary'
                   : 'border-transparent text-muted-foreground hover:text-foreground hover:border-muted-foreground'
@@ -289,7 +289,7 @@ export default function AcademicManagementPage() {
             <CardContent>
               <div className="space-y-4">
                 <div className="p-4 border rounded-lg">
-                  <h4 className="font-medium">B.Tech Computer Science</h4>
+                  <h4 className="font-normal">B.Tech Computer Science</h4>
                   <p className="text-sm text-gray-500 mt-1">8 Semesters • 160 Credits</p>
                   <div className="mt-3 flex space-x-2">
                     <Button size="sm" variant="outline">
@@ -303,7 +303,7 @@ export default function AcademicManagementPage() {
                   </div>
                 </div>
                 <div className="p-4 border rounded-lg">
-                  <h4 className="font-medium">B.Tech Electronics</h4>
+                  <h4 className="font-normal">B.Tech Electronics</h4>
                   <p className="text-sm text-gray-500 mt-1">8 Semesters • 160 Credits</p>
                   <div className="mt-3 flex space-x-2">
                     <Button size="sm" variant="outline">
@@ -331,7 +331,7 @@ export default function AcademicManagementPage() {
               <div className="space-y-3">
                 {Array.from({ length: 8 }, (_, i) => (
                   <div key={i} className="flex justify-between items-center p-3 border rounded">
-                    <span className="font-medium">Semester {i + 1}</span>
+                    <span className="font-normal">Semester {i + 1}</span>
                     <div className="text-right">
                       <span className="text-sm text-gray-500">20 Credits</span>
                       <div className="text-xs text-gray-400">6 Subjects</div>
@@ -357,7 +357,7 @@ export default function AcademicManagementPage() {
               {subjects.slice(0, 6).map((subject, index) => (
                 <Card key={index} className="hover:shadow-md transition-shadow">
                   <CardContent className="p-4">
-                    <h4 className="font-medium">{subject.name}</h4>
+                    <h4 className="font-normal">{subject.name}</h4>
                     <p className="text-sm text-gray-500">{subject.code}</p>
                     <div className="mt-3 space-y-1 text-xs text-gray-400">
                       <p>Credits: {subject.credits}</p>

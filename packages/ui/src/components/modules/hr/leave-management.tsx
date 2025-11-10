@@ -226,7 +226,7 @@ export function LeaveManagement({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Leave Management</h2>
+          <h2 className="text-2xl font-medium">Leave Management</h2>
           <p className="text-gray-600">Manage leave applications and balances</p>
         </div>
         <Dialog open={isApplyDialogOpen} onOpenChange={setIsApplyDialogOpen}>
@@ -242,7 +242,7 @@ export function LeaveManagement({
             </DialogHeader>
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-medium">Leave Type *</label>
+                <label className="text-sm font-normal">Leave Type *</label>
                 <Select value={newLeaveRequest.leaveTypeId} onValueChange={(value) => 
                   setNewLeaveRequest(prev => ({ ...prev, leaveTypeId: value }))}>
                   <SelectTrigger>
@@ -260,7 +260,7 @@ export function LeaveManagement({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Start Date *</label>
+                  <label className="text-sm font-normal">Start Date *</label>
                   <Input
                     type="date"
                     value={newLeaveRequest.startDate}
@@ -268,7 +268,7 @@ export function LeaveManagement({
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">End Date *</label>
+                  <label className="text-sm font-normal">End Date *</label>
                   <Input
                     type="date"
                     value={newLeaveRequest.endDate}
@@ -286,7 +286,7 @@ export function LeaveManagement({
               )}
 
               <div>
-                <label className="text-sm font-medium">Reason *</label>
+                <label className="text-sm font-normal">Reason *</label>
                 <Textarea
                   value={newLeaveRequest.reason}
                   onChange={(e) => setNewLeaveRequest(prev => ({ ...prev, reason: e.target.value }))}
@@ -324,8 +324,8 @@ export function LeaveManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Requests</p>
-                <p className="text-2xl font-bold">{statistics.totalRequests}</p>
+                <p className="text-sm font-normal text-gray-600">Total Requests</p>
+                <p className="text-2xl font-medium">{statistics.totalRequests}</p>
               </div>
               <Calendar className="h-8 w-8 text-blue-600" />
             </div>
@@ -335,8 +335,8 @@ export function LeaveManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Pending</p>
-                <p className="text-2xl font-bold text-yellow-600">{statistics.pendingRequests}</p>
+                <p className="text-sm font-normal text-gray-600">Pending</p>
+                <p className="text-2xl font-medium text-yellow-600">{statistics.pendingRequests}</p>
               </div>
               <Clock className="h-8 w-8 text-yellow-600" />
             </div>
@@ -346,8 +346,8 @@ export function LeaveManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Approved</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.approvedRequests}</p>
+                <p className="text-sm font-normal text-gray-600">Approved</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.approvedRequests}</p>
               </div>
               <CheckCircle className="h-8 w-8 text-green-600" />
             </div>
@@ -357,8 +357,8 @@ export function LeaveManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">My Pending</p>
-                <p className="text-2xl font-bold text-orange-600">{statistics.myPendingRequests}</p>
+                <p className="text-sm font-normal text-gray-600">My Pending</p>
+                <p className="text-2xl font-medium text-orange-600">{statistics.myPendingRequests}</p>
               </div>
               <User className="h-8 w-8 text-orange-600" />
             </div>
@@ -378,7 +378,7 @@ export function LeaveManagement({
               return (
                 <div key={balance.leaveTypeId} className="p-4 border rounded-lg">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="font-medium">{balance.leaveTypeName}</h4>
+                    <h4 className="font-normal">{balance.leaveTypeName}</h4>
                     <Badge className={leaveType?.color}>
                       {leaveType?.code}
                     </Badge>
@@ -386,19 +386,19 @@ export function LeaveManagement({
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-600">Allocated:</span>
-                      <span className="font-medium">{balance.allocated}</span>
+                      <span className="font-normal">{balance.allocated}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600">Used:</span>
-                      <span className="font-medium text-red-600">{balance.used}</span>
+                      <span className="font-normal text-red-600">{balance.used}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600">Pending:</span>
-                      <span className="font-medium text-yellow-600">{balance.pending}</span>
+                      <span className="font-normal text-yellow-600">{balance.pending}</span>
                     </div>
                     <div className="flex justify-between border-t pt-2">
                       <span className="text-gray-600">Available:</span>
-                      <span className="font-bold text-green-600">{balance.available}</span>
+                      <span className="font-medium text-green-600">{balance.available}</span>
                     </div>
                   </div>
                 </div>
@@ -465,25 +465,25 @@ export function LeaveManagement({
                   
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600 mb-3">
                     <div>
-                      <p className="font-medium">Start Date</p>
+                      <p className="font-normal">Start Date</p>
                       <p>{request.startDate.toLocaleDateString()}</p>
                     </div>
                     <div>
-                      <p className="font-medium">End Date</p>
+                      <p className="font-normal">End Date</p>
                       <p>{request.endDate.toLocaleDateString()}</p>
                     </div>
                     <div>
-                      <p className="font-medium">Days</p>
+                      <p className="font-normal">Days</p>
                       <p>{request.days}</p>
                     </div>
                     <div>
-                      <p className="font-medium">Applied Date</p>
+                      <p className="font-normal">Applied Date</p>
                       <p>{request.appliedDate.toLocaleDateString()}</p>
                     </div>
                   </div>
 
                   <div className="mb-3">
-                    <p className="font-medium text-sm text-gray-700">Reason:</p>
+                    <p className="font-normal text-sm text-gray-700">Reason:</p>
                     <p className="text-sm text-gray-600">{request.reason}</p>
                   </div>
 
@@ -525,7 +525,7 @@ export function LeaveManagement({
         <Card>
           <CardContent className="text-center py-12">
             <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No leave requests found</h3>
+            <h3 className="text-lg font-normal text-gray-900 mb-2">No leave requests found</h3>
             <p className="text-gray-500">No leave requests match your current filters.</p>
           </CardContent>
         </Card>
@@ -541,7 +541,7 @@ export function LeaveManagement({
             {leaveTypeData.map((type) => (
               <div key={type.id} className="p-4 border rounded-lg">
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-medium">{type.name}</h4>
+                  <h4 className="font-normal">{type.name}</h4>
                   <Badge className={type.color}>
                     {type.code}
                   </Badge>

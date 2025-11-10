@@ -46,7 +46,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
       <PopoverContent className="w-80">
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h4 className="font-medium">Notifications</h4>
+            <h4 className="font-normal">Notifications</h4>
             {unreadCount > 0 && (
               <Button variant="ghost" size="sm" onClick={onMarkAllRead}>
                 Mark all read
@@ -70,7 +70,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({
                 >
                   <div className="flex items-start justify-between">
                     <div className="space-y-1 flex-1">
-                      <p className="text-sm font-medium">{notification.title}</p>
+                      <p className="text-sm font-normal">{notification.title}</p>
                       <p className="text-sm text-muted-foreground">
                         {notification.message}
                       </p>

@@ -24,7 +24,7 @@ export function TouchButton({
   const [isPressed, setIsPressed] = useState(false)
 
   const baseClasses = cn(
-    "inline-flex items-center justify-center rounded-lg font-medium transition-all duration-150",
+    "inline-flex items-center justify-center rounded-lg font-normal transition-all duration-150",
     "touch-manipulation select-none", // Touch optimizations
     "active:scale-95", // Subtle press feedback
     disabled && "opacity-50 cursor-not-allowed"
@@ -164,7 +164,7 @@ export function TouchInput({
   return (
     <div className={cn("w-full", className)}>
       {label && (
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-normal text-gray-700 mb-2">
           {label}
         </label>
       )}

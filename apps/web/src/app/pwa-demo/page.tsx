@@ -136,7 +136,7 @@ export default function PWADemoPage() {
           <div className="flex justify-between items-center h-16">
             <Link href="/" className="flex items-center space-x-2">
               <Smartphone className="h-8 w-8 text-blue-600" />
-              <span className="text-xl font-bold text-gray-900">PWA Demo</span>
+              <span className="text-xl font-medium text-gray-900">PWA Demo</span>
             </Link>
             <nav className="flex space-x-4">
               <Link href="/" className="text-gray-600 hover:text-blue-600 transition-colors">
@@ -151,7 +151,7 @@ export default function PWADemoPage() {
       <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
         {/* PWA Status */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-2xl font-bold mb-6">PWA Status & Features</h2>
+          <h2 className="text-2xl font-medium mb-6">PWA Status & Features</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="text-center p-4 border rounded-lg">
@@ -191,7 +191,7 @@ export default function PWADemoPage() {
 
         {/* Action Buttons */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-2xl font-bold mb-6">Test PWA Features</h2>
+          <h2 className="text-2xl font-medium mb-6">Test PWA Features</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {isInstallable && (
@@ -232,7 +232,7 @@ export default function PWADemoPage() {
 
         {/* PWA Features Info */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-2xl font-bold mb-6">PWA Features Implemented</h2>
+          <h2 className="text-2xl font-medium mb-6">PWA Features Implemented</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
@@ -299,7 +299,7 @@ export default function PWADemoPage() {
 
         {/* Instructions */}
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-          <h2 className="text-xl font-bold text-blue-900 mb-4">How to Test PWA Features</h2>
+          <h2 className="text-xl font-medium text-blue-900 mb-4">How to Test PWA Features</h2>
           <div className="space-y-3 text-sm text-blue-800">
             <p><strong>1. Install as PWA:</strong> Click "Install PWA" button when it appears (may take a few seconds)</p>
             <p><strong>2. Test Offline:</strong> Go to Chrome DevTools → Network → Check "Offline" and refresh</p>

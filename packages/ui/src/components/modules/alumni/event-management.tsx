@@ -231,7 +231,7 @@ export function EventManagement({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Event Management</h2>
+          <h2 className="text-2xl font-medium">Event Management</h2>
           <p className="text-gray-600">Organize and manage alumni events and reunions</p>
         </div>
         <div className="flex gap-2">
@@ -248,16 +248,16 @@ export function EventManagement({
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm font-medium">Event Title *</label>
+                  <label className="text-sm font-normal">Event Title *</label>
                   <Input placeholder="Enter event title" />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Description *</label>
+                  <label className="text-sm font-normal">Description *</label>
                   <Textarea placeholder="Describe the event" rows={3} />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Event Type *</label>
+                    <label className="text-sm font-normal">Event Type *</label>
                     <Select>
                       <SelectTrigger>
                         <SelectValue placeholder="Select type" />
@@ -273,31 +273,31 @@ export function EventManagement({
                     </Select>
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Capacity *</label>
+                    <label className="text-sm font-normal">Capacity *</label>
                     <Input type="number" placeholder="Maximum attendees" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Date *</label>
+                    <label className="text-sm font-normal">Date *</label>
                     <Input type="date" />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Time *</label>
+                    <label className="text-sm font-normal">Time *</label>
                     <Input type="time" />
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Venue *</label>
+                  <label className="text-sm font-normal">Venue *</label>
                   <Input placeholder="Event location" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium">Registration Deadline *</label>
+                    <label className="text-sm font-normal">Registration Deadline *</label>
                     <Input type="date" />
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Fee (₹)</label>
+                    <label className="text-sm font-normal">Fee (₹)</label>
                     <Input type="number" placeholder="0" />
                   </div>
                 </div>
@@ -321,8 +321,8 @@ export function EventManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Events</p>
-                <p className="text-2xl font-bold">{statistics.totalEvents}</p>
+                <p className="text-sm font-normal text-gray-600">Total Events</p>
+                <p className="text-2xl font-medium">{statistics.totalEvents}</p>
               </div>
               <Calendar className="h-8 w-8 text-blue-600" />
             </div>
@@ -332,8 +332,8 @@ export function EventManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Upcoming</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.upcomingEvents}</p>
+                <p className="text-sm font-normal text-gray-600">Upcoming</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.upcomingEvents}</p>
               </div>
               <Clock className="h-8 w-8 text-green-600" />
             </div>
@@ -343,8 +343,8 @@ export function EventManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Registrations</p>
-                <p className="text-2xl font-bold">{statistics.totalRegistrations}</p>
+                <p className="text-sm font-normal text-gray-600">Registrations</p>
+                <p className="text-2xl font-medium">{statistics.totalRegistrations}</p>
               </div>
               <Users className="h-8 w-8 text-purple-600" />
             </div>
@@ -354,8 +354,8 @@ export function EventManagement({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Avg Attendance</p>
-                <p className="text-2xl font-bold">{statistics.avgAttendance.toFixed(0)}</p>
+                <p className="text-sm font-normal text-gray-600">Avg Attendance</p>
+                <p className="text-2xl font-medium">{statistics.avgAttendance.toFixed(0)}</p>
               </div>
               <CheckCircle className="h-8 w-8 text-orange-600" />
             </div>
@@ -474,7 +474,7 @@ export function EventManagement({
                   {/* Event Details */}
                   {event.agenda.length > 0 && (
                     <div className="mb-3">
-                      <p className="font-medium text-sm mb-1">Agenda Highlights</p>
+                      <p className="font-normal text-sm mb-1">Agenda Highlights</p>
                       <div className="flex flex-wrap gap-1">
                         {event.agenda.slice(0, 3).map((item, index) => (
                           <Badge key={index} variant="outline" className="text-xs">
@@ -492,7 +492,7 @@ export function EventManagement({
 
                   {event.speakers && event.speakers.length > 0 && (
                     <div className="mb-3">
-                      <p className="font-medium text-sm mb-1">Speakers</p>
+                      <p className="font-normal text-sm mb-1">Speakers</p>
                       <p className="text-sm text-gray-600">{event.speakers.join(', ')}</p>
                     </div>
                   )}
@@ -500,12 +500,12 @@ export function EventManagement({
                   <div className="flex items-center justify-between text-sm">
                     <div>
                       <span className="text-gray-600">Registration Deadline: </span>
-                      <span className="font-medium">{event.registrationDeadline.toLocaleDateString()}</span>
+                      <span className="font-normal">{event.registrationDeadline.toLocaleDateString()}</span>
                     </div>
                     {event.fee && (
                       <div>
                         <span className="text-gray-600">Fee: </span>
-                        <span className="font-medium">₹{event.fee}</span>
+                        <span className="font-normal">₹{event.fee}</span>
                       </div>
                     )}
                   </div>
@@ -536,7 +536,7 @@ export function EventManagement({
         <Card>
           <CardContent className="text-center py-12">
             <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No events found</h3>
+            <h3 className="text-lg font-normal text-gray-900 mb-2">No events found</h3>
             <p className="text-gray-500">No events match your current filters.</p>
           </CardContent>
         </Card>
@@ -555,7 +555,7 @@ export function EventManagement({
                 .map((registration) => (
                 <div key={registration.id} className="flex items-center justify-between p-3 border rounded-lg">
                   <div>
-                    <h4 className="font-medium">{registration.alumniName}</h4>
+                    <h4 className="font-normal">{registration.alumniName}</h4>
                     <p className="text-sm text-gray-600">{registration.email}</p>
                     <p className="text-sm text-gray-600">Class of {registration.graduationYear}</p>
                   </div>

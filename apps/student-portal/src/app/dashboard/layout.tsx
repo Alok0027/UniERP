@@ -159,14 +159,14 @@ export default function StudentDashboardLayout({
         >
           <div className="flex items-center space-x-4">
             <div className="text-right">
-              <p className="text-sm font-medium">
+              <p className="text-sm font-normal">
                 {session.user?.name}
               </p>
               <p className="text-xs text-green-100">
                 {student?.studentId} • {student?.course}
               </p>
             </div>
-            <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-medium">
+            <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-normal">
               {session.user?.name?.charAt(0)}
             </div>
             <button

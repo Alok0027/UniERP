@@ -210,9 +210,9 @@ export function PaymentGatewayIntegration() {
 
   const getGatewayIcon = (provider: string) => {
     switch (provider) {
-      case 'razorpay': return <div className="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white text-xs font-bold">RZ</div>
-      case 'payu': return <div className="w-8 h-8 bg-green-600 rounded flex items-center justify-center text-white text-xs font-bold">PU</div>
-      case 'phonepe': return <div className="w-8 h-8 bg-purple-600 rounded flex items-center justify-center text-white text-xs font-bold">PP</div>
+      case 'razorpay': return <div className="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white text-xs font-medium">RZ</div>
+      case 'payu': return <div className="w-8 h-8 bg-green-600 rounded flex items-center justify-center text-white text-xs font-medium">PU</div>
+      case 'phonepe': return <div className="w-8 h-8 bg-purple-600 rounded flex items-center justify-center text-white text-xs font-medium">PP</div>
       default: return <CreditCard className="w-8 h-8 text-gray-400" />
     }
   }
@@ -234,7 +234,7 @@ export function PaymentGatewayIntegration() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Payment Gateway Integration</h2>
+          <h2 className="text-3xl font-medium tracking-tight">Payment Gateway Integration</h2>
           <p className="text-muted-foreground">
             Manage payment gateways, transactions, and financial integrations
           </p>
@@ -255,11 +255,11 @@ export function PaymentGatewayIntegration() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Volume</CardTitle>
+            <CardTitle className="text-sm font-normal">Total Volume</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">₹{(totalVolume / 100000).toFixed(1)}L</div>
+            <div className="text-2xl font-medium">₹{(totalVolume / 100000).toFixed(1)}L</div>
             <p className="text-xs text-muted-foreground">
               This month
             </p>
@@ -268,11 +268,11 @@ export function PaymentGatewayIntegration() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Success Rate</CardTitle>
+            <CardTitle className="text-sm font-normal">Success Rate</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{successRate.toFixed(1)}%</div>
+            <div className="text-2xl font-medium">{successRate.toFixed(1)}%</div>
             <p className="text-xs text-muted-foreground">
               +2.1% from last month
             </p>
@@ -281,11 +281,11 @@ export function PaymentGatewayIntegration() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Gateways</CardTitle>
+            <CardTitle className="text-sm font-normal">Active Gateways</CardTitle>
             <Globe className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-2xl font-medium">
               {paymentGateways.filter(g => g.status === 'active').length}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -296,11 +296,11 @@ export function PaymentGatewayIntegration() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Pending Settlements</CardTitle>
+            <CardTitle className="text-sm font-normal">Pending Settlements</CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">₹2.3L</div>
+            <div className="text-2xl font-medium">₹2.3L</div>
             <p className="text-xs text-muted-foreground">
               Expected in 2 days
             </p>
@@ -343,24 +343,24 @@ export function PaymentGatewayIntegration() {
                 <CardContent>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                     <div>
-                      <span className="text-sm font-medium">Monthly Volume:</span>
-                      <p className="text-lg font-bold">₹{(gateway.monthlyVolume / 100000).toFixed(1)}L</p>
+                      <span className="text-sm font-normal">Monthly Volume:</span>
+                      <p className="text-lg font-medium">₹{(gateway.monthlyVolume / 100000).toFixed(1)}L</p>
                     </div>
                     <div>
-                      <span className="text-sm font-medium">Success Rate:</span>
-                      <p className="text-lg font-bold">{gateway.successRate}%</p>
+                      <span className="text-sm font-normal">Success Rate:</span>
+                      <p className="text-lg font-medium">{gateway.successRate}%</p>
                     </div>
                     <div>
-                      <span className="text-sm font-medium">Environment:</span>
+                      <span className="text-sm font-normal">Environment:</span>
                       <p className="text-sm">{gateway.isLive ? 'Live' : 'Test'}</p>
                     </div>
                     <div>
-                      <span className="text-sm font-medium">API Key:</span>
+                      <span className="text-sm font-normal">API Key:</span>
                       <p className="text-sm font-mono">{gateway.apiKey || 'Not configured'}</p>
                     </div>
                   </div>
                   <div className="mb-4">
-                    <span className="text-sm font-medium">Supported Methods:</span>
+                    <span className="text-sm font-normal">Supported Methods:</span>
                     <div className="flex flex-wrap gap-1 mt-1">
                       {gateway.supportedMethods.map((method) => (
                         <Badge key={method} variant="outline" className="text-xs">
@@ -456,19 +456,19 @@ export function PaymentGatewayIntegration() {
                       <TableRow key={transaction.id}>
                         <TableCell>
                           <div>
-                            <div className="font-medium">{transaction.id}</div>
+                            <div className="font-normal">{transaction.id}</div>
                             <div className="text-sm text-muted-foreground">{transaction.orderId}</div>
                           </div>
                         </TableCell>
                         <TableCell>
                           <div>
-                            <div className="font-medium">{transaction.studentName}</div>
+                            <div className="font-normal">{transaction.studentName}</div>
                             <div className="text-sm text-muted-foreground">{transaction.studentId}</div>
                           </div>
                         </TableCell>
                         <TableCell>
                           <div>
-                            <div className="font-medium">₹{transaction.amount.toLocaleString()}</div>
+                            <div className="font-normal">₹{transaction.amount.toLocaleString()}</div>
                             <div className="text-sm text-muted-foreground">Fee: ₹{transaction.fee}</div>
                           </div>
                         </TableCell>
@@ -535,7 +535,7 @@ export function PaymentGatewayIntegration() {
                     <div className="flex justify-between items-center">
                       <div>
                         <span className="text-sm text-muted-foreground">Processing Fee:</span>
-                        <p className="font-medium">{method.processingFee}%</p>
+                        <p className="font-normal">{method.processingFee}%</p>
                       </div>
                       <Button size="sm" variant="outline">
                         Configure
@@ -578,23 +578,23 @@ export function PaymentGatewayIntegration() {
                 <div className="space-y-4">
                   <div className="flex justify-between">
                     <span className="text-sm">Total Transactions</span>
-                    <span className="font-medium">{transactions.length}</span>
+                    <span className="font-normal">{transactions.length}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">Successful</span>
-                    <span className="font-medium text-green-600">
+                    <span className="font-normal text-green-600">
                       {transactions.filter(t => t.status === 'success').length}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">Failed</span>
-                    <span className="font-medium text-red-600">
+                    <span className="font-normal text-red-600">
                       {transactions.filter(t => t.status === 'failed').length}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-sm">Pending</span>
-                    <span className="font-medium text-yellow-600">
+                    <span className="font-normal text-yellow-600">
                       {transactions.filter(t => t.status === 'pending').length}
                     </span>
                   </div>

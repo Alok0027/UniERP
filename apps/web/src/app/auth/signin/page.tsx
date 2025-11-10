@@ -76,7 +76,7 @@ export default function SignInPage() {
               <GraduationCap className="w-6 h-6 text-white" />
             </div>
           </div>
-          <CardTitle className="text-2xl font-bold">College ERP System</CardTitle>
+          <CardTitle className="text-2xl font-medium">College ERP System</CardTitle>
           <CardDescription>
             Sign in to access your account
           </CardDescription>

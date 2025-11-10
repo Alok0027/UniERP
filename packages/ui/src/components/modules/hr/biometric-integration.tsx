@@ -239,7 +239,7 @@ export function BiometricIntegration({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Biometric Integration</h2>
+          <h2 className="text-2xl font-medium">Biometric Integration</h2>
           <p className="text-gray-600">Manage biometric devices and attendance tracking</p>
         </div>
         <div className="flex gap-2">
@@ -256,7 +256,7 @@ export function BiometricIntegration({
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm font-medium">Employee</label>
+                  <label className="text-sm font-normal">Employee</label>
                   <Select>
                     <SelectTrigger>
                       <SelectValue placeholder="Select employee" />
@@ -269,7 +269,7 @@ export function BiometricIntegration({
                   </Select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Biometric Type</label>
+                  <label className="text-sm font-normal">Biometric Type</label>
                   <Select>
                     <SelectTrigger>
                       <SelectValue placeholder="Select type" />
@@ -304,8 +304,8 @@ export function BiometricIntegration({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Online Devices</p>
-                <p className="text-2xl font-bold text-green-600">{statistics.onlineDevices}</p>
+                <p className="text-sm font-normal text-gray-600">Online Devices</p>
+                <p className="text-2xl font-medium text-green-600">{statistics.onlineDevices}</p>
               </div>
               <Wifi className="h-8 w-8 text-green-600" />
             </div>
@@ -315,8 +315,8 @@ export function BiometricIntegration({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Present Today</p>
-                <p className="text-2xl font-bold">{statistics.presentEmployees}</p>
+                <p className="text-sm font-normal text-gray-600">Present Today</p>
+                <p className="text-2xl font-medium">{statistics.presentEmployees}</p>
               </div>
               <Users className="h-8 w-8 text-blue-600" />
             </div>
@@ -326,8 +326,8 @@ export function BiometricIntegration({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Enrollment Rate</p>
-                <p className="text-2xl font-bold">{statistics.enrollmentRate.toFixed(0)}%</p>
+                <p className="text-sm font-normal text-gray-600">Enrollment Rate</p>
+                <p className="text-2xl font-medium">{statistics.enrollmentRate.toFixed(0)}%</p>
               </div>
               <Fingerprint className="h-8 w-8 text-purple-600" />
             </div>
@@ -337,8 +337,8 @@ export function BiometricIntegration({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Today's Records</p>
-                <p className="text-2xl font-bold">{recordData.length}</p>
+                <p className="text-sm font-normal text-gray-600">Today's Records</p>
+                <p className="text-2xl font-medium">{recordData.length}</p>
               </div>
               <Clock className="h-8 w-8 text-orange-600" />
             </div>
@@ -356,7 +356,7 @@ export function BiometricIntegration({
             {deviceData.map((device) => (
               <div key={device.id} className="p-4 border rounded-lg">
                 <div className="flex items-center justify-between mb-3">
-                  <h4 className="font-medium">{device.name}</h4>
+                  <h4 className="font-normal">{device.name}</h4>
                   <Badge className={getStatusColor(device.status)}>
                     <div className="flex items-center gap-1">
                       {device.status === 'online' ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
@@ -423,7 +423,7 @@ export function BiometricIntegration({
                     {getVerificationIcon(record.verificationMethod)}
                   </div>
                   <div>
-                    <p className="font-medium text-sm">{record.employeeName}</p>
+                    <p className="font-normal text-sm">{record.employeeName}</p>
                     <p className="text-xs text-gray-600">{record.deviceName}</p>
                   </div>
                 </div>
@@ -471,7 +471,7 @@ export function BiometricIntegration({
               <div key={employee.id} className="flex items-center justify-between p-3 border rounded-lg">
                 <div className="flex items-center gap-3">
                   <div>
-                    <p className="font-medium">{employee.name}</p>
+                    <p className="font-normal">{employee.name}</p>
                     <p className="text-sm text-gray-600">{employee.employeeId} • {employee.department}</p>
                   </div>
                   <Badge className={getEmployeeStatusColor(employee.status)}>

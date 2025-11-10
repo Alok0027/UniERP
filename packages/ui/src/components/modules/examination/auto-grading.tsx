@@ -106,7 +106,7 @@ export function AutoGrading({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold">Auto Grading System</h2>
+          <h2 className="text-2xl font-medium">Auto Grading System</h2>
           <p className="text-gray-600">AI-powered automatic grading and evaluation</p>
         </div>
         <Button 
@@ -124,7 +124,7 @@ export function AutoGrading({
           <CardContent className="pt-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Grading Progress</span>
+                <span className="text-sm font-normal">Grading Progress</span>
                 <span className="text-sm text-gray-500">{gradingProgress}%</span>
               </div>
               <Progress value={gradingProgress} className="w-full" />
@@ -143,8 +143,8 @@ export function AutoGrading({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Submissions</p>
-                <p className="text-2xl font-bold">{gradingStats.totalSubmissions}</p>
+                <p className="text-sm font-normal text-gray-600">Total Submissions</p>
+                <p className="text-2xl font-medium">{gradingStats.totalSubmissions}</p>
               </div>
               <FileText className="h-8 w-8 text-blue-600" />
             </div>
@@ -154,8 +154,8 @@ export function AutoGrading({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Completed</p>
-                <p className="text-2xl font-bold text-green-600">{gradingStats.completed}</p>
+                <p className="text-sm font-normal text-gray-600">Completed</p>
+                <p className="text-2xl font-medium text-green-600">{gradingStats.completed}</p>
               </div>
               <CheckCircle className="h-8 w-8 text-green-600" />
             </div>
@@ -165,8 +165,8 @@ export function AutoGrading({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">In Progress</p>
-                <p className="text-2xl font-bold text-yellow-600">{gradingStats.inProgress}</p>
+                <p className="text-sm font-normal text-gray-600">In Progress</p>
+                <p className="text-2xl font-medium text-yellow-600">{gradingStats.inProgress}</p>
               </div>
               <Clock className="h-8 w-8 text-yellow-600" />
             </div>
@@ -176,8 +176,8 @@ export function AutoGrading({
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Average Score</p>
-                <p className="text-2xl font-bold">{gradingStats.averageScore.toFixed(1)}%</p>
+                <p className="text-sm font-normal text-gray-600">Average Score</p>
+                <p className="text-2xl font-medium">{gradingStats.averageScore.toFixed(1)}%</p>
               </div>
               <BarChart3 className="h-8 w-8 text-purple-600" />
             </div>
@@ -201,7 +201,7 @@ export function AutoGrading({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div>
-                      <h3 className="font-medium">{submission.studentName}</h3>
+                      <h3 className="font-normal">{submission.studentName}</h3>
                       <p className="text-sm text-gray-500">ID: {submission.studentId}</p>
                     </div>
                     <Badge className={getGradeColor(submission.grade)}>
@@ -209,7 +209,7 @@ export function AutoGrading({
                     </Badge>
                   </div>
                   <div className="text-right">
-                    <div className="text-lg font-bold">
+                    <div className="text-lg font-medium">
                       {submission.totalMarks}/{submission.maxMarks}
                     </div>
                     <div className="text-sm text-gray-500">
@@ -257,13 +257,13 @@ export function AutoGrading({
                 <div key={answer.questionId} className="border rounded-lg p-4">
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium">Question {index + 1}</span>
+                      <span className="font-normal">Question {index + 1}</span>
                       <Badge variant={answer.isCorrect ? 'default' : 'destructive'}>
                         {answer.marks}/{answer.maxMarks} marks
                       </Badge>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className={cn("text-sm font-medium", getConfidenceColor(answer.confidence))}>
+                      <span className={cn("text-sm font-normal", getConfidenceColor(answer.confidence))}>
                         {answer.confidence}% confidence
                       </span>
                       {answer.isCorrect ? 
@@ -275,18 +275,18 @@ export function AutoGrading({
                   
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <p className="font-medium text-gray-700">Student Answer:</p>
+                      <p className="font-normal text-gray-700">Student Answer:</p>
                       <p className="text-gray-600 bg-gray-50 p-2 rounded">{answer.studentAnswer}</p>
                     </div>
                     <div>
-                      <p className="font-medium text-gray-700">Correct Answer:</p>
+                      <p className="font-normal text-gray-700">Correct Answer:</p>
                       <p className="text-gray-600 bg-green-50 p-2 rounded">{answer.correctAnswer}</p>
                     </div>
                   </div>
                   
                   {answer.feedback && (
                     <div className="mt-2">
-                      <p className="font-medium text-gray-700">AI Feedback:</p>
+                      <p className="font-normal text-gray-700">AI Feedback:</p>
                       <p className="text-gray-600 bg-blue-50 p-2 rounded text-sm">{answer.feedback}</p>
                     </div>
                   )}
