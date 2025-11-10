@@ -2,6 +2,14 @@
   "extends": "../../packages/typescript-config/nextjs.json",
   "compilerOptions": {
     "downlevelIteration": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@college-erp/ui": ["../../packages/ui/src"],
+      "@college-erp/database": ["../../packages/database/src"],
+      "@college-erp/auth": ["../../packages/auth/src"],
+      "@college-erp/utils": ["../../packages/utils/src"]
+    },
     "plugins": [
       {
         "name": "next"
