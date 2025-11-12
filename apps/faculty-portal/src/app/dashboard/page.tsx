@@ -96,7 +96,7 @@ export default function FacultyDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Welcome Section */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg p-6 text-white">
+      <div className="bg-gradient-to-r from-blue-700 to-blue-800 rounded-lg p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-medium">Welcome back, {profile?.name}!</h1>
@@ -191,8 +191,8 @@ export default function FacultyDashboardPage() {
                     </div>
                     <div className={`px-2 py-1 text-xs rounded-full ${
                       schedule.type === 'lecture' ? 'bg-blue-100 text-blue-800' :
-                      schedule.type === 'practical' ? 'bg-green-100 text-green-800' :
-                      schedule.type === 'consultation' ? 'bg-purple-100 text-purple-800' :
+                      schedule.type === 'practical' ? 'bg-blue-100 text-green-800' :
+                      schedule.type === 'consultation' ? 'bg-blue-200 text-purple-800' :
                       'bg-gray-100 text-gray-800'
                     }`}>
                       {schedule.type}
@@ -221,9 +221,9 @@ export default function FacultyDashboardPage() {
                   >
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                       action.color === 'blue' ? 'bg-blue-100 text-blue-600' :
-                      action.color === 'green' ? 'bg-green-100 text-green-600' :
+                      action.color === 'green' ? 'bg-blue-100 text-blue-600' :
                       action.color === 'yellow' ? 'bg-yellow-100 text-yellow-600' :
-                      'bg-purple-100 text-purple-600'
+                      'bg-blue-200 text-blue-700'
                     }`}>
                       <action.icon className="w-4 h-4" />
                     </div>
@@ -278,8 +278,8 @@ export default function FacultyDashboardPage() {
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
                     activity.type === 'grading' ? 'bg-yellow-100 text-yellow-600' :
                     activity.type === 'assignment' ? 'bg-blue-100 text-blue-600' :
-                    activity.type === 'attendance' ? 'bg-green-100 text-green-600' :
-                    'bg-purple-100 text-purple-600'
+                    activity.type === 'attendance' ? 'bg-blue-100 text-blue-600' :
+                    'bg-blue-200 text-blue-700'
                   }`}>
                     {activity.type === 'grading' && <Award className="w-4 h-4" />}
                     {activity.type === 'assignment' && <ClipboardList className="w-4 h-4" />}
@@ -289,7 +289,7 @@ export default function FacultyDashboardPage() {
                   <div className={`px-2 py-1 text-xs rounded-full ${
                     activity.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
                     activity.status === 'submitted' ? 'bg-blue-100 text-blue-800' :
-                    activity.status === 'marked' ? 'bg-green-100 text-green-800' :
+                    activity.status === 'marked' ? 'bg-blue-100 text-green-800' :
                     'bg-gray-100 text-gray-800'
                   }`}>
                     {activity.status}
@@ -328,7 +328,7 @@ export default function FacultyDashboardPage() {
                   </div>
                   <div className="flex justify-between">
                     <span>Avg. Attendance:</span>
-                    <span className="font-normal text-green-600">89%</span>
+                    <span className="font-normal text-blue-600">89%</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Pending Grading:</span>

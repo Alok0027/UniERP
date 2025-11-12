@@ -17,6 +17,8 @@
     "dev:faculty": "cd apps/faculty-portal && pnpm dev --port 3002",
     "dev:parent": "cd apps/parent-portal && pnpm dev --port 3004",
     "fix": "node scripts/fix-compilation.js",
+    "theme:apply": "node scripts/apply-consistent-theme.js",
+    "theme:verify": "node scripts/verify-light-theme.js",
     "start:admin": "node scripts/dev-server.js start admin",
     "start:faculty": "node scripts/dev-server.js start faculty",
     "start:student": "node scripts/dev-server.js start student",

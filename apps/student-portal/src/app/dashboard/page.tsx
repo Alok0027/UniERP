@@ -79,7 +79,7 @@ export default function StudentDashboardPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
       </div>
     )
   }
@@ -89,17 +89,17 @@ export default function StudentDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Welcome Section */}
-      <div className="bg-gradient-to-r from-green-600 to-emerald-600 rounded-lg p-6 text-white">
+      <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-medium">Welcome back, {profile?.name}!</h1>
-            <p className="text-green-100 mt-1">
+            <p className="text-blue-100 mt-1">
               {profile?.studentId} • {profile?.course} • Semester {profile?.semester}
             </p>
           </div>
           <div className="text-right">
             <div className="text-3xl font-medium">{profile?.cgpa}</div>
-            <div className="text-sm text-green-100">Current CGPA</div>
+            <div className="text-sm text-blue-100">Current CGPA</div>
           </div>
         </div>
       </div>
@@ -170,8 +170,8 @@ export default function StudentDashboardPage() {
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
                       activity.type === 'exam' ? 'bg-blue-100 text-blue-600' :
                       activity.type === 'assignment' ? 'bg-yellow-100 text-yellow-600' :
-                      activity.type === 'result' ? 'bg-green-100 text-green-600' :
-                      'bg-purple-100 text-purple-600'
+                      activity.type === 'result' ? 'bg-blue-100 text-blue-600' :
+                      'bg-blue-200 text-blue-700'
                     }`}>
                       {activity.type === 'exam' && <Clock className="w-5 h-5" />}
                       {activity.type === 'assignment' && <FileText className="w-5 h-5" />}
@@ -188,7 +188,7 @@ export default function StudentDashboardPage() {
                     <div className={`px-2 py-1 text-xs rounded-full ${
                       activity.status === 'upcoming' ? 'bg-blue-100 text-blue-800' :
                       activity.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                      activity.status === 'published' ? 'bg-green-100 text-green-800' :
+                      activity.status === 'published' ? 'bg-blue-100 text-green-800' :
                       'bg-gray-100 text-gray-800'
                     }`}>
                       {activity.status}
@@ -216,9 +216,9 @@ export default function StudentDashboardPage() {
                   >
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                       action.color === 'blue' ? 'bg-blue-100 text-blue-600' :
-                      action.color === 'green' ? 'bg-green-100 text-green-600' :
+                      action.color === 'green' ? 'bg-blue-100 text-blue-600' :
                       action.color === 'yellow' ? 'bg-yellow-100 text-yellow-600' :
-                      'bg-purple-100 text-purple-600'
+                      'bg-blue-200 text-blue-700'
                     }`}>
                       <action.icon className="w-4 h-4" />
                     </div>
@@ -276,7 +276,7 @@ export default function StudentDashboardPage() {
                       <div className="text-xs bg-blue-100 text-blue-800 p-1 rounded">
                         09:00 - Data Structures
                       </div>
-                      <div className="text-xs bg-green-100 text-green-800 p-1 rounded">
+                      <div className="text-xs bg-blue-100 text-green-800 p-1 rounded">
                         11:00 - Database Systems
                       </div>
                     </>

@@ -64,7 +64,7 @@ export default function AdminSignInPage() {
         {/* Login Card */}
         <div className="bg-white shadow-lg rounded-lg">
           <div className="p-6 text-center border-b">
-            <h2 className="text-xl font-semibold text-purple-600">Admin Portal</h2>
+            <h2 className="text-xl font-semibold text-blue-700">Admin Portal</h2>
             <p className="text-gray-600 text-sm">Administrative access to the complete ERP system</p>
           </div>
           <div className="p-6">
@@ -163,7 +163,7 @@ export default function AdminSignInPage() {
             <a href="/faculty-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-blue-600 hover:bg-gray-50">
               Faculty Portal
             </a>
-            <a href="/student-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-green-600 hover:bg-gray-50">
+            <a href="/student-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-blue-600 hover:bg-gray-50">
               Student Portal
             </a>
             <a href="/parent-portal/auth/signin" className="text-xs bg-white border px-3 py-2 rounded-lg text-orange-600 hover:bg-gray-50">

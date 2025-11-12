@@ -82,7 +82,7 @@ export default function AdminDashboardPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
       </div>
     )
   }
@@ -92,17 +92,17 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Welcome Section */}
-      <div className="bg-gradient-to-r from-purple-600 to-violet-600 rounded-lg p-6 text-white">
+      <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-medium">Admin Control Center</h1>
-            <p className="text-purple-100 mt-1">
+            <p className="text-blue-100 mt-1">
               Complete oversight of College ERP System • {session?.user?.role}
             </p>
           </div>
           <div className="text-right">
             <div className="text-3xl font-medium">{overview?.systemUptime}%</div>
-            <div className="text-sm text-purple-100">System Uptime</div>
+            <div className="text-sm text-blue-100">System Uptime</div>
           </div>
         </div>
       </div>
@@ -178,7 +178,7 @@ export default function AdminDashboardPage() {
                       </div>
                     </div>
                     <div className={`px-2 py-1 text-xs rounded-full ${
-                      health.status === 'healthy' ? 'bg-green-100 text-green-800' :
+                      health.status === 'healthy' ? 'bg-blue-100 text-green-800' :
                       health.status === 'warning' ? 'bg-yellow-100 text-yellow-800' :
                       'bg-red-100 text-red-800'
                     }`}>
@@ -247,7 +247,7 @@ export default function AdminDashboardPage() {
                   <div className="flex justify-between">
                     <span>Uptime:</span>
                     <span className={`font-normal ${
-                      module.uptime >= 99 ? 'text-green-600' :
+                      module.uptime >= 99 ? 'text-blue-600' :
                       module.uptime >= 95 ? 'text-yellow-600' :
                       'text-red-600'
                     }`}>
@@ -257,7 +257,7 @@ export default function AdminDashboardPage() {
                   <div className="flex justify-between">
                     <span>Status:</span>
                     <span className={`font-normal capitalize ${
-                      module.status === 'active' ? 'text-green-600' :
+                      module.status === 'active' ? 'text-blue-600' :
                       module.status === 'maintenance' ? 'text-yellow-600' :
                       'text-red-600'
                     }`}>
@@ -325,7 +325,7 @@ export default function AdminDashboardPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Data Integrity:</span>
-                <span className="font-normal text-green-600">100%</span>
+                <span className="font-normal text-blue-600">100%</span>
               </div>
             </div>
           </CardContent>
@@ -339,7 +339,7 @@ export default function AdminDashboardPage() {
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">SSL Certificate:</span>
-                <span className="font-normal text-green-600">Valid</span>
+                <span className="font-normal text-blue-600">Valid</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Last Security Scan:</span>
@@ -347,7 +347,7 @@ export default function AdminDashboardPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Threats Detected:</span>
-                <span className="font-normal text-green-600">0</span>
+                <span className="font-normal text-blue-600">0</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Failed Login Attempts:</span>
@@ -355,7 +355,7 @@ export default function AdminDashboardPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Security Score:</span>
-                <span className="font-normal text-green-600">A+</span>
+                <span className="font-normal text-blue-600">A+</span>
               </div>
             </div>
           </CardContent>
