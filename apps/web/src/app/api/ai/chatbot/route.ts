@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
-import { authOptions } from '../../../../../lib/auth'
-import { ChatbotService } from '../../../../../lib/ai-services'
-import { createSuccessResponse, createErrorResponse } from '../../../../../lib/api-utils'
+import { authOptions } from '@college-erp/auth'
+import { db } from '@college-erp/database'
 
 export async function POST(request: NextRequest) {
   try {
@@ -80,19 +79,6 @@ async function processUserMessage(message: string, context: any, user: any) {
       ]
       break
 
-    case 'FEE_QUERY':
-      response = await handleFeeQuery(message, user)
-      suggestions = [
-        'What are my pending fees?',
-        'Show fee payment history',
-        'When is the next fee due date?'
-      ]
-      actions = [
-        { type: 'PAY_FEES', label: 'Pay Fees', url: '/fees' },
-        { type: 'VIEW_FEE_HISTORY', label: 'View History', url: '/fees/history' }
-      ]
-      break
-
     case 'EXAM_QUERY':
       response = await handleExamQuery(message, user)
       suggestions = [
@@ -115,44 +101,6 @@ async function processUserMessage(message: string, context: any, user: any) {
       ]
       actions = [
         { type: 'VIEW_TIMETABLE', label: 'View Full Timetable', url: '/timetable' }
-      ]
-      break
-
-    case 'LIBRARY_QUERY':
-      response = await handleLibraryQuery(message, user)
-      suggestions = [
-        'Search for books',
-        'Show my issued books',
-        'What are the library timings?'
-      ]
-      actions = [
-        { type: 'SEARCH_BOOKS', label: 'Search Books', url: '/library' },
-        { type: 'VIEW_ISSUED_BOOKS', label: 'My Books', url: '/library/issued' }
-      ]
-      break
-
-    case 'HOSTEL_QUERY':
-      response = await handleHostelQuery(message, user)
-      suggestions = [
-        'Show my room details',
-        'How to apply for room change?',
-        'What are hostel rules?'
-      ]
-      actions = [
-        { type: 'VIEW_ROOM_DETAILS', label: 'Room Details', url: '/hostel' }
-      ]
-      break
-
-    case 'TRANSPORT_QUERY':
-      response = await handleTransportQuery(message, user)
-      suggestions = [
-        'Show bus routes',
-        'What time does my bus arrive?',
-        'How to book transport?'
-      ]
-      actions = [
-        { type: 'VIEW_ROUTES', label: 'View Routes', url: '/transport' },
-        { type: 'BOOK_TRANSPORT', label: 'Book Transport', url: '/transport/book' }
       ]
       break
 
@@ -182,10 +130,10 @@ async function processUserMessage(message: string, context: any, user: any) {
       response = "I'm sorry, I didn't understand your question. Could you please rephrase it or choose from the suggestions below?"
       suggestions = [
         'Check my attendance',
-        'Show pending fees',
         'View exam results',
         'Today\'s timetable',
-        'Library books',
+        'Academic progress',
+        'Assignment updates',
         'Contact support'
       ]
   }
@@ -210,11 +158,6 @@ function analyzeIntent(message: string): string {
     return 'ATTENDANCE_QUERY'
   }
   
-  // Fee related keywords
-  if (lowerMessage.includes('fee') || lowerMessage.includes('payment') || lowerMessage.includes('due') || lowerMessage.includes('pay')) {
-    return 'FEE_QUERY'
-  }
-  
   // Exam related keywords
   if (lowerMessage.includes('exam') || lowerMessage.includes('result') || lowerMessage.includes('marks') || lowerMessage.includes('grade') || lowerMessage.includes('gpa')) {
     return 'EXAM_QUERY'
@@ -223,21 +166,6 @@ function analyzeIntent(message: string): string {
   // Timetable related keywords
   if (lowerMessage.includes('timetable') || lowerMessage.includes('schedule') || lowerMessage.includes('class') || lowerMessage.includes('today') || lowerMessage.includes('tomorrow')) {
     return 'TIMETABLE_QUERY'
-  }
-  
-  // Library related keywords
-  if (lowerMessage.includes('library') || lowerMessage.includes('book') || lowerMessage.includes('issued') || lowerMessage.includes('return')) {
-    return 'LIBRARY_QUERY'
-  }
-  
-  // Hostel related keywords
-  if (lowerMessage.includes('hostel') || lowerMessage.includes('room') || lowerMessage.includes('accommodation')) {
-    return 'HOSTEL_QUERY'
-  }
-  
-  // Transport related keywords
-  if (lowerMessage.includes('transport') || lowerMessage.includes('bus') || lowerMessage.includes('route')) {
-    return 'TRANSPORT_QUERY'
   }
   
   // Technical support keywords
@@ -260,12 +188,8 @@ function calculateConfidence(message: string, intent: string): number {
 function getKeywordsForIntent(intent: string): string[] {
   const keywordMap = {
     'ATTENDANCE_QUERY': ['attendance', 'present', 'absent', 'class', 'lecture'],
-    'FEE_QUERY': ['fee', 'payment', 'due', 'pay', 'amount', 'pending'],
     'EXAM_QUERY': ['exam', 'result', 'marks', 'grade', 'gpa', 'score'],
     'TIMETABLE_QUERY': ['timetable', 'schedule', 'class', 'today', 'tomorrow'],
-    'LIBRARY_QUERY': ['library', 'book', 'issued', 'return', 'search'],
-    'HOSTEL_QUERY': ['hostel', 'room', 'accommodation', 'mess'],
-    'TRANSPORT_QUERY': ['transport', 'bus', 'route', 'timing'],
     'TECHNICAL_SUPPORT': ['password', 'login', 'error', 'problem', 'help']
   }
   

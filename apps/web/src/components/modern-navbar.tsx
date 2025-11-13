@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { useState } from 'react'
 import { Button } from '@college-erp/ui'
 import { Menu, X, ChevronDown, GraduationCap } from 'lucide-react'
@@ -16,14 +17,20 @@ export function ModernNavbar() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                <GraduationCap className="h-6 w-6 text-white" />
-              </div>
-              <div>
-                <span className="text-xl font-medium text-gray-900">UniERP</span>
-                <div className="text-xs text-blue-600 font-normal">®</div>
-              </div>
+            <Link href="/" className="flex items-center">
+              <Image
+                src="/logo.jpeg"
+                alt="College ERP System Logo"
+                width={96}
+                height={68}
+                className="rounded-lg"
+                style={{
+                  width: '96px',
+                  height: '68px',
+                  objectFit: 'contain'
+                }}
+                priority
+              />
             </Link>
           </div>
 

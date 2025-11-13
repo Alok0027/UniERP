@@ -26,46 +26,13 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
 import { Button } from '@college-erp/ui'
 
-// Mock function to fetch admin dashboard data
+// Function to fetch admin dashboard data from API
 const fetchAdminDashboard = async () => {
-  return {
-    overview: {
-      totalStudents: 2547,
-      totalFaculty: 142,
-      totalStaff: 89,
-      totalRevenue: 12500000,
-      activeCourses: 28,
-      pendingApplications: 156,
-      systemUptime: 99.8,
-      dataIntegrity: 100
-    },
-    recentActivity: [
-      { type: 'admission', title: '25 new applications received', time: '2 hours ago', priority: 'medium' },
-      { type: 'payment', title: 'Fee collection: ₹2.5L today', time: '4 hours ago', priority: 'high' },
-      { type: 'system', title: 'Database backup completed', time: '6 hours ago', priority: 'low' },
-      { type: 'alert', title: '3 students with low attendance', time: '8 hours ago', priority: 'medium' }
-    ],
-    systemHealth: {
-      database: { status: 'healthy', uptime: 99.9, lastBackup: '2 hours ago' },
-      api: { status: 'healthy', responseTime: 120, requests: 15420 },
-      storage: { status: 'warning', usage: 78, capacity: '2TB' },
-      network: { status: 'healthy', bandwidth: 95, latency: 15 }
-    },
-    quickStats: [
-      { title: 'Today\'s Attendance', value: '89.5%', change: '+2.1%', trend: 'up' },
-      { title: 'Fee Collection Rate', value: '87.3%', change: '+5.2%', trend: 'up' },
-      { title: 'System Performance', value: '98.2%', change: '-0.3%', trend: 'down' },
-      { title: 'User Satisfaction', value: '4.6/5', change: '+0.2', trend: 'up' }
-    ],
-    moduleStatus: [
-      { name: 'Student Portal', status: 'active', users: 2547, uptime: 99.8 },
-      { name: 'Faculty Portal', status: 'active', users: 142, uptime: 99.9 },
-      { name: 'Admin Portal', status: 'active', users: 15, uptime: 100 },
-      { name: 'Mobile App', status: 'maintenance', users: 1890, uptime: 95.2 },
-      { name: 'Library System', status: 'active', users: 890, uptime: 99.5 },
-      { name: 'Fee Management', status: 'active', users: 2547, uptime: 99.7 }
-    ]
+  const response = await fetch('/api/dashboard')
+  if (!response.ok) {
+    throw new Error('Failed to fetch dashboard data')
   }
+  return response.json()
 }
 
 export default function AdminDashboardPage() {
@@ -82,7 +49,7 @@ export default function AdminDashboardPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
       </div>
     )
   }
@@ -92,17 +59,39 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Welcome Section */}
-      <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg p-6 text-white">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-medium">Admin Control Center</h1>
-            <p className="text-blue-100 mt-1">
-              Complete oversight of College ERP System • {session?.user?.role}
-            </p>
-          </div>
-          <div className="text-right">
-            <div className="text-3xl font-medium">{overview?.systemUptime}%</div>
-            <div className="text-sm text-blue-100">System Uptime</div>
+      <div className="bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-700 rounded-2xl p-8 text-white shadow-2xl relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-4 right-4 w-32 h-32 bg-white rounded-full blur-3xl"></div>
+          <div className="absolute bottom-4 left-4 w-24 h-24 bg-purple-300 rounded-full blur-2xl"></div>
+        </div>
+        <div className="relative z-10">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold mb-2">Admin Control Center</h1>
+              <p className="text-purple-100 text-lg">
+                Complete oversight of College ERP System • {session?.user?.role}
+              </p>
+              <div className="flex items-center gap-4 mt-4">
+                <div className="flex items-center gap-2 bg-white/20 rounded-full px-3 py-1 text-sm">
+                  <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                  System Online
+                </div>
+                <div className="text-sm text-purple-200">
+                  Last updated: {new Date().toLocaleTimeString()}
+                </div>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-4xl font-bold mb-1">{overview?.systemUptime}%</div>
+              <div className="text-purple-200 text-sm">System Uptime</div>
+              <div className="w-24 h-2 bg-white/20 rounded-full mt-2">
+                <div 
+                  className="h-full bg-gradient-to-r from-green-400 to-emerald-400 rounded-full transition-all duration-1000"
+                  style={{ width: `${overview?.systemUptime || 0}%` }}
+                ></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -113,7 +102,7 @@ export default function AdminDashboardPage() {
           title="Total Students"
           value={overview?.totalStudents?.toLocaleString() || '0'}
           icon={GraduationCap}
-          color="blue"
+          color="purple"
         />
         <StatsCard
           title="Faculty & Staff"
@@ -178,7 +167,7 @@ export default function AdminDashboardPage() {
                       </div>
                     </div>
                     <div className={`px-2 py-1 text-xs rounded-full ${
-                      health.status === 'healthy' ? 'bg-blue-100 text-green-800' :
+                      health.status === 'healthy' ? 'bg-purple-100 text-green-800' :
                       health.status === 'warning' ? 'bg-yellow-100 text-yellow-800' :
                       'bg-red-100 text-red-800'
                     }`}>
@@ -247,7 +236,7 @@ export default function AdminDashboardPage() {
                   <div className="flex justify-between">
                     <span>Uptime:</span>
                     <span className={`font-normal ${
-                      module.uptime >= 99 ? 'text-blue-600' :
+                      module.uptime >= 99 ? 'text-purple-600' :
                       module.uptime >= 95 ? 'text-yellow-600' :
                       'text-red-600'
                     }`}>
@@ -257,7 +246,7 @@ export default function AdminDashboardPage() {
                   <div className="flex justify-between">
                     <span>Status:</span>
                     <span className={`font-normal capitalize ${
-                      module.status === 'active' ? 'text-blue-600' :
+                      module.status === 'active' ? 'text-purple-600' :
                       module.status === 'maintenance' ? 'text-yellow-600' :
                       'text-red-600'
                     }`}>
@@ -325,7 +314,7 @@ export default function AdminDashboardPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Data Integrity:</span>
-                <span className="font-normal text-blue-600">100%</span>
+                <span className="font-normal text-purple-600">100%</span>
               </div>
             </div>
           </CardContent>
@@ -339,7 +328,7 @@ export default function AdminDashboardPage() {
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">SSL Certificate:</span>
-                <span className="font-normal text-blue-600">Valid</span>
+                <span className="font-normal text-purple-600">Valid</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Last Security Scan:</span>
@@ -347,7 +336,7 @@ export default function AdminDashboardPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Threats Detected:</span>
-                <span className="font-normal text-blue-600">0</span>
+                <span className="font-normal text-purple-600">0</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Failed Login Attempts:</span>
@@ -355,7 +344,7 @@ export default function AdminDashboardPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Security Score:</span>
-                <span className="font-normal text-blue-600">A+</span>
+                <span className="font-normal text-purple-600">A+</span>
               </div>
             </div>
           </CardContent>

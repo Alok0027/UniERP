@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { Heart, Eye, EyeOff, User, Lock } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { Heart, Eye, EyeOff, User, Lock, ArrowLeft } from 'lucide-react'
 
 export default function ParentSignInPage() {
   const [username, setUsername] = useState('')
@@ -18,7 +20,7 @@ export default function ParentSignInPage() {
     try {
       await new Promise(resolve => setTimeout(resolve, 1000))
       
-      if ((username === 'parent' && password === 'parent123') || (username.trim() && password.trim())) {
+      if (username.trim() && password.trim()) {
         localStorage.setItem('auth', JSON.stringify({
           isAuthenticated: true,
           user: {
@@ -40,15 +42,42 @@ export default function ParentSignInPage() {
     }
   }
 
+  const fillDemoCredentials = () => {
+    setUsername('parent@college.edu')
+    setPassword('parent123')
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-purple-50 p-4">
+      {/* Back Button */}
+      <Link 
+        href="/login" 
+        className="absolute top-6 left-6 flex items-center text-gray-600 hover:text-blue-600 transition-colors"
+      >
+        <ArrowLeft className="h-4 w-4 mr-2" />
+        Back to Portal Selection
+      </Link>
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-lg mb-4 bg-blue-600">
-            <Heart className="w-8 h-8 text-white" />
+          <div className="inline-flex items-center justify-center mb-4">
+            <Image
+              src="/logo.jpeg"
+              alt="UniERP Logo"
+              width={64}
+              height={64}
+              className="rounded-lg"
+              style={{
+                width: '64px',
+                height: '64px',
+                objectFit: 'contain'
+              }}
+              priority
+            />
           </div>
-          <h1 className="text-3xl font-medium text-gray-900">UniERP</h1>
-          <p className="text-gray-600 mt-1">Educational Management System</p>
+          <h1 className="text-3xl font-medium text-gray-900">
+            College ERP System
+          </h1>
+          <p className="text-gray-600 mt-1">Sign in to access your account</p>
         </div>
 
         <div className="bg-white shadow-lg rounded-xl border border-gray-200">

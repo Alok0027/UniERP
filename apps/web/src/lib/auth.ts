@@ -1,1 +1,1 @@
-export * from '../../../../lib/auth'
+export * from '@college-erp/auth'

@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { GraduationCap, Eye, EyeOff, User, Lock } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { GraduationCap, Eye, EyeOff, User, Lock, ArrowLeft } from 'lucide-react'
 
 export default function StudentSignInPage() {
   const [username, setUsername] = useState('')
@@ -18,7 +20,7 @@ export default function StudentSignInPage() {
     try {
       await new Promise(resolve => setTimeout(resolve, 1000))
       
-      if ((username === 'student' && password === 'student123') || (username.trim() && password.trim())) {
+      if (username.trim() && password.trim()) {
         localStorage.setItem('auth', JSON.stringify({
           isAuthenticated: true,
           user: {
@@ -40,14 +42,42 @@ export default function StudentSignInPage() {
     }
   }
 
+  const fillDemoCredentials = () => {
+    setUsername('student@college.edu')
+    setPassword('student123')
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-purple-50 p-4">
+      {/* Back Button */}
+      <Link 
+        href="/login" 
+        className="absolute top-6 left-6 flex items-center text-gray-600 hover:text-blue-600 transition-colors"
+      >
+        <ArrowLeft className="h-4 w-4 mr-2" />
+        Back to Portal Selection
+      </Link>
+
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-lg mb-4 bg-blue-600">
-            <GraduationCap className="w-8 h-8 text-white" />
+          <div className="inline-flex items-center justify-center mb-4">
+            <Image
+              src="/logo.jpeg"
+              alt="UniERP Logo"
+              width={64}
+              height={64}
+              className="rounded-lg"
+              style={{
+                width: '64px',
+                height: '64px',
+                objectFit: 'contain'
+              }}
+              priority
+            />
           </div>
-          <h1 className="text-3xl font-medium text-gray-900">UniERP</h1>
+          <h1 className="text-3xl font-medium text-gray-900">
+            College ERP System
+          </h1>
           <p className="text-gray-600 mt-1">Educational Management System</p>
         </div>
 
@@ -59,15 +89,15 @@ export default function StudentSignInPage() {
           <div className="p-6">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <label className="text-sm font-normal text-gray-700">Username</label>
+                <label className="text-sm font-normal text-gray-700">Email</label>
                 <div className="relative">
                   <User className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                   <input
                     type="text"
-                    placeholder="Student ID (e.g., STU001)"
+                    placeholder="Enter your email"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                    className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -82,7 +112,7 @@ export default function StudentSignInPage() {
                     placeholder="Enter your password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                    className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   />
                   <button
@@ -103,7 +133,7 @@ export default function StudentSignInPage() {
 
               <button
                 type="submit"
-                className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-blue-600 text-white py-3 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed font-medium"
                 disabled={isLoading}
               >
                 {isLoading ? 'Signing in...' : 'Sign In'}
@@ -112,7 +142,7 @@ export default function StudentSignInPage() {
               <div className="text-center">
                 <button
                   type="button"
-                  onClick={() => { setUsername('student'); setPassword('student123'); }}
+                  onClick={fillDemoCredentials}
                   className="text-sm text-gray-500 hover:text-gray-700 underline"
                 >
                   Use Demo Credentials
@@ -122,16 +152,20 @@ export default function StudentSignInPage() {
           </div>
         </div>
 
-        <div className="bg-gray-50 rounded-lg p-4">
-          <h3 className="font-semibold text-sm mb-2">Demo Credentials:</h3>
-          <div className="space-y-1 text-xs">
-            <div className="flex justify-between">
-              <span>Username:</span>
-              <span className="bg-gray-200 px-2 py-1 rounded">student</span>
+        <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
+          <h3 className="font-semibold text-sm mb-3 text-blue-800">Demo Credentials:</h3>
+          <div className="space-y-2 text-sm">
+            <div className="flex justify-between items-center">
+              <span className="text-blue-700">Admin:</span>
+              <span className="bg-white px-3 py-1 rounded border text-blue-800 font-mono">admin@college.edu / admin123</span>
             </div>
-            <div className="flex justify-between">
-              <span>Password:</span>
-              <span className="bg-gray-200 px-2 py-1 rounded">student123</span>
+            <div className="flex justify-between items-center">
+              <span className="text-blue-700">Student:</span>
+              <span className="bg-white px-3 py-1 rounded border text-blue-800 font-mono">student@college.edu / student123</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-blue-700">Faculty:</span>
+              <span className="bg-white px-3 py-1 rounded border text-blue-800 font-mono">faculty@college.edu / faculty123</span>
             </div>
           </div>
         </div>

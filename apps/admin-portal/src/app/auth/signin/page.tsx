@@ -1,14 +1,17 @@
 'use client'
 
 import { useState } from 'react'
+import { signIn, getSession } from 'next-auth/react'
+import { useRouter } from 'next/navigation'
 import { Building, Eye, EyeOff, User, Lock } from 'lucide-react'
 
 export default function AdminSignInPage() {
-  const [username, setUsername] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
+  const router = useRouter()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -16,26 +19,22 @@ export default function AdminSignInPage() {
     setError('')
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      
-      // Demo authentication - accept demo credentials or any non-empty values
-      if ((username === 'admin' && password === 'admin123') || (username.trim() && password.trim())) {
-        // Store auth info in localStorage for demo
-        localStorage.setItem('auth', JSON.stringify({
-          isAuthenticated: true,
-          user: {
-            username,
-            portalType: 'admin',
-            name: 'Demo Admin',
-            role: 'admin'
-          }
-        }))
+      const result = await signIn('credentials', {
+        email,
+        password,
+        redirect: false,
+      })
 
-        // Redirect to dashboard
-        window.location.href = '/dashboard'
-      } else {
+      if (result?.error) {
         setError('Invalid credentials. Please try again.')
+      } else {
+        // Check if user has admin role
+        const session = await getSession()
+        if (session?.user?.role && ['SUPER_ADMIN', 'ADMIN', 'PRINCIPAL'].includes(session.user.role)) {
+          router.push('/dashboard')
+        } else {
+          setError('Access denied. This portal is for administrators only.')
+        }
       }
     } catch (err) {
       setError('Login failed. Please try again.')
@@ -45,7 +44,7 @@ export default function AdminSignInPage() {
   }
 
   const fillDemoCredentials = () => {
-    setUsername('admin')
+    setEmail('admin@demo.com')
     setPassword('admin123')
   }
 
@@ -69,16 +68,16 @@ export default function AdminSignInPage() {
           </div>
           <div className="p-6">
             <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Username Field */}
+              {/* Email Field */}
               <div className="space-y-2">
-                <label className="text-sm font-normal text-gray-700">Username</label>
+                <label className="text-sm font-normal text-gray-700">Email</label>
                 <div className="relative">
                   <User className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                   <input
-                    type="text"
-                    placeholder="Admin ID (e.g., ADM001)"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
+                    type="email"
+                    placeholder="admin@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                     required
                   />
@@ -143,8 +142,8 @@ export default function AdminSignInPage() {
           <h3 className="font-semibold text-sm mb-2">Demo Credentials:</h3>
           <div className="space-y-1 text-xs">
             <div className="flex justify-between">
-              <span>Username:</span>
-              <span className="bg-gray-200 px-2 py-1 rounded">admin</span>
+              <span>Email:</span>
+              <span className="bg-gray-200 px-2 py-1 rounded">admin@demo.com</span>
             </div>
             <div className="flex justify-between">
               <span>Password:</span>

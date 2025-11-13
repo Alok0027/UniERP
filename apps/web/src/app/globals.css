@@ -58,3 +58,274 @@ body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
 }
+
+/* Global Color Overrides for Consistency */
+.text-gray-900 {
+  color: hsl(var(--foreground)) !important;
+}
+
+.text-gray-600 {
+  color: hsl(var(--foreground)) !important;
+}
+
+.text-blue-600 {
+  color: hsl(var(--primary)) !important;
+}
+
+.bg-white {
+  background-color: hsl(var(--background)) !important;
+}
+
+.bg-gray-50 {
+  background-color: hsl(var(--secondary)) !important;
+}
+
+.border-gray-200 {
+  border-color: hsl(var(--border)) !important;
+}
+
+.hover\:text-blue-700:hover {
+  color: hsl(var(--primary)) !important;
+}
+
+.hover\:bg-blue-700:hover {
+  background-color: hsl(var(--primary)) !important;
+}
+
+.bg-blue-600 {
+  background-color: hsl(var(--primary)) !important;
+}
+
+.border-blue-600 {
+  border-color: hsl(var(--primary)) !important;
+}
+
+.hover\:border-blue-200:hover {
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Additional color overrides for comprehensive consistency */
+.text-gray-500, .text-gray-700, .text-gray-800 {
+  color: hsl(var(--foreground)) !important;
+}
+
+.text-blue-500, .text-blue-700, .text-blue-800 {
+  color: hsl(var(--primary)) !important;
+}
+
+.bg-blue-50, .bg-blue-100 {
+  background-color: hsl(var(--secondary)) !important;
+}
+
+.bg-gray-100, .bg-gray-200 {
+  background-color: hsl(var(--secondary)) !important;
+}
+
+.border-blue-200, .border-blue-300 {
+  border-color: hsl(var(--border)) !important;
+}
+
+.border-gray-100, .border-gray-300 {
+  border-color: hsl(var(--border)) !important;
+}
+
+.hover\:bg-gray-50:hover, .hover\:bg-gray-100:hover {
+  background-color: hsl(var(--secondary)) !important;
+}
+
+.hover\:bg-blue-50:hover {
+  background-color: hsl(var(--secondary)) !important;
+}
+
+/* Focus and ring colors */
+.focus\:ring-blue-500:focus {
+  --tw-ring-color: hsl(var(--primary)) !important;
+}
+
+.ring-blue-500 {
+  --tw-ring-color: hsl(var(--primary)) !important;
+}
+
+/* Portal and section specific overrides */
+.bg-purple-50, .bg-purple-100 {
+  background-color: hsl(var(--secondary)) !important;
+}
+
+.bg-green-50, .bg-green-100 {
+  background-color: hsl(var(--secondary)) !important;
+}
+
+.bg-orange-50, .bg-orange-100 {
+  background-color: hsl(var(--secondary)) !important;
+}
+
+.text-purple-600, .text-purple-700 {
+  color: hsl(var(--primary)) !important;
+}
+
+.text-green-600, .text-green-700 {
+  color: hsl(var(--primary)) !important;
+}
+
+.text-orange-600, .text-orange-700 {
+  color: hsl(var(--primary)) !important;
+}
+
+/* Button color overrides */
+.bg-purple-600, .bg-green-600, .bg-orange-600 {
+  background-color: hsl(var(--primary)) !important;
+}
+
+.hover\:bg-purple-700:hover, .hover\:bg-green-700:hover, .hover\:bg-orange-700:hover {
+  background-color: hsl(var(--primary)) !important;
+}
+
+/* Stats and metrics colors */
+.text-blue-500 {
+  color: hsl(var(--primary)) !important;
+}
+
+.text-green-500 {
+  color: hsl(var(--primary)) !important;
+}
+
+.text-purple-500 {
+  color: hsl(var(--primary)) !important;
+}
+
+.text-orange-500 {
+  color: hsl(var(--primary)) !important;
+}
+
+/* Dark sections override */
+.bg-gray-900, .bg-slate-900 {
+  background-color: #1f2937 !important;
+}
+
+.text-white {
+  color: #ffffff !important;
+}
+
+/* Comprehensive color standardization */
+.text-red-500, .text-red-600, .text-red-700 {
+  color: hsl(var(--primary)) !important;
+}
+
+.text-yellow-500, .text-yellow-600, .text-yellow-700 {
+  color: hsl(var(--primary)) !important;
+}
+
+.text-indigo-500, .text-indigo-600, .text-indigo-700 {
+  color: hsl(var(--primary)) !important;
+}
+
+.text-pink-500, .text-pink-600, .text-pink-700 {
+  color: hsl(var(--primary)) !important;
+}
+
+.text-teal-500, .text-teal-600, .text-teal-700 {
+  color: hsl(var(--primary)) !important;
+}
+
+/* Background color standardization */
+.bg-red-50, .bg-red-100, .bg-yellow-50, .bg-yellow-100, 
+.bg-indigo-50, .bg-indigo-100, .bg-pink-50, .bg-pink-100,
+.bg-teal-50, .bg-teal-100 {
+  background-color: hsl(var(--secondary)) !important;
+}
+
+/* Button background standardization */
+.bg-red-600, .bg-yellow-600, .bg-indigo-600, .bg-pink-600, .bg-teal-600 {
+  background-color: hsl(var(--primary)) !important;
+}
+
+/* Hover states */
+.hover\:bg-red-700:hover, .hover\:bg-yellow-700:hover, 
+.hover\:bg-indigo-700:hover, .hover\:bg-pink-700:hover, 
+.hover\:bg-teal-700:hover {
+  background-color: hsl(var(--primary)) !important;
+}
+
+/* Border colors */
+.border-red-200, .border-yellow-200, .border-indigo-200, 
+.border-pink-200, .border-teal-200 {
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Ring colors for focus states */
+.ring-red-500, .ring-yellow-500, .ring-indigo-500, 
+.ring-pink-500, .ring-teal-500 {
+  --tw-ring-color: hsl(var(--primary)) !important;
+}
+
+/* Modern Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in-left {
+  animation: fade-in-left 0.8s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animation-delay-600 {
+  animation-delay: 0.6s;
+}
+
+.animation-delay-800 {
+  animation-delay: 0.8s;
+}
+
+.animation-delay-1000 {
+  animation-delay: 1s;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
