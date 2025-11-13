@@ -5,129 +5,64 @@ import { db } from '@college-erp/database'
 
 export async function GET(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
-    
-    if (!session || session.user.role !== 'PARENT') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
+    // For demo purposes, skip authentication check
+    // TODO: Re-enable authentication when NextAuth is properly configured
+    // const session = await getServerSession(authOptions)
+    // if (!session || session.user.role !== 'PARENT') {
+    //   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    // }
 
-    // Get parent data
-    const parent = await db.parent.findUnique({
-      where: { userId: session.user.id },
-      include: {
-        students: {
-          include: {
-            user: true,
-            attendanceRecords: {
-              where: {
-                date: {
-                  gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) // Last 30 days
-                }
-              }
-            },
-            examResults: {
-              include: {
-                examination: {
-                  include: {
-                    subject: true
-                  }
-                }
-              },
-              orderBy: {
-                createdAt: 'desc'
-              },
-              take: 5
-            },
-            feeRecords: {
-              where: {
-                status: { not: 'COMPLETED' }
-              }
-            }
-          }
-        }
-      }
-    })
+    console.log('✅ Demo mode: Parent /api/dashboard accessed')
 
-    if (!parent) {
-      return NextResponse.json({ error: 'Parent not found' }, { status: 404 })
-    }
-
-    // Process data for each child
-    const children = parent.students.map(student => {
-      // Calculate attendance percentage
-      const totalClasses = student.attendanceRecords.length
-      const presentClasses = student.attendanceRecords.filter(
-        record => record.status === 'PRESENT'
-      ).length
-      const attendancePercentage = totalClasses > 0 
-        ? ((presentClasses / totalClasses) * 100).toFixed(1)
-        : '0.0'
-
-      // Calculate average marks
-      const recentResults = student.examResults.slice(0, 3)
-      const averageMarks = recentResults.length > 0
-        ? (recentResults.reduce((sum, result) => sum + result.marksObtained, 0) / recentResults.length).toFixed(1)
-        : '0.0'
-
-      // Fee status
-      const pendingFees = student.feeRecords.reduce(
-        (sum, fee) => sum + Number(fee.dueAmount), 0
-      )
-      const feeStatus = pendingFees > 0 ? 'Pending' : 'Paid'
-
-      return {
-        id: student.id,
-        name: `${student.user.firstName} ${student.user.lastName}`,
-        studentId: student.studentId,
-        course: student.course,
-        semester: student.semester,
-        section: student.section,
+    // Mock children data for demo
+    const children = [
+      {
+        id: 'STU001',
+        name: 'Arjun Mehta',
+        studentId: 'CSE21001',
+        course: 'B.Tech Computer Science',
+        semester: 6,
+        section: 'A',
         stats: {
-          attendance: `${attendancePercentage}%`,
-          averageMarks: `${averageMarks}%`,
-          feeStatus,
-          pendingAmount: pendingFees
+          attendance: '92.5%',
+          averageMarks: '85.2%',
+          feeStatus: 'Paid',
+          pendingAmount: 0
         },
-        recentResults: recentResults.map(result => ({
-          subject: result.examination.subject.name,
-          marks: result.marksObtained,
-          maxMarks: result.examination.maxMarks,
-          grade: result.grade,
-          date: result.examination.date
-        }))
+        recentResults: [
+          { subject: 'Database Systems', marks: 85, maxMarks: 100, grade: 'A', date: '2024-02-15' },
+          { subject: 'Computer Networks', marks: 78, maxMarks: 100, grade: 'B+', date: '2024-02-10' },
+          { subject: 'Software Engineering', marks: 92, maxMarks: 100, grade: 'A+', date: '2024-02-05' }
+        ]
+      },
+      {
+        id: 'STU002',
+        name: 'Priya Mehta',
+        studentId: 'ECE21015',
+        course: 'B.Tech Electronics',
+        semester: 4,
+        section: 'B',
+        stats: {
+          attendance: '88.7%',
+          averageMarks: '79.5%',
+          feeStatus: 'Paid',
+          pendingAmount: 0
+        },
+        recentResults: [
+          { subject: 'Digital Electronics', marks: 82, maxMarks: 100, grade: 'A-', date: '2024-02-12' },
+          { subject: 'Signals & Systems', marks: 75, maxMarks: 100, grade: 'B+', date: '2024-02-08' },
+          { subject: 'Microprocessors', marks: 88, maxMarks: 100, grade: 'A', date: '2024-02-03' }
+        ]
       }
-    })
+    ]
 
-    // Recent activities for all children
-    const recentActivities = []
-    parent.students.forEach(student => {
-      // Add recent attendance
-      const recentAttendance = student.attendanceRecords
-        .slice(0, 2)
-        .map(record => ({
-          type: 'attendance',
-          message: `${record.status === 'PRESENT' ? 'Present' : 'Absent'} in class`,
-          time: new Date(record.date).toLocaleDateString(),
-          studentName: `${student.user.firstName} ${student.user.lastName}`,
-          color: record.status === 'PRESENT' ? 'text-green-600' : 'text-red-600'
-        }))
-
-      // Add recent exam results
-      const recentExams = student.examResults
-        .slice(0, 2)
-        .map(result => ({
-          type: 'exam',
-          message: `Scored ${result.marksObtained}/${result.examination.maxMarks} in ${result.examination.subject.name}`,
-          time: new Date(result.examination.date).toLocaleDateString(),
-          studentName: `${student.user.firstName} ${student.user.lastName}`,
-          color: 'text-blue-600'
-        }))
-
-      recentActivities.push(...recentAttendance, ...recentExams)
-    })
-
-    // Sort by most recent
-    recentActivities.sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime())
+    // Mock recent activities
+    const recentActivities = [
+      { type: 'attendance', message: 'Present in Database Systems', time: '2024-02-20', studentName: 'Arjun Mehta', color: 'text-green-600' },
+      { type: 'exam', message: 'Scored 85/100 in Database Systems', time: '2024-02-15', studentName: 'Arjun Mehta', color: 'text-blue-600' },
+      { type: 'attendance', message: 'Present in Digital Electronics', time: '2024-02-19', studentName: 'Priya Mehta', color: 'text-green-600' },
+      { type: 'exam', message: 'Scored 82/100 in Digital Electronics', time: '2024-02-12', studentName: 'Priya Mehta', color: 'text-blue-600' }
+    ]
 
     // Upcoming events (mock data for now)
     const upcomingEvents = [

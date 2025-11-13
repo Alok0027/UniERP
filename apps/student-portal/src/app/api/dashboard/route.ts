@@ -5,151 +5,97 @@ import { db } from '@college-erp/database'
 
 export async function GET(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
-    
-    if (!session || session.user.role !== 'STUDENT') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
+    // For demo purposes, skip authentication check
+    // TODO: Re-enable authentication when NextAuth is properly configured
+    // const session = await getServerSession(authOptions)
+    // if (!session || session.user.role !== 'STUDENT') {
+    //   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    // }
 
-    // Get student data
-    const student = await db.student.findUnique({
-      where: { userId: session.user.id },
-      include: {
-        user: true,
-        attendanceRecords: {
-          where: {
-            date: {
-              gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) // Last 30 days
-            }
-          },
-          include: {
-            subject: true
-          }
-        },
-        examResults: {
-          include: {
-            examination: {
-              include: {
-                subject: true
-              }
-            }
-          },
-          orderBy: {
-            createdAt: 'desc'
-          },
-          take: 5
-        },
-        feeRecords: {
-          where: {
-            status: { not: 'COMPLETED' }
-          }
-        },
-        libraryRecords: {
-          where: {
-            status: 'ISSUED'
-          },
-          include: {
-            book: true
-          }
-        }
-      }
-    })
+    console.log('✅ Demo mode: Student /api/dashboard accessed')
 
-    if (!student) {
-      return NextResponse.json({ error: 'Student not found' }, { status: 404 })
-    }
+    // Mock student data for demo
+    const attendancePercentage = '92.5'
+    const gpa = '8.7'
+    const pendingFees = 0
 
-    // Calculate attendance percentage
-    const totalClasses = student.attendanceRecords.length
-    const presentClasses = student.attendanceRecords.filter(
-      record => record.status === 'PRESENT'
-    ).length
-    const attendancePercentage = totalClasses > 0 
-      ? ((presentClasses / totalClasses) * 100).toFixed(1)
-      : '0.0'
+    // Mock recent results
+    const recentResults = [
+      { subject: 'Database Systems', marks: 85, maxMarks: 100, grade: 'A', date: '2024-02-15' },
+      { subject: 'Computer Networks', marks: 78, maxMarks: 100, grade: 'B+', date: '2024-02-10' },
+      { subject: 'Software Engineering', marks: 92, maxMarks: 100, grade: 'A+', date: '2024-02-05' },
+      { subject: 'Data Structures', marks: 88, maxMarks: 100, grade: 'A', date: '2024-01-30' },
+      { subject: 'Operating Systems', marks: 82, maxMarks: 100, grade: 'A-', date: '2024-01-25' }
+    ]
 
-    // Calculate GPA from recent results
-    const recentResults = student.examResults.slice(0, 5)
-    const totalMarks = recentResults.reduce((sum, result) => sum + result.marksObtained, 0)
-    const maxMarks = recentResults.reduce((sum, result) => sum + result.examination.maxMarks, 0)
-    const gpa = maxMarks > 0 ? ((totalMarks / maxMarks) * 10).toFixed(2) : '0.00'
-
-    // Pending fees
-    const pendingFees = student.feeRecords.reduce(
-      (sum, fee) => sum + Number(fee.dueAmount), 0
-    )
+    // Mock recent activities
+    const recentActivities = [
+      { type: 'attendance', message: 'Present in Database Systems', time: '2 hours ago', icon: 'CheckCircle', color: 'text-green-600' },
+      { type: 'exam', message: 'Scored 85/100 in Database Systems', time: '1 day ago', icon: 'Award', color: 'text-blue-600' },
+      { type: 'attendance', message: 'Present in Computer Networks', time: '1 day ago', icon: 'CheckCircle', color: 'text-green-600' },
+      { type: 'assignment', message: 'Submitted Software Engineering Project', time: '2 days ago', icon: 'FileText', color: 'text-purple-600' },
+      { type: 'attendance', message: 'Present in Operating Systems', time: '3 days ago', icon: 'CheckCircle', color: 'text-green-600' },
+      { type: 'exam', message: 'Scored 78/100 in Computer Networks', time: '4 days ago', icon: 'Award', color: 'text-blue-600' },
+      { type: 'assignment', message: 'Submitted Data Structures Assignment', time: '5 days ago', icon: 'FileText', color: 'text-purple-600' },
+      { type: 'attendance', message: 'Present in Software Engineering', time: '1 week ago', icon: 'CheckCircle', color: 'text-green-600' }
+    ]
 
     // Upcoming events (mock data)
     const upcomingEvents = [
       {
-        title: 'Mid-term Examinations',
-        date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        time: '9:00 AM',
-        type: 'exam'
+        title: 'Data Structures',
+        date: new Date().toISOString().split('T')[0],
+        time: '09:00 AM',
+        type: 'Lecture'
       },
       {
-        title: 'Assignment Submission',
-        date: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        time: '11:59 PM',
-        type: 'assignment'
+        title: 'Database Systems',
+        date: new Date().toISOString().split('T')[0],
+        time: '11:00 AM',
+        type: 'Lab'
+      },
+      {
+        title: 'Computer Networks',
+        date: new Date().toISOString().split('T')[0],
+        time: '02:00 PM',
+        type: 'Lecture'
+      },
+      {
+        title: 'Software Engineering',
+        date: new Date().toISOString().split('T')[0],
+        time: '04:00 PM',
+        type: 'Tutorial'
+      },
+      {
+        title: 'Operating Systems',
+        date: new Date().toISOString().split('T')[0],
+        time: '05:00 PM',
+        type: 'Lecture'
       }
     ]
 
-    // Recent activities
-    const recentActivities = []
-    
-    // Add recent attendance
-    student.attendanceRecords.slice(0, 3).forEach(record => {
-      recentActivities.push({
-        type: 'attendance',
-        message: `${record.status === 'PRESENT' ? 'Present' : 'Absent'} in ${record.subject.name}`,
-        time: new Date(record.date).toLocaleDateString(),
-        icon: 'CheckCircle',
-        color: record.status === 'PRESENT' ? 'text-green-600' : 'text-red-600'
-      })
-    })
-
-    // Add recent exam results
-    student.examResults.slice(0, 2).forEach(result => {
-      recentActivities.push({
-        type: 'exam',
-        message: `Scored ${result.marksObtained}/${result.examination.maxMarks} in ${result.examination.subject.name}`,
-        time: new Date(result.examination.date).toLocaleDateString(),
-        icon: 'Award',
-        color: 'text-blue-600'
-      })
-    })
-
     return NextResponse.json({
       student: {
-        id: student.id,
-        name: `${student.user.firstName} ${student.user.lastName}`,
-        studentId: student.studentId,
-        course: student.course,
-        semester: student.semester,
-        section: student.section
+        id: 'STU001',
+        name: 'Arjun Mehta',
+        studentId: 'CSE21001',
+        course: 'B.Tech Computer Science',
+        semester: 6,
+        section: 'A'
       },
       stats: {
         attendance: `${attendancePercentage}%`,
         gpa: gpa,
         pendingFees: pendingFees,
-        issuedBooks: student.libraryRecords.length
+        issuedBooks: 2
       },
-      recentResults: recentResults.map(result => ({
-        subject: result.examination.subject.name,
-        marks: result.marksObtained,
-        maxMarks: result.examination.maxMarks,
-        grade: result.grade,
-        date: result.examination.date
-      })),
+      recentResults: recentResults,
       recentActivities: recentActivities.slice(0, 8),
       upcomingEvents,
-      issuedBooks: student.libraryRecords.map(record => ({
-        title: record.book.title,
-        author: record.book.author,
-        dueDate: record.dueDate,
-        fine: record.fine
-      }))
+      issuedBooks: [
+        { title: 'Database System Concepts', author: 'Silberschatz', dueDate: '2024-03-01', fine: 0 },
+        { title: 'Computer Networks', author: 'Tanenbaum', dueDate: '2024-02-28', fine: 5 }
+      ]
     })
   } catch (error) {
     console.error('Student dashboard API error:', error)

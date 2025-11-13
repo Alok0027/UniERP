@@ -5,8 +5,56 @@ import { UserCheck, Calendar, Users, BookOpen, ClipboardList, BarChart3, LogOut,
 import { Button, Card, CardContent, CardHeader, CardTitle } from '@college-erp/ui'
 import Link from 'next/link'
 
+// TypeScript interfaces
+interface TodayClass {
+  id: string
+  time: string
+  subject: string
+  room: string
+  students: number
+  duration?: string
+  type: string
+}
+
+interface RecentActivity {
+  id: string
+  action: string
+  subject: string
+  time: string
+  type: string
+  details?: string
+  count?: number
+}
+
+interface StatItem {
+  title: string
+  value: string
+  icon: any
+  change: string
+}
+
+// Type guard functions
+const isTodayClassArray = (data: any): data is TodayClass[] => {
+  return Array.isArray(data) && (data.length === 0 || (data[0] && typeof data[0].subject === 'string'))
+}
+
+const isRecentActivityArray = (data: any): data is RecentActivity[] => {
+  return Array.isArray(data) && (data.length === 0 || (data[0] && typeof data[0].action === 'string'))
+}
+
 export default function FacultyDashboardPage() {
   const [user, setUser] = useState<any>(null)
+
+  const [stats, setStats] = useState<StatItem[]>([
+    { title: 'My Classes', value: '0', icon: BookOpen, change: '' },
+    { title: 'Students', value: '0', icon: Users, change: '' },
+    { title: 'Assignments', value: '0', icon: ClipboardList, change: '' },
+    { title: 'Attendance Rate', value: '0%', icon: BarChart3, change: '' },
+  ])
+
+  const [todayClasses, setTodayClasses] = useState<TodayClass[]>([] as TodayClass[])
+
+  const [recentActivities, setRecentActivities] = useState<RecentActivity[]>([] as RecentActivity[])
 
   useEffect(() => {
     const auth = localStorage.getItem('auth')
@@ -22,6 +70,67 @@ export default function FacultyDashboardPage() {
     }
   }, [])
 
+  useEffect(() => {
+    async function loadStats() {
+      try {
+        const classesRes = await fetch('/api/analytics?metric=classes', { credentials: 'include', cache: 'no-store' })
+        const studentsRes = await fetch('/api/analytics?metric=students', { credentials: 'include', cache: 'no-store' })
+        const assignmentsRes = await fetch('/api/analytics?metric=assignments', { credentials: 'include', cache: 'no-store' })
+        const attendanceRes = await fetch('/api/analytics?metric=attendance', { credentials: 'include', cache: 'no-store' })
+
+        const classesData = await classesRes.json()
+        const studentsData = await studentsRes.json()
+        const assignmentsData = await assignmentsRes.json()
+        const attendanceData = await attendanceRes.json()
+
+        setStats([
+          { title: 'My Classes', value: String(classesData.value || 0), icon: BookOpen, change: classesData.change || '' },
+          { title: 'Students', value: String(studentsData.value || 0), icon: Users, change: studentsData.change || '' },
+          { title: 'Assignments', value: String(assignmentsData.value || 0), icon: ClipboardList, change: assignmentsData.change || '' },
+          { title: 'Attendance Rate', value: (attendanceData.value ? attendanceData.value + '%' : '0%'), icon: BarChart3, change: attendanceData.change || '' },
+        ])
+      } catch (err) {
+        console.error('Failed to load dashboard stats:', err)
+      }
+    }
+
+    async function loadTodayClasses() {
+      try {
+        const res = await fetch('/api/classes/today', { credentials: 'include', cache: 'no-store' })
+        const data = await res.json()
+        if (isTodayClassArray(data)) {
+          setTodayClasses(data)
+        } else {
+          setTodayClasses([])
+          console.warn('Invalid today classes data format:', data)
+        }
+      } catch (err) {
+        console.error('Failed to load today classes:', err)
+        setTodayClasses([])
+      }
+    }
+
+    async function loadRecentActivities() {
+      try {
+        const res = await fetch('/api/activities/recent', { credentials: 'include', cache: 'no-store' })
+        const data = await res.json()
+        if (isRecentActivityArray(data)) {
+          setRecentActivities(data)
+        } else {
+          setRecentActivities([])
+          console.warn('Invalid recent activities data format:', data)
+        }
+      } catch (err) {
+        console.error('Failed to load recent activities:', err)
+        setRecentActivities([])
+      }
+    }
+
+    loadTodayClasses()
+    loadRecentActivities()
+    loadStats()
+  }, [])
+
   const handleLogout = () => {
     localStorage.removeItem('auth')
     window.location.href = '/'
@@ -34,25 +143,6 @@ export default function FacultyDashboardPage() {
       </div>
     )
   }
-
-  const stats = [
-    { title: 'My Classes', value: '8', icon: BookOpen, change: '+2 this semester' },
-    { title: 'Students', value: '245', icon: Users, change: '+15 new enrollments' },
-    { title: 'Assignments', value: '12', icon: ClipboardList, change: '3 pending review' },
-    { title: 'Attendance Rate', value: '92%', icon: BarChart3, change: '+3% this month' },
-  ]
-
-  const todayClasses = [
-    { time: '09:00 AM', subject: 'Data Structures', room: 'CS-101', students: 45 },
-    { time: '11:00 AM', subject: 'Database Systems', room: 'CS-102', students: 38 },
-    { time: '02:00 PM', subject: 'Computer Networks', room: 'CS-103', students: 42 },
-  ]
-
-  const recentActivities = [
-    { action: 'Graded Assignment', subject: 'Data Structures', time: '2 hours ago' },
-    { action: 'Marked Attendance', subject: 'Database Systems', time: '4 hours ago' },
-    { action: 'Posted Announcement', subject: 'Computer Networks', time: '1 day ago' },
-  ]
 
   return (
     <div className="min-h-screen bg-white">

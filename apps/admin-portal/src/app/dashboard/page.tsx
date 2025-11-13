@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useQuery } from 'react-query'
 import { DashboardCard, StatsCard } from '@college-erp/ui'
@@ -26,35 +27,135 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
 import { Button } from '@college-erp/ui'
 
-// Function to fetch admin dashboard data from API
-const fetchAdminDashboard = async () => {
-  const response = await fetch('/api/dashboard')
-  if (!response.ok) {
-    throw new Error('Failed to fetch dashboard data')
+// Function to fetch admin profile data
+const fetchAdminProfile = async () => {
+  return {
+    profile: {
+      name: 'Dr. Rajesh Kumar',
+      role: 'Principal',
+      department: 'Administration',
+      employeeId: 'ADM001'
+    },
+    quickActions: [
+      { title: 'Manage Users', icon: Users, href: '/dashboard/users', color: 'blue' },
+      { title: 'System Reports', icon: BarChart3, href: '/dashboard/reports', color: 'green' },
+      { title: 'Fee Management', icon: DollarSign, href: '/dashboard/fees', color: 'yellow' },
+      { title: 'Academic Calendar', icon: Calendar, href: '/dashboard/calendar', color: 'purple' }
+    ],
+    notifications: [
+      { title: 'New admission applications received', time: '2 hours ago', priority: 'high' },
+      { title: 'System backup completed successfully', time: '4 hours ago', priority: 'medium' },
+      { title: 'Monthly fee collection report ready', time: '6 hours ago', priority: 'medium' },
+      { title: 'Database maintenance scheduled', time: '1 day ago', priority: 'low' },
+      { title: 'New faculty onboarding pending', time: '2 days ago', priority: 'high' }
+    ]
   }
-  return response.json()
+}
+
+// Function to fetch analytics data
+const fetchAnalyticsData = async () => {
+  const [overviewRes, systemRes, activitiesRes, statsRes] = await Promise.all([
+    fetch('/api/analytics?type=overview', { credentials: 'include', cache: 'no-store' }),
+    fetch('/api/analytics?type=system', { credentials: 'include', cache: 'no-store' }),
+    fetch('/api/analytics?type=activities', { credentials: 'include', cache: 'no-store' }),
+    fetch('/api/analytics?type=stats', { credentials: 'include', cache: 'no-store' })
+  ])
+
+  const [overview, system, activities, stats] = await Promise.all([
+    overviewRes.json(),
+    systemRes.json(),
+    activitiesRes.json(),
+    statsRes.json()
+  ])
+
+  return { overview, system, activities, stats }
 }
 
 export default function AdminDashboardPage() {
   const { data: session } = useSession()
+  
+  // State for analytics data
+  const [analyticsData, setAnalyticsData] = useState<any>(null)
+  const [analyticsLoading, setAnalyticsLoading] = useState(true)
+  const [analyticsError, setAnalyticsError] = useState<string | null>(null)
 
-  const { data: dashboardData, isLoading } = useQuery(
-    ['adminDashboard'],
-    fetchAdminDashboard,
+  // Fetch profile data
+  const { data: profileData, isLoading: profileLoading } = useQuery(
+    ['adminProfile'],
+    fetchAdminProfile,
     {
-      refetchInterval: 30 * 1000, // Refetch every 30 seconds for real-time data
+      refetchInterval: 5 * 60 * 1000,
     }
   )
+  
+  // Fetch analytics data on component mount
+  useEffect(() => {
+    const loadAnalytics = async () => {
+      try {
+        setAnalyticsLoading(true)
+        setAnalyticsError(null)
+        
+        // Fetch all analytics data
+        const result = await fetchAnalyticsData()
+        setAnalyticsData(result)
+        
+        console.log('📊 Admin Analytics loaded:', result)
+      } catch (error) {
+        console.error('❌ Admin Analytics error:', error)
+        setAnalyticsError(error instanceof Error ? error.message : 'Failed to load analytics')
+      } finally {
+        setAnalyticsLoading(false)
+      }
+    }
+    
+    loadAnalytics()
+  }, [])
 
-  if (isLoading) {
+  if (profileLoading || analyticsLoading) {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+        <span className="ml-3 text-gray-600">
+          Loading {profileLoading ? 'profile' : 'analytics'}...
+        </span>
+      </div>
+    )
+  }
+  
+  if (analyticsError) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-center">
+          <div className="text-red-600 mb-2">⚠️ Error loading dashboard</div>
+          <div className="text-gray-600 mb-4">{analyticsError}</div>
+          <button 
+            onClick={() => window.location.reload()} 
+            className="mt-3 px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700"
+          >
+            Retry
+          </button>
+        </div>
       </div>
     )
   }
 
-  const { overview, recentActivity, systemHealth, quickStats, moduleStatus } = dashboardData || {}
+  const { profile, quickActions, notifications } = profileData || {}
+  
+  // Extract dynamic values from analytics API
+  const overview = analyticsData?.overview || {}
+  const recentActivity = analyticsData?.activities || []
+  const systemHealth = analyticsData?.system || {}
+  const quickStats = analyticsData?.stats || []
+  
+  // Mock module status (can be added to analytics API later)
+  const moduleStatus = [
+    { name: 'Student Portal', status: 'active', users: overview.totalStudents || 1250, uptime: 99.8 },
+    { name: 'Faculty Portal', status: 'active', users: overview.totalFaculty || 85, uptime: 99.9 },
+    { name: 'Admin Portal', status: 'active', users: 15, uptime: 100 },
+    { name: 'Parent Portal', status: 'active', users: Math.floor((overview.totalStudents || 1250) * 0.8), uptime: 99.5 },
+    { name: 'Library System', status: 'active', users: Math.floor((overview.totalStudents || 1250) * 0.6), uptime: 99.5 },
+    { name: 'Fee Management', status: 'active', users: overview.totalStudents || 1250, uptime: 99.7 }
+  ]
 
   return (
     <div className="space-y-6">
@@ -68,7 +169,7 @@ export default function AdminDashboardPage() {
         <div className="relative z-10">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold mb-2">Admin Control Center</h1>
+              <h1 className="text-3xl font-normal mb-2">Admin Control Center</h1>
               <p className="text-purple-100 text-lg">
                 Complete oversight of College ERP System • {session?.user?.role}
               </p>
@@ -83,7 +184,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
             <div className="text-right">
-              <div className="text-4xl font-bold mb-1">{overview?.systemUptime}%</div>
+              <div className="text-4xl font-normal mb-1">{overview?.systemUptime}%</div>
               <div className="text-purple-200 text-sm">System Uptime</div>
               <div className="w-24 h-2 bg-white/20 rounded-full mt-2">
                 <div 

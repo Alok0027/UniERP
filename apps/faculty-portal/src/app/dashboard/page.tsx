@@ -3,6 +3,7 @@
 import { useSession } from 'next-auth/react'
 import { useQuery } from 'react-query'
 import { DashboardCard, StatsCard } from '@college-erp/ui'
+import { useState, useEffect } from 'react'
 import { 
   Users, 
   Calendar, 
@@ -22,8 +23,26 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
 import { Button } from '@college-erp/ui'
 
-// Mock function to fetch faculty dashboard data
-const fetchFacultyDashboard = async (facultyId: string) => {
+// API functions to fetch dynamic data
+const fetchAnalyticsData = async (metric?: string) => {
+  const url = metric 
+    ? `/api/analytics-mock?metric=${metric}`
+    : '/api/analytics-mock'
+  
+  console.log('🚀 Fetching analytics:', url)
+  
+  const response = await fetch(url)
+  if (!response.ok) {
+    throw new Error(`Failed to fetch analytics: ${response.status}`)
+  }
+  
+  const result = await response.json()
+  console.log('✅ Analytics response:', result)
+  return result
+}
+
+// Mock function to fetch faculty profile data
+const fetchFacultyProfile = async (facultyId: string) => {
   return {
     profile: {
       name: 'Dr. Rajesh Sharma',
@@ -33,16 +52,6 @@ const fetchFacultyDashboard = async (facultyId: string) => {
       experience: 15,
       qualification: 'Ph.D in Computer Science',
       subjects: ['Data Structures', 'Database Systems', 'Machine Learning']
-    },
-    stats: {
-      totalStudents: 180,
-      activeClasses: 6,
-      pendingGrading: 25,
-      upcomingClasses: 3,
-      researchPapers: 12,
-      ongoingProjects: 2,
-      averageAttendance: 87.5,
-      studentSatisfaction: 4.6
     },
     todaySchedule: [
       { time: '09:00-10:00', subject: 'Data Structures', class: 'CSE-3A', room: 'CS-101', type: 'lecture' },
@@ -73,25 +82,87 @@ const fetchFacultyDashboard = async (facultyId: string) => {
 export default function FacultyDashboardPage() {
   const { data: session } = useSession()
   const facultyId = session?.user?.faculty?.employeeId
+  
+  // State for analytics data
+  const [analyticsData, setAnalyticsData] = useState<any>(null)
+  const [analyticsLoading, setAnalyticsLoading] = useState(true)
+  const [analyticsError, setAnalyticsError] = useState<string | null>(null)
 
-  const { data: dashboardData, isLoading } = useQuery(
-    ['facultyDashboard', facultyId],
-    () => fetchFacultyDashboard(facultyId!),
+  // Fetch profile data
+  const { data: profileData, isLoading: profileLoading } = useQuery(
+    ['facultyProfile', facultyId],
+    () => fetchFacultyProfile(facultyId!),
     {
       enabled: !!facultyId,
       refetchInterval: 5 * 60 * 1000,
     }
   )
+  
+  // Fetch analytics data on component mount
+  useEffect(() => {
+    const loadAnalytics = async () => {
+      try {
+        setAnalyticsLoading(true)
+        setAnalyticsError(null)
+        
+        // Fetch all metrics at once
+        const result = await fetchAnalyticsData()
+        setAnalyticsData(result.data)
+        
+        console.log('📊 Analytics loaded:', result.data)
+      } catch (error) {
+        console.error('❌ Analytics error:', error)
+        setAnalyticsError(error instanceof Error ? error.message : 'Failed to load analytics')
+      } finally {
+        setAnalyticsLoading(false)
+      }
+    }
+    
+    loadAnalytics()
+  }, [])
 
-  if (isLoading) {
+  if (profileLoading || analyticsLoading) {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <span className="ml-3 text-gray-600">
+          Loading {profileLoading ? 'profile' : 'analytics'}...
+        </span>
+      </div>
+    )
+  }
+  
+  if (analyticsError) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-center">
+          <div className="text-red-600 mb-2">⚠️ Error loading dashboard</div>
+          <div className="text-gray-600 text-sm">{analyticsError}</div>
+          <button 
+            onClick={() => window.location.reload()} 
+            className="mt-3 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+          >
+            Retry
+          </button>
+        </div>
       </div>
     )
   }
 
-  const { profile, stats, todaySchedule, recentActivity, quickActions, notifications } = dashboardData || {}
+  const { profile, todaySchedule, recentActivity, quickActions, notifications } = profileData || {}
+  
+  // Extract dynamic values from analytics API
+  const dynamicStats = {
+    activeClasses: analyticsData?.classes?.value || 0,
+    totalStudents: analyticsData?.students?.value || 0,
+    pendingGrading: analyticsData?.assignments?.value || 0,
+    averageAttendance: analyticsData?.attendance?.value || 0,
+    // Keep other static values for now
+    upcomingClasses: 3,
+    researchPapers: 12,
+    ongoingProjects: 2,
+    studentSatisfaction: 4.6
+  }
 
   return (
     <div className="space-y-6">
@@ -105,35 +176,35 @@ export default function FacultyDashboardPage() {
             </p>
           </div>
           <div className="text-right">
-            <div className="text-3xl font-medium">{stats?.studentSatisfaction}</div>
+            <div className="text-3xl font-medium">{dynamicStats.studentSatisfaction}</div>
             <div className="text-sm text-blue-100">Student Rating</div>
           </div>
         </div>
       </div>
 
-      {/* Stats Cards */}
+      {/* Stats Cards - Now Dynamic */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <StatsCard
           title="Total Students"
-          value={stats?.totalStudents?.toString() || '0'}
+          value={dynamicStats.totalStudents.toString()}
           icon={Users}
           color="blue"
         />
         <StatsCard
           title="Active Classes"
-          value={stats?.activeClasses?.toString() || '0'}
+          value={dynamicStats.activeClasses.toString()}
           icon={BookOpen}
           color="green"
         />
         <StatsCard
           title="Pending Grading"
-          value={stats?.pendingGrading?.toString() || '0'}
+          value={dynamicStats.pendingGrading.toString()}
           icon={ClipboardList}
           color="yellow"
         />
         <StatsCard
           title="Research Papers"
-          value={stats?.researchPapers?.toString() || '0'}
+          value={dynamicStats.researchPapers.toString()}
           icon={FileText}
           color="purple"
         />
@@ -143,20 +214,20 @@ export default function FacultyDashboardPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <DashboardCard
           title="Average Attendance"
-          value={`${stats?.averageAttendance}%`}
+          value={`${dynamicStats.averageAttendance}%`}
           description="Across all classes"
           icon={Calendar}
-          trend={{ value: 5.2, isPositive: true }}
+          trend={analyticsData?.attendance?.trend}
         />
         <DashboardCard
           title="Upcoming Classes"
-          value={stats?.upcomingClasses?.toString() || '0'}
+          value={dynamicStats.upcomingClasses.toString()}
           description="Today's remaining classes"
           icon={Clock}
         />
         <DashboardCard
           title="Research Projects"
-          value={stats?.ongoingProjects?.toString() || '0'}
+          value={dynamicStats.ongoingProjects.toString()}
           description="Currently ongoing"
           icon={BarChart3}
         />
@@ -174,7 +245,7 @@ export default function FacultyDashboardPage() {
               <div className="space-y-4">
                 {todaySchedule?.map((schedule, index) => (
                   <div key={index} className="flex items-center space-x-4 p-3 border rounded-lg">
-                    <div className="w-20 text-sm font-normal text-muted-foreground">
+                    <div className="w-20 text-sm font-medium text-muted-foreground">
                       {schedule.time}
                     </div>
                     <div className={`w-3 h-3 rounded-full ${
@@ -184,7 +255,7 @@ export default function FacultyDashboardPage() {
                       'bg-gray-500'
                     }`}></div>
                     <div className="flex-1">
-                      <div className="font-normal">{schedule.subject}</div>
+                      <div className="font-medium">{schedule.subject}</div>
                       <div className="text-sm text-muted-foreground">
                         {schedule.class} • {schedule.room}
                       </div>
@@ -227,7 +298,7 @@ export default function FacultyDashboardPage() {
                     }`}>
                       <action.icon className="w-4 h-4" />
                     </div>
-                    <span className="font-normal">{action.title}</span>
+                    <span className="font-medium">{action.title}</span>
                   </Button>
                 ))}
               </div>
@@ -245,7 +316,7 @@ export default function FacultyDashboardPage() {
                   <div key={index} className="p-3 border rounded-lg">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <div className="font-normal text-sm">{notification.title}</div>
+                        <div className="font-medium text-sm">{notification.title}</div>
                         <div className="text-xs text-muted-foreground mt-1">
                           {notification.time}
                         </div>
@@ -295,7 +366,7 @@ export default function FacultyDashboardPage() {
                     {activity.status}
                   </div>
                 </div>
-                <div className="font-normal text-sm">{activity.title}</div>
+                <div className="font-medium text-sm">{activity.title}</div>
                 <div className="text-xs text-muted-foreground mt-1">
                   {new Date(activity.date).toLocaleDateString()}
                   {activity.count && ` • ${activity.count} items`}
@@ -318,21 +389,21 @@ export default function FacultyDashboardPage() {
             {profile?.subjects?.map((subject, index) => (
               <div key={index} className="p-4 border rounded-lg">
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-normal">{subject}</h3>
+                  <h3 className="font-medium">{subject}</h3>
                   <BookOpen className="w-5 h-5 text-blue-600" />
                 </div>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <div className="flex justify-between">
                     <span>Students:</span>
-                    <span className="font-normal">45</span>
+                    <span className="font-medium">45</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Avg. Attendance:</span>
-                    <span className="font-normal text-blue-600">89%</span>
+                    <span className="font-medium text-blue-600">89%</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Pending Grading:</span>
-                    <span className="font-normal text-yellow-600">8</span>
+                    <span className="font-medium text-yellow-600">8</span>
                   </div>
                 </div>
                 <Button variant="outline" size="sm" className="w-full mt-3">

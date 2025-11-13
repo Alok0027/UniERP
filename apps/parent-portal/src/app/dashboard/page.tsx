@@ -1,33 +1,95 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useSession, signOut } from 'next-auth/react'
 import { useQuery } from 'react-query'
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
 import { User, BookOpen, Calendar, DollarSign, MessageSquare, Bell, Eye, Download, LogOut, Heart } from 'lucide-react'
 
-// Function to fetch parent dashboard data from API
-const fetchParentDashboard = async () => {
-  const response = await fetch('/api/dashboard')
-  if (!response.ok) {
-    throw new Error('Failed to fetch dashboard data')
+// Function to fetch parent profile data
+const fetchParentProfile = async () => {
+  return {
+    profile: {
+      name: 'Mr. Rajesh Mehta',
+      relation: 'Father',
+      phone: '+91 9876543210',
+      email: 'rajesh.mehta@email.com'
+    },
+    quickActions: [
+      { title: 'View Reports', icon: BookOpen, href: '/dashboard/reports', color: 'blue' },
+      { title: 'Pay Fees', icon: DollarSign, href: '/dashboard/fees', color: 'green' },
+      { title: 'Contact Teachers', icon: MessageSquare, href: '/dashboard/messages', color: 'yellow' },
+      { title: 'Calendar', icon: Calendar, href: '/dashboard/calendar', color: 'purple' }
+    ],
+    notifications: [
+      { title: 'Parent-Teacher meeting scheduled', time: '2 hours ago', priority: 'high' },
+      { title: 'Arjun\'s assignment submitted', time: '4 hours ago', priority: 'medium' },
+      { title: 'Priya\'s exam results published', time: '1 day ago', priority: 'high' },
+      { title: 'Fee payment reminder', time: '2 days ago', priority: 'medium' },
+      { title: 'Sports day event notification', time: '3 days ago', priority: 'low' }
+    ]
   }
-  return response.json()
+}
+
+// Function to fetch analytics data
+const fetchAnalyticsData = async () => {
+  const [childrenRes, activitiesRes, eventsRes, performanceRes] = await Promise.all([
+    fetch('/api/analytics?type=children', { credentials: 'include', cache: 'no-store' }),
+    fetch('/api/analytics?type=activities', { credentials: 'include', cache: 'no-store' }),
+    fetch('/api/analytics?type=events', { credentials: 'include', cache: 'no-store' }),
+    fetch('/api/analytics?type=performance', { credentials: 'include', cache: 'no-store' })
+  ])
+
+  const [children, activities, events, performance] = await Promise.all([
+    childrenRes.json(),
+    activitiesRes.json(),
+    eventsRes.json(),
+    performanceRes.json()
+  ])
+
+  return { children, activities, events, performance }
 }
 
 export default function ParentDashboard() {
   const { data: session, status } = useSession()
   const [selectedChild, setSelectedChild] = useState('child1')
   
-  // Fetch dashboard data from API
-  const { data: dashboardData, isLoading: isDashboardLoading } = useQuery(
-    ['parentDashboard'],
-    fetchParentDashboard,
+  // State for analytics data
+  const [analyticsData, setAnalyticsData] = useState<any>(null)
+  const [analyticsLoading, setAnalyticsLoading] = useState(true)
+  const [analyticsError, setAnalyticsError] = useState<string | null>(null)
+
+  // Fetch profile data
+  const { data: profileData, isLoading: profileLoading } = useQuery(
+    ['parentProfile'],
+    fetchParentProfile,
     {
-      enabled: !!session,
-      refetchInterval: 60 * 1000, // Refetch every minute
+      refetchInterval: 5 * 60 * 1000,
     }
   )
+  
+  // Fetch analytics data on component mount
+  useEffect(() => {
+    const loadAnalytics = async () => {
+      try {
+        setAnalyticsLoading(true)
+        setAnalyticsError(null)
+        
+        // Fetch all analytics data
+        const result = await fetchAnalyticsData()
+        setAnalyticsData(result)
+        
+        console.log('📊 Parent Analytics loaded:', result)
+      } catch (error) {
+        console.error('❌ Parent Analytics error:', error)
+        setAnalyticsError(error instanceof Error ? error.message : 'Failed to load analytics')
+      } finally {
+        setAnalyticsLoading(false)
+      }
+    }
+    
+    loadAnalytics()
+  }, [])
 
   if (status === 'loading') {
     return (
@@ -37,11 +99,39 @@ export default function ParentDashboard() {
     )
   }
 
+  if (profileLoading || analyticsLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-600"></div>
+        <span className="ml-3 text-gray-600">
+          Loading {profileLoading ? 'profile' : 'analytics'}...
+        </span>
+      </div>
+    )
+  }
+  
+  if (analyticsError) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-red-600 mb-2">⚠️ Error loading dashboard</div>
+          <div className="text-gray-600 mb-4">{analyticsError}</div>
+          <button 
+            onClick={() => window.location.reload()} 
+            className="mt-3 px-4 py-2 bg-orange-600 text-white rounded hover:bg-orange-700"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   if (!session) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Access Denied</h1>
+          <h1 className="text-2xl font-medium text-gray-900 mb-4">Access Denied</h1>
           <p className="text-gray-600">Please sign in to access the parent portal.</p>
         </div>
       </div>
@@ -182,7 +272,7 @@ export default function ParentDashboard() {
                 <div className="w-8 h-8 bg-gradient-to-r from-orange-400 to-orange-600 rounded-full flex items-center justify-center">
                   <User className="w-4 h-4 text-white" />
                 </div>
-                <span className="text-sm font-medium text-gray-700">{session.user?.name}</span>
+                <span className="text-sm font-bold text-gray-700">{session.user?.name}</span>
               </div>
               <Button variant="outline" size="sm" onClick={handleSignOut} className="hover:bg-red-50 hover:border-red-200">
                 <LogOut className="w-4 h-4 mr-2" />
@@ -219,12 +309,12 @@ export default function ParentDashboard() {
                     </div>
                     <div className="flex-1">
                       <h3 className="font-bold text-lg text-gray-900">{child.name}</h3>
-                      <p className="text-sm text-orange-600 font-medium">{child.studentId}</p>
+                      <p className="text-sm text-orange-600 font-bold">{child.studentId}</p>
                       <p className="text-xs text-gray-500 mt-1">{child.class}</p>
                       {selectedChild === child.id && (
                         <div className="mt-2 flex items-center gap-2">
                           <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                          <span className="text-xs text-green-600 font-medium">Selected</span>
+                          <span className="text-xs text-green-600 font-bold">Selected</span>
                         </div>
                       )}
                     </div>
@@ -245,10 +335,10 @@ export default function ParentDashboard() {
                     <stat.icon className={`h-6 w-6 ${stat.color}`} />
                   </div>
                   <div className="ml-4">
-                    <p className="text-sm font-normal text-gray-500">
+                    <p className="text-sm font-bold text-gray-500">
                       {stat.title}
                     </p>
-                    <p className="text-2xl font-medium">{stat.value}</p>
+                    <p className="text-2xl font-bold">{stat.value}</p>
                   </div>
                 </div>
               </CardContent>
@@ -272,7 +362,7 @@ export default function ParentDashboard() {
                     <div key={index} className="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50">
                       <activity.icon className={`w-5 h-5 mt-0.5 ${activity.color}`} />
                       <div className="flex-1">
-                        <p className="text-sm font-normal">{activity.message}</p>
+                        <p className="text-sm font-bold">{activity.message}</p>
                         <p className="text-xs text-gray-500">{activity.time}</p>
                       </div>
                     </div>
@@ -295,7 +385,7 @@ export default function ParentDashboard() {
                 <div className="space-y-4">
                   {upcomingEvents.map((event, index) => (
                     <div key={index} className="border-l-4 border-orange-500 pl-4">
-                      <h4 className="font-normal text-sm">{event.title}</h4>
+                      <h4 className="font-bold text-sm">{event.title}</h4>
                       <p className="text-xs text-gray-500">
                         {new Date(event.date).toLocaleDateString()} at {event.time}
                       </p>
@@ -309,12 +399,12 @@ export default function ParentDashboard() {
 
         {/* Quick Actions */}
         <div className="mt-8">
-          <h2 className="text-lg font-semibold mb-4">Quick Actions</h2>
+          <h2 className="text-lg font-bold mb-4">Quick Actions</h2>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <Card className="hover:shadow-md transition-shadow cursor-pointer">
               <CardContent className="p-4 text-center">
                 <Eye className="w-8 h-8 mx-auto mb-2 text-blue-600" />
-                <h3 className="font-normal">View Attendance</h3>
+                <h3 className="font-bold">View Attendance</h3>
                 <p className="text-sm text-gray-500">Check daily attendance</p>
               </CardContent>
             </Card>

@@ -100,7 +100,7 @@ export default function Home() {
                 <br />
                 Software for Indian Schools
               </h1>
-              <h2 className="text-2xl lg:text-3xl font-semibold text-blue-600 mb-6 animate-fade-in-up animation-delay-200">
+              <h2 className="text-2xl lg:text-3xl font-medium text-blue-600 mb-6 animate-fade-in-up animation-delay-200">
                 UniERP<span className="text-purple-600">®</span>
               </h2>
               <p className="text-lg text-gray-600 mb-8 max-w-xl animate-fade-in-up animation-delay-400">
@@ -125,7 +125,7 @@ export default function Home() {
               <div className="flex items-center gap-6 text-sm text-gray-600 animate-fade-in-up animation-delay-800">
                 <div className="flex items-center gap-2">
                   <Star className="h-5 w-5 text-yellow-500 fill-current" />
-                  <span className="font-normal">4.9/5 Rating</span>
+                  <span className="font-medium">4.9/5 Rating</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-5 w-5 text-green-500" />
@@ -184,7 +184,7 @@ export default function Home() {
             
             <div className="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-600">
               <p className="mb-4">
-                With <span className="font-semibold text-blue-600">UniERP®</span>, schools can:
+                With <span className="font-medium text-blue-600">UniERP®</span>, schools can:
               </p>
               <div className="grid md:grid-cols-2 gap-4">
                 {benefits.map((benefit, index) => (
@@ -218,7 +218,7 @@ export default function Home() {
                       <feature.icon className="h-6 w-6 text-blue-600" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold mb-2 text-gray-900">{feature.title}</h3>
+                      <h3 className="text-lg font-medium mb-2 text-gray-900">{feature.title}</h3>
                       <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
                     </div>
                   </div>
@@ -248,13 +248,13 @@ export default function Home() {
                     <Image src="/assignment.png" alt="Assignment & Notices" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Assignment & Notices</h3>
+                    <h3 className="text-lg font-medium mb-2">Assignment & Notices</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       E-learning is basically online learning, which takes place through electronic media over the Internet.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/assignments" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/assignments" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -268,13 +268,13 @@ export default function Home() {
                     <Image src="/business.png" alt="Student Management" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Student Management</h3>
+                    <h3 className="text-lg font-medium mb-2">Student Management</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       The Student Management is one of the key modules of our ERP that helps you maintain records.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/students" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/students" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -288,13 +288,13 @@ export default function Home() {
                     <Image src="/worksheet.png" alt="Attendance Management" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Attendance Management</h3>
+                    <h3 className="text-lg font-medium mb-2">Attendance Management</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       Attendance of any and every member directly associated with the school is of highest importance.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/attendance" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/attendance" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -308,13 +308,13 @@ export default function Home() {
                     <Image src="/online-learning.png" alt="Online Classes" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Online Classes</h3>
+                    <h3 className="text-lg font-medium mb-2">Online Classes</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       What has to be taught during the academic session is pivotal to be determined and tracked.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/classes" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/classes" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -329,13 +329,13 @@ export default function Home() {
                     <Image src="/job.png" alt="Time-table Management" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Time-table Management</h3>
+                    <h3 className="text-lg font-medium mb-2">Time-table Management</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       Automated scheduling system for classes, exams, and academic activities.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/timetable" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/timetable" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -350,13 +350,13 @@ export default function Home() {
                     <Image src="/recruitment.png" alt="Employee Management" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Employee Management</h3>
+                    <h3 className="text-lg font-medium mb-2">Employee Management</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       Comprehensive HR management system for staff and faculty.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/employees" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/employees" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -516,13 +516,13 @@ export default function Home() {
               
               <div className="space-y-4 mb-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                  <div className="w-6 h-6 bg-green-100 rounded-full mr-3">
                     <CheckCircle className="h-4 w-4 text-green-600" />
                   </div>
                   <span className="text-gray-700">24/7 WhatsApp support for instant help</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                  <div className="w-6 h-6 bg-green-100 rounded-full mr-3">
                     <CheckCircle className="h-4 w-4 text-green-600" />
                   </div>
                   <span className="text-gray-700">Highly customizable modules for unique needs</span>
@@ -659,11 +659,11 @@ export default function Home() {
             Join 500+ schools already using UniERP to streamline their operations and improve student outcomes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold">
+            <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-8 py-3 rounded-lg font-medium">
               Start Free Trial
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-            <Button size="lg" variant="outline" className="border-blue-600 text-blue-600 px-8 py-3 rounded-lg font-semibold">
+            <Button size="lg" variant="outline" className="border-blue-600 text-blue-600 px-8 py-3 rounded-lg font-medium">
               Schedule Demo
             </Button>
           </div>
@@ -676,19 +676,19 @@ export default function Home() {
           <div className="grid gap-8 md:grid-cols-4 text-center">
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <div className="text-3xl font-medium text-blue-600 mb-2">500+</div>
-              <div className="text-gray-600 font-normal">Schools Trust Us</div>
+              <div className="text-gray-600 font-medium">Schools Trust Us</div>
             </div>
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <div className="text-3xl font-medium text-green-600 mb-2">24</div>
-              <div className="text-gray-600 font-normal">Complete Modules</div>
+              <div className="text-gray-600 font-medium">Complete Modules</div>
             </div>
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <div className="text-3xl font-medium text-purple-600 mb-2">99.9%</div>
-              <div className="text-gray-600 font-normal">Uptime Guarantee</div>
+              <div className="text-gray-600 font-medium">Uptime Guarantee</div>
             </div>
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <div className="text-3xl font-medium text-orange-600 mb-2">24/7</div>
-              <div className="text-gray-600 font-normal">Expert Support</div>
+              <div className="text-gray-600 font-medium">Expert Support</div>
             </div>
           </div>
         </div>
@@ -711,7 +711,7 @@ export default function Home() {
               </p>
             </div>
             <div>
-              <h3 className="font-semibold mb-4 text-white">Quick Access</h3>
+              <h3 className="font-medium mb-4 text-white">Quick Access</h3>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><Link href="/admin-portal/auth/signin" className="hover:text-blue-400 transition-colors">Admin Portal</Link></li>
                 <li><Link href="/student-portal/auth/signin" className="hover:text-blue-400 transition-colors">Student Portal</Link></li>
@@ -720,7 +720,7 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold mb-4 text-white">Features</h3>
+              <h3 className="font-medium mb-4 text-white">Features</h3>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><Link href="/features" className="hover:text-blue-400 transition-colors">Student Information System</Link></li>
                 <li><Link href="/features" className="hover:text-blue-400 transition-colors">Academic Management</Link></li>
@@ -729,7 +729,7 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold mb-4 text-white">Support</h3>
+              <h3 className="font-medium mb-4 text-white">Support</h3>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><Link href="/support" className="hover:text-blue-400 transition-colors">Help Documentation</Link></li>
                 <li><Link href="/support" className="hover:text-blue-400 transition-colors">Video Tutorials</Link></li>

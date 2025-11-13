@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useQuery } from 'react-query'
 import { DashboardCard, StatsCard } from '@college-erp/ui'
@@ -19,9 +20,8 @@ import {
 } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
 
-// Mock function to fetch student dashboard data
-const fetchStudentDashboard = async (studentId: string) => {
-  // This would be replaced with actual API calls
+// Function to fetch student profile data
+const fetchStudentProfile = async (studentId: string) => {
   return {
     profile: {
       name: 'Arjun Mehta',
@@ -29,62 +29,126 @@ const fetchStudentDashboard = async (studentId: string) => {
       course: 'B.Tech Computer Science',
       semester: 6,
       section: 'A',
-      batch: '2021-2025',
-      cgpa: 8.7,
-      attendancePercentage: 92.5
+      batch: '2021-2025'
     },
-    stats: {
-      totalCredits: 140,
-      completedCredits: 120,
-      currentSemesterCredits: 20,
-      pendingAssignments: 3,
-      upcomingExams: 2,
-      libraryBooks: 2,
-      pendingFees: 0,
-      notifications: 5
-    },
-    recentActivity: [
-      { type: 'exam', title: 'Database Systems Mid-Term', date: '2024-02-20', status: 'upcoming' },
-      { type: 'assignment', title: 'Data Structures Project', date: '2024-02-15', status: 'pending' },
-      { type: 'result', title: 'Computer Networks Quiz', date: '2024-02-10', status: 'published', score: '18/20' },
-      { type: 'fee', title: 'Semester Fee Payment', date: '2024-02-01', status: 'paid' }
-    ],
     quickActions: [
       { title: 'View Timetable', icon: Calendar, href: '/dashboard/timetable', color: 'blue' },
       { title: 'Check Results', icon: Award, href: '/dashboard/examinations/results', color: 'green' },
       { title: 'Pay Fees', icon: DollarSign, href: '/dashboard/fees', color: 'yellow' },
       { title: 'Library Books', icon: Library, href: '/dashboard/library/my-books', color: 'purple' }
     ],
-    announcements: [
-      { title: 'Mid-Semester Exams Schedule Released', date: '2024-02-12', priority: 'high' },
-      { title: 'Library New Books Arrival', date: '2024-02-10', priority: 'medium' },
-      { title: 'Sports Day Registration Open', date: '2024-02-08', priority: 'low' }
+    notifications: [
+      { title: 'Mid-Semester Exams Schedule Released', time: '2 hours ago', priority: 'high' },
+      { title: 'Library New Books Arrival', time: '4 hours ago', priority: 'medium' },
+      { title: 'Sports Day Registration Open', time: '1 day ago', priority: 'low' },
+      { title: 'Assignment Due Tomorrow - Data Structures', time: '6 hours ago', priority: 'high' },
+      { title: 'Fee Payment Reminder', time: '2 days ago', priority: 'medium' }
     ]
   }
+}
+
+// Function to fetch analytics data
+const fetchAnalyticsData = async () => {
+  const [statsRes, scheduleRes, activitiesRes, resultsRes] = await Promise.all([
+    fetch('/api/analytics?type=stats', { credentials: 'include', cache: 'no-store' }),
+    fetch('/api/analytics?type=schedule', { credentials: 'include', cache: 'no-store' }),
+    fetch('/api/analytics?type=activities', { credentials: 'include', cache: 'no-store' }),
+    fetch('/api/analytics?type=results', { credentials: 'include', cache: 'no-store' })
+  ])
+
+  const [stats, schedule, activities, results] = await Promise.all([
+    statsRes.json(),
+    scheduleRes.json(),
+    activitiesRes.json(),
+    resultsRes.json()
+  ])
+
+  return { stats, schedule, activities, results }
 }
 
 export default function StudentDashboardPage() {
   const { data: session } = useSession()
   const studentId = session?.user?.student?.studentId
+  
+  // State for analytics data
+  const [analyticsData, setAnalyticsData] = useState<any>(null)
+  const [analyticsLoading, setAnalyticsLoading] = useState(true)
+  const [analyticsError, setAnalyticsError] = useState<string | null>(null)
 
-  const { data: dashboardData, isLoading } = useQuery(
-    ['studentDashboard', studentId],
-    () => fetchStudentDashboard(studentId!),
+  // Fetch profile data
+  const { data: profileData, isLoading: profileLoading } = useQuery(
+    ['studentProfile', studentId],
+    () => fetchStudentProfile(studentId!),
     {
       enabled: !!studentId,
-      refetchInterval: 5 * 60 * 1000, // Refetch every 5 minutes
+      refetchInterval: 5 * 60 * 1000,
     }
   )
+  
+  // Fetch analytics data on component mount
+  useEffect(() => {
+    const loadAnalytics = async () => {
+      try {
+        setAnalyticsLoading(true)
+        setAnalyticsError(null)
+        
+        // Fetch all analytics data
+        const result = await fetchAnalyticsData()
+        setAnalyticsData(result)
+        
+        console.log('📊 Student Analytics loaded:', result)
+      } catch (error) {
+        console.error('❌ Student Analytics error:', error)
+        setAnalyticsError(error instanceof Error ? error.message : 'Failed to load analytics')
+      } finally {
+        setAnalyticsLoading(false)
+      }
+    }
+    
+    loadAnalytics()
+  }, [])
 
-  if (isLoading) {
+  if (profileLoading || analyticsLoading) {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <span className="ml-3 text-gray-600">
+          Loading {profileLoading ? 'profile' : 'analytics'}...
+        </span>
+      </div>
+    )
+  }
+  
+  if (analyticsError) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-center">
+          <div className="text-red-600 mb-2">⚠️ Error loading dashboard</div>
+          <div className="text-gray-600 mb-4">{analyticsError}</div>
+          <button 
+            onClick={() => window.location.reload()} 
+            className="mt-3 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+          >
+            Retry
+          </button>
+        </div>
       </div>
     )
   }
 
-  const { profile, stats, recentActivity, quickActions, announcements } = dashboardData || {}
+  const { profile, notifications } = profileData || {}
+  
+  // Extract dynamic values from analytics API
+  const dynamicStats = {
+    attendance: analyticsData?.stats?.attendance || '0%',
+    gpa: analyticsData?.stats?.gpa || '0.0',
+    pendingFees: analyticsData?.stats?.pendingFees || 0,
+    issuedBooks: analyticsData?.stats?.issuedBooks || 0
+  }
+  
+  const todaySchedule = analyticsData?.schedule || []
+  const recentActivity = analyticsData?.activities || []
+  const recentResults = analyticsData?.results || []
 
   return (
     <div className="space-y-6">
@@ -92,13 +156,13 @@ export default function StudentDashboardPage() {
       <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-medium">Welcome back, {profile?.name}!</h1>
+            <h1 className="text-2xl font-normal">Welcome back, {profile?.name}!</h1>
             <p className="text-blue-100 mt-1">
               {profile?.studentId} • {profile?.course} • Semester {profile?.semester}
             </p>
           </div>
           <div className="text-right">
-            <div className="text-3xl font-medium">{profile?.cgpa}</div>
+            <div className="text-3xl font-normal">{dynamicStats?.gpa || '0.0'}</div>
             <div className="text-sm text-blue-100">Current CGPA</div>
           </div>
         </div>
@@ -108,52 +172,81 @@ export default function StudentDashboardPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <StatsCard
           title="Attendance"
-          value={`${profile?.attendancePercentage}%`}
+          value={dynamicStats?.attendance || '0%'}
           icon={Calendar}
           color="blue"
         />
         <StatsCard
-          title="Pending Assignments"
-          value={stats?.pendingAssignments?.toString() || '0'}
-          icon={FileText}
+          title="GPA"
+          value={dynamicStats?.gpa || '0.0'}
+          icon={Award}
+          color="green"
+        />
+        <StatsCard
+          title="Pending Fees"
+          value={dynamicStats?.pendingFees ? `₹${dynamicStats.pendingFees}` : '₹0'}
+          icon={DollarSign}
           color="yellow"
         />
         <StatsCard
-          title="Upcoming Exams"
-          value={stats?.upcomingExams?.toString() || '0'}
-          icon={Clock}
-          color="red"
-        />
-        <StatsCard
           title="Library Books"
-          value={stats?.libraryBooks?.toString() || '0'}
+          value={dynamicStats?.issuedBooks?.toString() || '0'}
           icon={Library}
           color="purple"
         />
       </div>
 
-      {/* Dashboard Cards */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <DashboardCard
-          title="Academic Progress"
-          value={`${stats?.completedCredits}/${stats?.totalCredits}`}
-          description="Credits completed"
-          icon={BookOpen}
-          trend={{ value: 85.7, isPositive: true }}
-        />
-        <DashboardCard
-          title="Current Semester"
-          value={stats?.currentSemesterCredits?.toString() || '0'}
-          description="Credits this semester"
-          icon={TrendingUp}
-        />
-        <DashboardCard
-          title="Fee Status"
-          value={stats?.pendingFees === 0 ? 'Paid' : `₹${stats?.pendingFees}`}
-          description={stats?.pendingFees === 0 ? 'All fees paid' : 'Pending payment'}
-          icon={DollarSign}
-        />
-      </div>
+      {/* Today's Schedule */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Calendar className="h-5 w-5 mr-2 text-blue-600" />
+            Today's Schedule
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {todaySchedule?.slice(0, 4).map((event: any, index: number) => (
+              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                <div>
+                  <h4 className="font-normal text-gray-900">{event.title}</h4>
+                  <p className="text-sm text-gray-600">{event.type}</p>
+                </div>
+                <div className="text-right">
+                  <div className="text-sm font-normal text-blue-600">{event.time}</div>
+                  <div className="text-xs text-gray-500">{event.date}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Recent Results */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Award className="h-5 w-5 mr-2 text-green-600" />
+            Recent Results
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {recentResults?.map((result: any, index: number) => (
+              <div key={index} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                <div>
+                  <h4 className="font-normal text-gray-900">{result.subject}</h4>
+                  <p className="text-sm text-gray-600">Grade: {result.grade}</p>
+                </div>
+                <div className="text-right">
+                  <div className="text-sm font-normal text-green-600">{result.marks}/{result.maxMarks}</div>
+                  <div className="text-xs text-gray-500">{result.date}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Recent Activity */}
@@ -165,33 +258,12 @@ export default function StudentDashboardPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {recentActivity?.map((activity, index) => (
-                  <div key={index} className="flex items-center space-x-4 p-3 border rounded-lg">
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                      activity.type === 'exam' ? 'bg-blue-100 text-blue-600' :
-                      activity.type === 'assignment' ? 'bg-yellow-100 text-yellow-600' :
-                      activity.type === 'result' ? 'bg-blue-100 text-blue-600' :
-                      'bg-blue-200 text-blue-700'
-                    }`}>
-                      {activity.type === 'exam' && <Clock className="w-5 h-5" />}
-                      {activity.type === 'assignment' && <FileText className="w-5 h-5" />}
-                      {activity.type === 'result' && <Award className="w-5 h-5" />}
-                      {activity.type === 'fee' && <DollarSign className="w-5 h-5" />}
-                    </div>
+                {recentActivity?.map((activity: any, index: number) => (
+                  <div key={index} className="flex items-start space-x-3 p-3 hover:bg-gray-50 rounded-lg transition-colors">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
                     <div className="flex-1">
-                      <div className="font-normal">{activity.title}</div>
-                      <div className="text-sm text-muted-foreground">
-                        {new Date(activity.date).toLocaleDateString()}
-                        {activity.score && ` • Score: ${activity.score}`}
-                      </div>
-                    </div>
-                    <div className={`px-2 py-1 text-xs rounded-full ${
-                      activity.status === 'upcoming' ? 'bg-blue-100 text-blue-800' :
-                      activity.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                      activity.status === 'published' ? 'bg-blue-100 text-green-800' :
-                      'bg-gray-100 text-gray-800'
-                    }`}>
-                      {activity.status}
+                      <p className="text-sm font-normal text-gray-900">{activity.message}</p>
+                      <p className="text-xs text-gray-500">{activity.time}</p>
                     </div>
                   </div>
                 ))}
@@ -209,7 +281,7 @@ export default function StudentDashboardPage() {
             </CardHeader>
             <CardContent>
               <div className="grid gap-3">
-                {quickActions?.map((action, index) => (
+                {profileData?.quickActions?.map((action: any, index: number) => (
                   <button
                     key={index}
                     className="flex items-center space-x-3 p-3 border rounded-lg hover:bg-gray-50 transition-colors text-left"
@@ -236,7 +308,7 @@ export default function StudentDashboardPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {announcements?.map((announcement, index) => (
+                {notifications?.map((announcement: any, index: number) => (
                   <div key={index} className="p-3 border rounded-lg">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">

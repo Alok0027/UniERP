@@ -145,6 +145,8 @@ model Faculty {
   assignments   Assignment[]
   examinations  Examination[]
   attendanceRecords AttendanceRecord[]
+  activityLogs  ActivityLog[]
+  classSchedules ClassSchedule[]
   
   @@map("faculty")
 }
@@ -655,6 +657,38 @@ model CustomModule {
   updatedAt   DateTime     @updatedAt
   
   @@map("custom_modules")
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  facultyId String
+  action    String
+  subject   String
+  details   String?
+  count     Int?
+  type      String
+  time      String
+  timestamp DateTime @default(now())
+
+  faculty   Faculty  @relation(fields: [facultyId], references: [id])
+
+  @@map("activity_logs")
+}
+
+model ClassSchedule {
+  id        String   @id @default(cuid())
+  facultyId String
+  subject   String
+  room      String
+  date      DateTime
+  time      String
+  students  Int
+  duration  String?
+  type      String
+
+  faculty   Faculty  @relation(fields: [facultyId], references: [id])
+
+  @@map("class_schedule")
 }
 
 // ============================================================================
