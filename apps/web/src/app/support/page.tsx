@@ -8,30 +8,8 @@ import {
   CheckCircle, ArrowRight, Star, Award, Globe, Zap
 } from 'lucide-react'
 import { ModernNavbar } from '../../components/modern-navbar'
-import { motion } from 'framer-motion'
 
 export default function SupportPage() {
-  // Animation variants
-  const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, ease: "easeOut" }
-  }
-
-  const staggerContainer = {
-    animate: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  }
-
-  const scaleIn = {
-    initial: { opacity: 0, scale: 0.8 },
-    animate: { opacity: 1, scale: 1 },
-    transition: { duration: 0.5, ease: "easeOut" }
-  }
-
   const supportOptions = [
     {
       icon: BookOpen,
