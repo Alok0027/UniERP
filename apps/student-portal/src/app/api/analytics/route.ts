@@ -1,23 +1,82 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getServerSession } from 'next-auth/next'
+import { authOptions } from '@college-erp/auth'
+import { db } from '@college-erp/database'
 
 export async function GET(request: NextRequest) {
   try {
-    // For demo purposes, skip authentication check
-    console.log('✅ Demo mode: Student /api/analytics accessed')
+    // Get session for authentication
+    const session = await getServerSession(authOptions)
+    if (!session || session.user.role !== 'STUDENT') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
 
     const { searchParams } = new URL(request.url)
     const type = searchParams.get('type')
-
-    // Simulate API delay
-    await new Promise(resolve => setTimeout(resolve, 200))
+    
+    // Get student ID from session
+    const studentId = session.user.student?.id
+    if (!studentId) {
+      return NextResponse.json({ error: 'Student not found' }, { status: 404 })
+    }
 
     switch (type) {
       case 'stats':
+        // Get student data from database
+        const student = await db.student.findUnique({
+          where: { id: studentId },
+          include: {
+            user: true,
+            examResults: {
+              orderBy: { createdAt: 'desc' },
+              take: 10
+            },
+            feeRecords: {
+              where: { status: 'PENDING' }
+            },
+            libraryIssues: {
+              where: { status: 'ISSUED' }
+            },
+            attendanceRecords: {
+              where: {
+                date: {
+                  gte: new Date(new Date().getFullYear(), 0, 1), // Start of year
+                  lte: new Date()
+                }
+              }
+            }
+          }
+        })
+
+        if (!student) {
+          return NextResponse.json({ error: 'Student not found' }, { status: 404 })
+        }
+
+        // Calculate attendance percentage from actual records
+        const totalAttendanceRecords = student.attendanceRecords.length
+        const presentRecords = student.attendanceRecords.filter(record => record.status === 'PRESENT').length
+        const attendancePercentage = totalAttendanceRecords > 0 
+          ? ((presentRecords / totalAttendanceRecords) * 100).toFixed(1) 
+          : student.attendance?.toFixed(1) || '0.0'
+
+        // Calculate GPA from recent exam results
+        const recentExams = student.examResults.slice(0, 5)
+        const avgMarks = recentExams.length > 0 
+          ? recentExams.reduce((sum: number, exam: any) => sum + (exam.marksObtained / exam.totalMarks * 10), 0) / recentExams.length
+          : student.currentCGPA || 0
+        const gpa = avgMarks.toFixed(1)
+
+        // Get pending fees
+        const pendingFees = student.feeRecords.reduce((sum: number, fee: any) => sum + fee.amount, 0)
+
+        // Get issued books count
+        const issuedBooks = student.libraryIssues.length
+
         return NextResponse.json({
-          attendance: '92.5%',
-          gpa: '8.7',
-          pendingFees: 0,
-          issuedBooks: 2
+          attendance: `${attendancePercentage}%`,
+          gpa: gpa,
+          pendingFees: pendingFees,
+          issuedBooks: issuedBooks
         })
 
       case 'schedule':

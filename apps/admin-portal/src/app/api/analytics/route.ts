@@ -1,27 +1,48 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getServerSession } from 'next-auth/next'
+import { authOptions } from '@college-erp/auth'
+import { db } from '@college-erp/database'
 
 export async function GET(request: NextRequest) {
   try {
-    // For demo purposes, skip authentication check
+    // Temporarily disable authentication for testing
     console.log('✅ Demo mode: Admin /api/analytics accessed')
 
     const { searchParams } = new URL(request.url)
     const type = searchParams.get('type')
 
-    // Simulate API delay
-    await new Promise(resolve => setTimeout(resolve, 200))
-
     switch (type) {
       case 'overview':
+        // Get real counts from database
+        const [
+          totalStudents,
+          totalFaculty, 
+          totalStaff,
+          activeCourses,
+          pendingApplications,
+          totalUsers
+        ] = await Promise.all([
+          db.user.count({ where: { role: 'STUDENT' } }),
+          db.user.count({ where: { role: 'FACULTY' } }),
+          db.user.count({ where: { role: 'STAFF' } }),
+          db.course.count(),
+          db.admissionForm.count(),
+          db.user.count()
+        ])
+
+        const totalRevenue = 2850000 // This would come from fee records when implemented
+        const systemUptime = 99.8 // This would come from monitoring system
+        const dataIntegrity = 100 // This would come from data validation checks
+
         return NextResponse.json({
-          totalStudents: 1250,
-          totalFaculty: 85,
-          totalStaff: 45,
-          totalRevenue: 2850000,
-          activeCourses: 32,
-          pendingApplications: 18,
-          systemUptime: 99.8,
-          dataIntegrity: 100
+          totalStudents,
+          totalFaculty,
+          totalStaff,
+          totalRevenue,
+          activeCourses,
+          pendingApplications,
+          systemUptime,
+          dataIntegrity
         })
 
       case 'system':
