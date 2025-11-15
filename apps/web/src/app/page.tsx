@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
 import Image from 'next/image'
-import { ArrowRight, Users, BookOpen, Calendar, Shield, Globe, Zap, BarChart3, CheckCircle, Clock, DollarSign, GraduationCap, FileText, Heart, MessageSquare, Star, UserCheck, Brain } from 'lucide-react'
+import { ArrowRight, Users, BookOpen, Calendar, Shield, Globe, Zap, BarChart3, CheckCircle, Clock, DollarSign, GraduationCap, FileText, Heart, MessageSquare, Star, UserCheck, Brain, Play } from 'lucide-react'
 import { DotLottieReact } from '@lottiefiles/dotlottie-react'
 import { ModernNavbar } from '../components/modern-navbar'
 import { FAQAccordion } from '../components/faq-accordion'
@@ -83,147 +83,290 @@ export default function Home() {
       {/* Modern Navbar */}
       <ModernNavbar />
 
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-10 left-10 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
-          <div className="absolute top-32 right-10 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-2000"></div>
-          <div className="absolute bottom-10 left-1/2 w-72 h-72 bg-pink-400 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-4000"></div>
+      {/* Hero Section - Hopedu Style */}
+      <section className="relative bg-white pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
+        {/* Background Decorative Elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-20 right-10 w-64 h-64 bg-cyan-100 rounded-full opacity-30"></div>
+          <div className="absolute bottom-20 left-10 w-48 h-48 bg-blue-100 rounded-full opacity-40"></div>
+          {/* Dotted Pattern */}
+          <div className="absolute top-32 left-1/3 w-32 h-32 opacity-20">
+            <div className="grid grid-cols-8 gap-2">
+              {Array.from({ length: 64 }).map((_, i) => (
+                <div key={i} className="w-1 h-1 bg-cyan-400 rounded-full"></div>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left Content */}
-            <div className="text-left">
-              <h1 className="text-4xl lg:text-6xl font-medium text-gray-900 mb-6 leading-tight animate-fade-in-up">
-                Best <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">AI School Management</span>
-                <br />
-                Software for Indian Schools
-              </h1>
-              <h2 className="text-2xl lg:text-3xl font-medium text-blue-600 mb-6 animate-fade-in-up animation-delay-200">
-                UniERP<span className="text-purple-600">®</span>
-              </h2>
-              <p className="text-lg text-gray-600 mb-8 max-w-xl animate-fade-in-up animation-delay-400">
-                This ERP is designed to simplify school operations, improve communication,
-                and ensure smooth administration—all in one platform.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 mb-8 animate-fade-in-up animation-delay-600">
-                <Link href="/demo">
-                  <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg w-full sm:w-auto">
-                    Get Started Free
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
-                <Link href="/demo/live-demo">
-                  <Button size="lg" variant="outline" className="px-8 py-3 rounded-lg border-gray-300 w-full sm:w-auto">
-                    Watch Demo
-                  </Button>
-                </Link>
+            <div className="text-left space-y-8">
+              <div className="space-y-6">
+                <p className="text-sm font-medium text-gray-600 uppercase tracking-wide">
+                  The best college management platform.
+                </p>
+                
+                <h1 className="text-5xl lg:text-6xl font-normal text-gray-900 leading-tight">
+                  Raise the Bar<br />
+                  on Your <span className="text-cyan-400">e-Learning</span><br />
+                  Experience.
+                </h1>
+                
+                <p className="text-lg text-gray-600 max-w-lg leading-relaxed">
+                  e-learning particularly beneficial for adult learners who may have other 
+                  commitments such as work or family responsibilities.
+                </p>
               </div>
-              
-              {/* Trust Indicators */}
-              <div className="flex items-center gap-6 text-sm text-gray-600 animate-fade-in-up animation-delay-800">
-                <div className="flex items-center gap-2">
-                  <Star className="h-5 w-5 text-yellow-500 fill-current" />
-                  <span className="font-medium">4.9/5 Rating</span>
+
+              <div className="flex items-center gap-4">
+                <Button 
+                  size="lg" 
+                  className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-lg font-medium"
+                >
+                  GET START
+                </Button>
+                
+                <Button 
+                  size="lg" 
+                  variant="ghost" 
+                  className="text-cyan-400 hover:text-cyan-500 p-4"
+                >
+                  <Play className="h-6 w-6" />
+                </Button>
+              </div>
+
+              {/* Student Stats */}
+              <div className="flex items-center gap-8 pt-8">
+                <div className="text-center">
+                  <div className="text-3xl font-normal text-gray-900 mb-1">15k</div>
+                  <div className="text-sm text-gray-600 uppercase tracking-wide">STUDENTS</div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-500" />
-                  <span>500+ Schools</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Shield className="h-5 w-5 text-blue-500" />
-                  <span>100% Secure</span>
+                
+                <div className="flex -space-x-2">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <div key={i} className="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 border-2 border-white"></div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* Right Content - Lottie Animation */}
-            <div className="relative animate-fade-in-left animation-delay-1000">
-              <div className="w-full max-w-lg mx-auto">
-                <DotLottieReact
-                  src="https://lottie.host/d4210416-988d-46f5-b846-dd4e4b13590f/trPhDwdn7N.lottie"
-                  loop
-                  autoplay
-                  className="w-full h-auto"
-                />
-              </div>
-              
-              {/* Floating Stats Cards */}
-              <div className="absolute top-4 right-4 bg-white rounded-lg shadow-lg p-3 border border-gray-100 animate-float">
-                <div className="text-xs text-gray-500 mb-1">Student Engagement</div>
-                <div className="text-lg font-medium text-green-600">19.46%</div>
-                <div className="text-xs text-gray-400">↗ Engagement Rate</div>
-              </div>
-              
-              <div className="absolute bottom-8 left-4 bg-white rounded-lg shadow-lg p-3 border border-gray-100 animate-float animation-delay-1000">
-                <div className="text-xs text-gray-500 mb-1">Active Students</div>
-                <div className="text-lg font-medium text-blue-600">26,807</div>
-                <div className="text-xs text-gray-400">Online Now</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* What is School Management Software Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-medium text-gray-900 mb-8">What is School Management Software?</h2>
-          
-          <div className="space-y-6 text-gray-700 leading-relaxed">
-            <p className="text-lg">
-              A School Management Software is a complete digital system that helps schools handle all daily tasks — from admissions to attendance, 
-              fees, exams, and reports — in one simple platform.
-            </p>
-            
-            <p>
-              It connects teachers, parents, students, and administrators through a single dashboard, making school operations smooth, transparent, 
-              and paper-free.
-            </p>
-            
-            <div className="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-600">
-              <p className="mb-4">
-                With <span className="font-medium text-blue-600">UniERP®</span>, schools can:
-              </p>
-              <div className="grid md:grid-cols-2 gap-4">
-                {benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0" />
-                    <span className="text-gray-700">{benefit}</span>
+            {/* Right Content - Hero Image */}
+            <div className="relative">
+              <div className="relative z-10">
+                {/* Main Hero Image Placeholder */}
+                <div className="w-full h-96 bg-gradient-to-br from-cyan-100 to-blue-100 rounded-3xl flex items-center justify-center">
+                  <div className="text-center">
+                    <div className="w-32 h-32 bg-white rounded-full flex items-center justify-center mb-4 mx-auto shadow-lg">
+                      <GraduationCap className="h-16 w-16 text-cyan-400" />
+                    </div>
+                    <p className="text-gray-600 font-medium">Student Learning Platform</p>
                   </div>
-                ))}
+                </div>
+              </div>
+
+              {/* Floating Chat Card */}
+              <div className="absolute bottom-8 right-8 bg-white rounded-2xl shadow-xl p-4 border border-gray-100 max-w-xs">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 bg-cyan-100 rounded-full flex items-center justify-center">
+                    <MessageSquare className="h-5 w-5 text-cyan-600" />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-gray-900 text-sm">Chat up with your mentor.</h4>
+                    <p className="text-xs text-gray-500 mt-1">Find your mentor by one click.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating Notification */}
+              <div className="absolute top-8 right-4 bg-white rounded-xl shadow-lg p-3 border border-gray-100">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span className="text-xs font-medium text-gray-700">Hurrrrra!</span>
+                </div>
+                <p className="text-xs text-gray-500 mt-1">You reached your goal!</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section id="features" className="py-16 bg-gray-50">
+      {/* Brand Logos Section (Horizontal Marquee) */}
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <h2 className="text-3xl font-medium text-gray-900 mb-4">Why Choose UniERP® School Management Software?</h2>
-            <p className="text-lg text-gray-600 max-w-4xl">
-              Our ERP is designed for Indian schools. Whether you are a CBSE, ICSE, IB, or State Board 
-              institution, UniERP® adapts to your needs.
-            </p>
+          {/* Static fallback on small screens */}
+          <div className="flex md:hidden justify-center items-center gap-10 opacity-70">
+            <div className="text-xl font-medium text-gray-400">CBSE</div>
+            <div className="text-xl font-medium text-gray-400">ICSE</div>
+            <div className="text-xl font-medium text-gray-400">IB</div>
+            <div className="text-xl font-medium text-gray-400">STATE</div>
+            <div className="text-xl font-medium text-gray-400">NCERT</div>
           </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature, index) => (
-              <Card key={index} className="hover:shadow-lg transition-all duration-300 bg-white border border-gray-200">
-                <CardContent className="p-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <feature.icon className="h-6 w-6 text-blue-600" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-medium mb-2 text-gray-900">{feature.title}</h3>
-                      <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+
+          {/* Left-to-right marquee on md+ screens */}
+          <div className="hidden md:block overflow-hidden">
+            <div className="relative">
+              {/* Track (duplicated for seamless loop) */}
+              <div className="flex items-center gap-20 whitespace-nowrap will-change-transform animate-marquee px-8">
+                <div className="px-6 py-2 bg-white rounded-full shadow-sm border border-gray-200 text-2xl font-medium text-gray-500">CBSE</div>
+                <div className="px-6 py-2 bg-white rounded-full shadow-sm border border-gray-200 text-2xl font-medium text-gray-500">ICSE</div>
+                <div className="px-6 py-2 bg-white rounded-full shadow-sm border border-gray-200 text-2xl font-medium text-gray-500">IB</div>
+                <div className="px-6 py-2 bg-white rounded-full shadow-sm border border-gray-200 text-2xl font-medium text-gray-500">STATE</div>
+                <div className="px-6 py-2 bg-white rounded-full shadow-sm border border-gray-200 text-2xl font-medium text-gray-500">NCERT</div>
+                {/* duplicate */}
+                <div className="px-6 py-2 bg-white rounded-full shadow-sm border border-gray-200 text-2xl font-medium text-gray-500">CBSE</div>
+                <div className="px-6 py-2 bg-white rounded-full shadow-sm border border-gray-200 text-2xl font-medium text-gray-500">ICSE</div>
+                <div className="px-6 py-2 bg-white rounded-full shadow-sm border border-gray-200 text-2xl font-medium text-gray-500">IB</div>
+                <div className="px-6 py-2 bg-white rounded-full shadow-sm border border-gray-200 text-2xl font-medium text-gray-500">STATE</div>
+                <div className="px-6 py-2 bg-white rounded-full shadow-sm border border-gray-200 text-2xl font-medium text-gray-500">NCERT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Local keyframes for marquee */}
+        <style jsx>{`
+          @keyframes marquee {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+          }
+          .animate-marquee {
+            animation: marquee 18s linear infinite;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .animate-marquee { animation: none; transform: none; }
+          }
+        `}</style>
+      </section>
+
+      {/* About Section - Hopedu Style */}
+      <section className="py-20 bg-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left Content */}
+            <div className="space-y-8">
+              <div className="space-y-6">
+                <p className="text-sm font-medium text-gray-600 uppercase tracking-wide">
+                  About Us
+                </p>
+                
+                <h2 className="text-4xl lg:text-5xl font-normal text-gray-900 leading-tight">
+                  About our next level<br />
+                  e-Course.
+                </h2>
+                
+                <p className="text-lg text-gray-600 leading-relaxed">
+                  e-learning allows learners to access course materials and complete 
+                  assignments at their own pace and on their own schedule. This is 
+                  particularly beneficial for adult learners.
+                </p>
+              </div>
+
+              {/* Features List */}
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center flex-shrink-0">
+                    <UserCheck className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">Creat Account</h3>
+                    <p className="text-gray-600">
+                      e-learning eliminates the need for classroom settings, which can 
+                      be expensive to main tain.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center flex-shrink-0">
+                    <GraduationCap className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">Get Certification</h3>
+                    <p className="text-gray-600">
+                      e-learning can be accessed from anywhere with an internet 
+                      connection, making it ideal for learners.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <Button 
+                size="lg" 
+                className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-lg font-medium"
+              >
+                GET START
+              </Button>
+            </div>
+
+            {/* Right Content - Image with Floating Card */}
+            <div className="relative">
+              <div className="relative z-10">
+                {/* Main Image Placeholder */}
+                <div className="w-full h-96 bg-gray-100 rounded-3xl overflow-hidden">
+                  <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
+                    <div className="text-center">
+                      <BookOpen className="h-16 w-16 text-gray-500 mx-auto mb-4" />
+                      <p className="text-gray-600 font-medium">Online Learning</p>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
+
+              {/* Floating Card */}
+              <div className="absolute bottom-8 left-8 bg-cyan-400 rounded-2xl p-6 text-white max-w-xs shadow-xl">
+                <div className="text-xs uppercase tracking-wide mb-2 opacity-90">TRENDING</div>
+                <h3 className="text-xl font-bold mb-2">MASTER BOOKS</h3>
+                <p className="text-xs opacity-90 mb-4">Lorem Ipsum</p>
+                <div className="w-16 h-16 bg-white bg-opacity-20 rounded-full"></div>
+              </div>
+
+              {/* Side Text */}
+              <div className="absolute right-0 top-1/2 transform -translate-y-1/2 rotate-90 origin-center">
+                <span className="text-cyan-400 font-medium text-sm tracking-widest">100% Online Courses</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section - Course Categories Style */}
+      <section id="features" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <p className="text-sm font-medium text-gray-600 uppercase tracking-wide mb-4">
+              All courses categories
+            </p>
+            <h2 className="text-4xl lg:text-5xl font-normal text-gray-900 mb-8">
+              Courses categories
+            </h2>
+          </div>
+          
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {features.map((feature, index) => (
+              <div 
+                key={index} 
+                className={`group bg-white rounded-3xl p-8 text-center transition-all duration-300 hover:shadow-xl ${
+                  index === 3 ? 'border-2 border-cyan-400' : 'border border-gray-100'
+                } hover:border-cyan-400`}
+              >
+                <div className="mb-6">
+                  <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                    <feature.icon className={`h-12 w-12 ${
+                      index === 3 ? 'text-cyan-400' : 'text-gray-600'
+                    } group-hover:text-cyan-400 transition-colors`} />
+                  </div>
+                </div>
+                
+                <h3 className="text-xl font-medium text-gray-900 mb-4 group-hover:text-cyan-400 transition-colors">
+                  {feature.title}
+                </h3>
+                
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
             ))}
           </div>
         </div>
@@ -633,6 +776,80 @@ export default function Home() {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section - Hopedu Style */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <p className="text-sm font-medium text-gray-600 uppercase tracking-wide mb-4">
+              Testimonial
+            </p>
+            <h2 className="text-4xl lg:text-5xl font-normal text-gray-900 mb-8">
+              We care about our customers
+            </h2>
+          </div>
+          
+          <div className="grid gap-8 md:grid-cols-3">
+            {/* Testimonial 1 */}
+            <div className="text-center">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-red-400 to-pink-500 mx-auto mb-6"></div>
+              <h3 className="text-xl font-medium text-gray-900 mb-2">Shilu ki joe</h3>
+              <p className="text-sm text-gray-600 mb-4">CEO @Nexon</p>
+              <div className="flex justify-center mb-4">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} className="h-4 w-4 text-yellow-400 fill-current" />
+                ))}
+              </div>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                One of the biggest advantages of e-learning platforms is their ability to 
+                personalize the learning experience. By using advanced algorithms.
+              </p>
+            </div>
+
+            {/* Testimonial 2 - Featured */}
+            <div className="text-center relative">
+              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-4">
+                <div className="w-16 h-8 bg-cyan-400 rounded-full"></div>
+              </div>
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-purple-400 to-pink-500 mx-auto mb-6"></div>
+              <h3 className="text-xl font-medium text-gray-900 mb-2">Hannah Stinson</h3>
+              <p className="text-sm text-gray-600 mb-4">CEO @Hopedu</p>
+              <div className="flex justify-center mb-4">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} className="h-4 w-4 text-yellow-400 fill-current" />
+                ))}
+              </div>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                e-learning platforms offer a wide range of courses and programs covering various 
+                topics, from programming and IT to business and marketing.
+              </p>
+            </div>
+
+            {/* Testimonial 3 */}
+            <div className="text-center">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-r from-blue-400 to-cyan-500 mx-auto mb-6"></div>
+              <h3 className="text-xl font-medium text-gray-900 mb-2">Nishat de mariya</h3>
+              <p className="text-sm text-gray-600 mb-4">CEO @Solarian</p>
+              <div className="flex justify-center mb-4">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} className="h-4 w-4 text-yellow-400 fill-current" />
+                ))}
+              </div>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                Benefit of e-learning platforms is the ability to learn at your own pace. With 
+                traditional classroom-based learning, individuals are often.
+              </p>
+            </div>
+          </div>
+
+          {/* Pagination Dots */}
+          <div className="flex justify-center mt-12 gap-2">
+            <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
+            <div className="w-3 h-3 bg-cyan-400 rounded-full"></div>
+            <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
           </div>
         </div>
       </section>

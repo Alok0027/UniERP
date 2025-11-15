@@ -3,85 +3,106 @@
 import Link from 'next/link'
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@college-erp/ui'
 import Image from 'next/image'
-import { ArrowRight, Users, BookOpen, Calendar, Shield, Globe, Zap, BarChart3, CheckCircle, Clock, DollarSign, GraduationCap, FileText, Heart, MessageSquare, Star, UserCheck, Brain } from 'lucide-react'
+import { ArrowRight, Users, BookOpen, Calendar, Shield, Globe, Zap, BarChart3, CheckCircle, Clock, DollarSign, GraduationCap, FileText, Heart, MessageSquare, Star, UserCheck, Brain, Play, Award, TrendingUp, Target } from 'lucide-react'
 import { DotLottieReact } from '@lottiefiles/dotlottie-react'
 import { ModernNavbar } from '../components/modern-navbar'
 import { FAQAccordion } from '../components/faq-accordion'
-import { motion } from 'framer-motion'
 
 export default function Home() {
-  // Animation variants
-  const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, ease: "easeOut" }
-  }
-
-  const staggerContainer = {
-    animate: {
-      transition: {
-        staggerChildren: 0.1
-      }
+  const courseCategories = [
+    {
+      title: 'Student Management',
+      description: 'Complete student lifecycle management from admission to graduation.',
+      icon: Users,
+      color: 'bg-blue-500',
+      courses: '12+ Modules'
+    },
+    {
+      title: 'Academic Planning',
+      description: 'Curriculum design, course scheduling, and academic calendar management.',
+      icon: BookOpen,
+      color: 'bg-green-500',
+      courses: '8+ Modules'
+    },
+    {
+      title: 'Assessment & Grading',
+      description: 'Comprehensive examination system with automated grading and reports.',
+      icon: Award,
+      color: 'bg-purple-500',
+      courses: '6+ Modules'
+    },
+    {
+      title: 'Analytics & Reports',
+      description: 'Advanced analytics dashboard with real-time insights and reporting.',
+      icon: TrendingUp,
+      color: 'bg-orange-500',
+      courses: '10+ Reports'
     }
-  }
+  ]
 
-  const scaleIn = {
-    initial: { opacity: 0, scale: 0.8 },
-    animate: { opacity: 1, scale: 1 },
-    transition: { duration: 0.5, ease: "easeOut" }
-  }
+  const featuredCourses = [
+    {
+      title: 'Complete Student Information System',
+      description: 'Master student data management from admission to alumni tracking.',
+      instructor: 'ERP Expert Team',
+      duration: '6 weeks',
+      students: '1,250+',
+      rating: 4.9,
+      price: 'Free',
+      image: '/course1.jpg'
+    },
+    {
+      title: 'Academic Management Mastery',
+      description: 'Learn advanced academic planning and curriculum management.',
+      instructor: 'Academic Director',
+      duration: '4 weeks', 
+      students: '850+',
+      rating: 4.8,
+      price: 'Free',
+      image: '/course2.jpg'
+    },
+    {
+      title: 'Digital Assessment & Grading',
+      description: 'Modern examination systems and automated grading techniques.',
+      instructor: 'Assessment Specialist',
+      duration: '3 weeks',
+      students: '650+', 
+      rating: 4.9,
+      price: 'Free',
+      image: '/course3.jpg'
+    }
+  ]
 
-  const slideInLeft = {
-    initial: { opacity: 0, x: -60 },
-    animate: { opacity: 1, x: 0 },
-    transition: { duration: 0.6, ease: "easeOut" }
-  }
-
-  const slideInRight = {
-    initial: { opacity: 0, x: 60 },
-    animate: { opacity: 1, x: 0 },
-    transition: { duration: 0.6, ease: "easeOut" }
-  }
-
-  const features = [
+  const testimonials = [
     {
-      title: 'Digital Admissions',
-      description: 'Collect forms, verify documents, and generate merit lists online.',
-      icon: Users
+      name: 'Dr. Rajesh Kumar',
+      role: 'Principal, Delhi Public School',
+      message: 'UniERP has transformed our school management completely. The automation and insights are incredible.',
+      avatar: '/avatar1.jpg',
+      rating: 5
     },
     {
-      title: 'Academic Management',
-      description: 'Comprehensive academic planning, curriculum management, and progress tracking.',
-      icon: BookOpen
+      name: 'Priya Sharma',
+      role: 'Academic Director, Modern Academy',
+      message: 'Best ERP system for educational institutions. User-friendly and feature-rich.',
+      avatar: '/avatar2.jpg',
+      rating: 5
     },
     {
-      title: 'Attendance Automation',
-      description: 'Biometric, RFID, or mobile app-based attendance with instant parent alerts.',
-      icon: CheckCircle
-    },
-    {
-      title: 'Exam & Report Cards',
-      description: 'Generate marksheets and progress reports instantly.',
-      icon: FileText
-    },
-    {
-      title: 'Parent App',
-      description: 'Real-time updates on homework, notices, and child performance.',
-      icon: Heart
-    },
-    {
-      title: 'Communication Hub',
-      description: 'Seamless communication between teachers, students, and parents.',
-      icon: MessageSquare
+      name: 'Prof. Amit Patel',
+      role: 'IT Head, Tech University',
+      message: 'Seamless integration and excellent support. Highly recommended for colleges.',
+      avatar: '/avatar3.jpg',
+      rating: 5
     }
   ]
 
   const benefits = [
-    'Streamline admissions to attendance',
-    'Automate academic processes and reports',
-    'Connect teachers, parents, students',
+    'Streamline admissions to graduation',
+    'Automate academic processes',
+    'Connect all stakeholders',
     'Real-time analytics dashboard',
-    'Mobile app for all users',
+    'Mobile app for everyone',
     'Compliance with Indian regulations'
   ]
 
@@ -117,118 +138,120 @@ export default function Home() {
       {/* Modern Navbar */}
       <ModernNavbar />
 
-      {/* Hero Section */}
-      <motion.section 
-        className="py-16 lg:py-24 bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden"
-        initial="initial"
-        animate="animate"
-        variants={staggerContainer}
-      >
+      {/* Hero Section - Hopedu Style */}
+      <section className="py-20 lg:py-32 bg-gradient-to-br from-indigo-900 via-blue-900 to-purple-900 relative overflow-hidden">
         {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <motion.div 
-            className="absolute top-10 left-10 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl"
-            animate={{ 
-              scale: [1, 1.1, 1],
-              opacity: [0.3, 0.5, 0.3]
-            }}
-            transition={{ 
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-          <motion.div 
-            className="absolute top-32 right-10 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl"
-            animate={{ 
-              scale: [1, 1.2, 1],
-              opacity: [0.2, 0.4, 0.2]
-            }}
-            transition={{ 
-              duration: 5,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 1
-            }}
-          />
-          <motion.div 
-            className="absolute bottom-10 left-1/2 w-72 h-72 bg-pink-400 rounded-full mix-blend-multiply filter blur-xl"
-            animate={{ 
-              scale: [1, 1.15, 1],
-              opacity: [0.25, 0.45, 0.25]
-            }}
-            transition={{ 
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 2
-            }}
-          />
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-20 left-20 w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-20 right-20 w-96 h-96 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl animate-pulse animation-delay-2000"></div>
         </div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center">
+            {/* Main Heading */}
+            <h1 className="text-5xl lg:text-7xl font-normal text-white mb-8 leading-tight">
+              Raise the Bar on Your
+              <br />
+              <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent font-medium">
+                Educational Experience
+              </span>
+            </h1>
+            
+            {/* Subheading */}
+            <p className="text-xl lg:text-2xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed">
+              UniERP® is particularly beneficial for educational institutions who may have complex requirements 
+              such as multi-campus management, diverse academic programs, and comprehensive stakeholder communication.
+            </p>
+            
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
+              <Link href="/demo">
+                <Button size="lg" className="bg-white text-blue-900 hover:bg-blue-50 px-12 py-4 rounded-full text-lg font-normal shadow-2xl">
+                  GET STARTED
+                  <ArrowRight className="ml-3 h-6 w-6" />
+                </Button>
+              </Link>
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-2 border-white text-white hover:bg-white hover:text-blue-900 px-12 py-4 rounded-full text-lg font-normal"
+              >
+                <Play className="mr-3 h-6 w-6" />
+                Watch Demo
+              </Button>
+            </div>
+            
+            {/* Video/Demo Section */}
+            <div className="max-w-5xl mx-auto">
+              <div className="relative bg-white/10 backdrop-blur-sm rounded-3xl p-8 shadow-2xl">
+                <div className="aspect-video bg-gradient-to-br from-blue-800 to-purple-800 rounded-2xl flex items-center justify-center">
+                  <div className="text-center">
+                    <Play className="h-20 w-20 text-white mx-auto mb-4 opacity-80" />
+                    <p className="text-white text-lg">Experience UniERP® in Action</p>
+                    <p className="text-blue-200 text-sm mt-2">See how 500+ schools are transforming education</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <motion.div className="text-left" variants={slideInLeft}>
-              <motion.h1 
-                className="text-4xl lg:text-6xl font-medium text-gray-900 mb-6 leading-tight"
-                variants={fadeInUp}
-              >
-                Best <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">AI School Management</span>
-                <br />
-                Software for Indian Schools
-              </motion.h1>
-              <motion.h2 
-                className="text-2xl lg:text-3xl font-semibold text-blue-600 mb-6"
-                variants={fadeInUp}
-                transition={{ delay: 0.2 }}
-              >
-                UniERP<span className="text-purple-600">®</span>
-              </motion.h2>
-              <motion.p 
-                className="text-lg text-gray-600 mb-8 max-w-xl"
-                variants={fadeInUp}
-                transition={{ delay: 0.4 }}
-              >
-                This ERP is designed to simplify school operations, improve communication,
-                and ensure smooth administration—all in one platform.
-              </motion.p>
-              <motion.div 
-                className="flex flex-col sm:flex-row gap-4 mb-8"
-                variants={fadeInUp}
-                transition={{ delay: 0.6 }}
-              >
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-5xl font-normal text-gray-900 mb-6">
+              About our next level <span className="text-blue-600">ERP System</span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-4xl mx-auto">
+              UniERP® is designed to meet the unique requirements of students, teachers, parents, and academic institutions 
+              with comprehensive modules for complete educational management.
+            </p>
+          </div>
+          
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <div className="space-y-8">
+                {benefits.map((benefit, index) => (
+                  <div key={index} className="flex items-center gap-4">
+                    <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                      <CheckCircle className="h-5 w-5 text-blue-600" />
+                    </div>
+                    <span className="text-lg text-gray-700">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="mt-12">
                 <Link href="/demo">
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg w-full sm:w-auto">
-                      Get Started Free
-                      <ArrowRight className="ml-2 h-5 w-5" />
-                    </Button>
-                  </motion.div>
+                  <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full">
+                    Create Account
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
                 </Link>
-                <Link href="/demo/live-demo">
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Button size="lg" variant="outline" className="px-8 py-3 rounded-lg border-gray-300 w-full sm:w-auto">
-                      Watch Demo
-                    </Button>
-                  </motion.div>
-                </Link>
-              </motion.div>
+              </div>
+            </div>
+            
+            <div className="relative">
+              <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl p-8 shadow-xl">
+                <div className="aspect-square bg-white rounded-2xl flex items-center justify-center">
+                  <div className="text-center">
+                    <GraduationCap className="h-24 w-24 text-blue-600 mx-auto mb-4" />
+                    <h3 className="text-2xl font-normal text-gray-900 mb-2">Complete ERP Solution</h3>
+                    <p className="text-gray-600">All-in-one platform for educational excellence</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
               
               {/* Trust Indicators */}
-              <motion.div 
-                className="flex items-center gap-6 text-sm text-gray-600"
-                variants={fadeInUp}
-                transition={{ delay: 0.8 }}
-              >
+              <div className="flex items-center gap-6 text-sm text-gray-600 animate-fade-in-up animation-delay-800">
                 <div className="flex items-center gap-2">
                   <Star className="h-5 w-5 text-yellow-500 fill-current" />
-                  <span className="font-normal">4.9/5 Rating</span>
+                  <span className="font-medium">4.9/5 Rating</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="h-5 w-5 text-green-500" />
@@ -238,14 +261,11 @@ export default function Home() {
                   <Shield className="h-5 w-5 text-blue-500" />
                   <span>100% Secure</span>
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
             {/* Right Content - Lottie Animation */}
-            <motion.div 
-              className="relative"
-              variants={slideInRight}
-            >
+            <div className="relative animate-fade-in-left animation-delay-1000">
               <div className="w-full max-w-lg mx-auto">
                 <DotLottieReact
                   src="https://lottie.host/d4210416-988d-46f5-b846-dd4e4b13590f/trPhDwdn7N.lottie"
@@ -290,7 +310,7 @@ export default function Home() {
             
             <div className="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-600">
               <p className="mb-4">
-                With <span className="font-semibold text-blue-600">UniERP®</span>, schools can:
+                With <span className="font-medium text-blue-600">UniERP®</span>, schools can:
               </p>
               <div className="grid md:grid-cols-2 gap-4">
                 {benefits.map((benefit, index) => (
@@ -324,7 +344,7 @@ export default function Home() {
                       <feature.icon className="h-6 w-6 text-blue-600" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold mb-2 text-gray-900">{feature.title}</h3>
+                      <h3 className="text-lg font-medium mb-2 text-gray-900">{feature.title}</h3>
                       <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
                     </div>
                   </div>
@@ -354,13 +374,13 @@ export default function Home() {
                     <Image src="/assignment.png" alt="Assignment & Notices" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Assignment & Notices</h3>
+                    <h3 className="text-lg font-medium mb-2">Assignment & Notices</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       E-learning is basically online learning, which takes place through electronic media over the Internet.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/assignments" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/assignments" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -374,13 +394,13 @@ export default function Home() {
                     <Image src="/business.png" alt="Student Management" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Student Management</h3>
+                    <h3 className="text-lg font-medium mb-2">Student Management</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       The Student Management is one of the key modules of our ERP that helps you maintain records.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/students" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/students" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -394,13 +414,13 @@ export default function Home() {
                     <Image src="/worksheet.png" alt="Attendance Management" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Attendance Management</h3>
+                    <h3 className="text-lg font-medium mb-2">Attendance Management</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       Attendance of any and every member directly associated with the school is of highest importance.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/attendance" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/attendance" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -414,13 +434,13 @@ export default function Home() {
                     <Image src="/online-learning.png" alt="Online Classes" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Online Classes</h3>
+                    <h3 className="text-lg font-medium mb-2">Online Classes</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       What has to be taught during the academic session is pivotal to be determined and tracked.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/classes" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/classes" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -435,13 +455,13 @@ export default function Home() {
                     <Image src="/job.png" alt="Time-table Management" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Time-table Management</h3>
+                    <h3 className="text-lg font-medium mb-2">Time-table Management</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       Automated scheduling system for classes, exams, and academic activities.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/timetable" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/timetable" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -456,13 +476,13 @@ export default function Home() {
                     <Image src="/recruitment.png" alt="Employee Management" width={40} height={40} className="object-contain" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">Employee Management</h3>
+                    <h3 className="text-lg font-medium mb-2">Employee Management</h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       Comprehensive HR management system for staff and faculty.
                     </p>
                   </div>
                 </div>
-                <Link href="/modules/employees" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-normal">
+                <Link href="/modules/employees" className="mt-6 inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
                   Read More <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </CardContent>
@@ -622,13 +642,13 @@ export default function Home() {
               
               <div className="space-y-4 mb-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                  <div className="w-6 h-6 bg-green-100 rounded-full mr-3">
                     <CheckCircle className="h-4 w-4 text-green-600" />
                   </div>
                   <span className="text-gray-700">24/7 WhatsApp support for instant help</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                  <div className="w-6 h-6 bg-green-100 rounded-full mr-3">
                     <CheckCircle className="h-4 w-4 text-green-600" />
                   </div>
                   <span className="text-gray-700">Highly customizable modules for unique needs</span>
@@ -765,11 +785,11 @@ export default function Home() {
             Join 500+ schools already using UniERP to streamline their operations and improve student outcomes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold">
+            <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-8 py-3 rounded-lg font-medium">
               Start Free Trial
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-            <Button size="lg" variant="outline" className="border-blue-600 text-blue-600 px-8 py-3 rounded-lg font-semibold">
+            <Button size="lg" variant="outline" className="border-blue-600 text-blue-600 px-8 py-3 rounded-lg font-medium">
               Schedule Demo
             </Button>
           </div>
@@ -782,19 +802,19 @@ export default function Home() {
           <div className="grid gap-8 md:grid-cols-4 text-center">
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <div className="text-3xl font-medium text-blue-600 mb-2">500+</div>
-              <div className="text-gray-600 font-normal">Schools Trust Us</div>
+              <div className="text-gray-600 font-medium">Schools Trust Us</div>
             </div>
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <div className="text-3xl font-medium text-green-600 mb-2">24</div>
-              <div className="text-gray-600 font-normal">Complete Modules</div>
+              <div className="text-gray-600 font-medium">Complete Modules</div>
             </div>
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <div className="text-3xl font-medium text-purple-600 mb-2">99.9%</div>
-              <div className="text-gray-600 font-normal">Uptime Guarantee</div>
+              <div className="text-gray-600 font-medium">Uptime Guarantee</div>
             </div>
             <div className="bg-white rounded-lg p-6 shadow-sm">
               <div className="text-3xl font-medium text-orange-600 mb-2">24/7</div>
-              <div className="text-gray-600 font-normal">Expert Support</div>
+              <div className="text-gray-600 font-medium">Expert Support</div>
             </div>
           </div>
         </div>
@@ -817,7 +837,7 @@ export default function Home() {
               </p>
             </div>
             <div>
-              <h3 className="font-semibold mb-4 text-white">Quick Access</h3>
+              <h3 className="font-medium mb-4 text-white">Quick Access</h3>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><Link href="/admin-portal/auth/signin" className="hover:text-blue-400 transition-colors">Admin Portal</Link></li>
                 <li><Link href="/student-portal/auth/signin" className="hover:text-blue-400 transition-colors">Student Portal</Link></li>
@@ -826,7 +846,7 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold mb-4 text-white">Features</h3>
+              <h3 className="font-medium mb-4 text-white">Features</h3>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><Link href="/features" className="hover:text-blue-400 transition-colors">Student Information System</Link></li>
                 <li><Link href="/features" className="hover:text-blue-400 transition-colors">Academic Management</Link></li>
@@ -835,7 +855,7 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold mb-4 text-white">Support</h3>
+              <h3 className="font-medium mb-4 text-white">Support</h3>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><Link href="/support" className="hover:text-blue-400 transition-colors">Help Documentation</Link></li>
                 <li><Link href="/support" className="hover:text-blue-400 transition-colors">Video Tutorials</Link></li>
